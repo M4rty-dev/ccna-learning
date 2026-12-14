@@ -142,7 +142,7 @@ h1.ct{font-size:32px;line-height:1.08;text-align:center;font-weight:800;letter-s
 .qbar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 14px 6px}
 .qbar .mid{flex:1;text-align:center;font-weight:700;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .timer{font-variant-numeric:tabular-nums;font-size:15px;padding:0 12px;min-width:70px}
-.timer.warn{color:#fff;background:var(--bad);animation:pulse 1s infinite}
+.timer.warn{color:#fff;background:var(--bad);animation:pulse 1s infinite} .qbar .mid small.tsub{display:block;font-size:13px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums;margin-top:1px} .qbar .mid small.tsub.warn{color:var(--bad)}
 @keyframes pulse{50%{transform:scale(1.06)}}
 .qprog{height:3px;margin:4px 16px 0;background:var(--line);border-radius:3px;overflow:hidden}
 .qprog i{display:block;height:100%;width:0;background:var(--red);border-radius:3px;transition:width .6s cubic-bezier(.3,1.3,.5,1)}
@@ -432,7 +432,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:15px}
 @keyframes fring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(9)}}
 @keyframes fflash{0%{opacity:.55}100%{opacity:0}}
 .mcode{background:var(--card2);border-radius:12px;padding:12px 14px;margin:10px 0;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre;color:var(--txt,inherit);-webkit-overflow-scrolling:touch}
-.exg .exh{display:flex;align-items:center;gap:12px;margin-bottom:12px}.exn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none}.ext2{flex:1;min-width:0}.ext2 b{display:block;font-size:17px}.ext2 small{color:var(--mut);font-size:13px}.exok{color:var(--ok);flex:none}.exok svg{width:26px;height:26px}.exm{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.exm button{font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--card2);color:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.exb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.exb .btn{margin:0;padding-left:8px;padding-right:8px}.exb .btn.sec{background:var(--card2)}.exi{display:block;text-align:center;color:var(--mut);font-size:12.5px;margin-top:8px}.exf .trio{margin:4px 0 12px}
+.exg .exh{display:flex;align-items:center;gap:12px;margin-bottom:12px}.exn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none}.ext2{flex:1;min-width:0}.ext2 b{display:block;font-size:17px}.ext2 small{color:var(--mut);font-size:13px}.exok{color:var(--ok);flex:none}.exok svg{width:26px;height:26px}.exm{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.exm button{font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--card2);color:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.exb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.exb .btn{margin:0;padding-left:8px;padding-right:8px}.exb .btn.sec{background:var(--card2)}#qr{visibility:hidden}.exi{display:block;text-align:center;color:var(--mut);font-size:12.5px;margin-top:8px}.exf .trio{margin:4px 0 12px}
 </style>
 
 <script>
@@ -450,8 +450,8 @@ const LAW=[];
 const STL={n:['nepoznám','var(--mut)'],l:['učím sa','var(--or)'],x:['neviem','var(--bad)'],u:['viem','var(--ok)']};
 const RT=[['Neviem','var(--bad)'],['Čiastočne','var(--or)'],['Viem','var(--ok)']];
 const KEY='ccna1-v1';
-const VER='2.1',VDATE='14. 12. 2026';
-const CHANGES=[['2.1','14. 12. 2026',['Účet s menom a PINom – pokrok sa ukladá automaticky a prenesie sa na iné zariadenia','Zmena PINu a odhlásenie z ostatných zariadení v Nastaveniach']],['2.0','14. 12. 2026',['Učenie podľa 17 modulov CCNA 1 v7 v 6 skupinách','Checkpoint exam za každú skupinu a Final exam zo všetkých modulov','Vysvetlenie pri každej otázke – 402 otázok','Nové učivo: Siete dnes (M1) a Číselné sústavy (M5)','Odstránené ústne skúšanie – appka je čisto na učenie']],['1.0','14. 12. 2026',['Prvá verzia podľa kapitol učebnice']]];
+const VER='2.1.1',VDATE='14. 12. 2026';
+const CHANGES=[['2.1.1','14. 12. 2026',['Z testu sa dá odísť tlačidlom ✕, časovač je pod názvom testu','Skrytý posuvník medzi otázkami – na pohyb slúžia šípky alebo potiahnutie']],['2.1','14. 12. 2026',['Účet s menom a PINom – pokrok sa ukladá automaticky a prenesie sa na iné zariadenia','Zmena PINu a odhlásenie z ostatných zariadení v Nastaveniach']],['2.0','14. 12. 2026',['Učenie podľa 17 modulov CCNA 1 v7 v 6 skupinách','Checkpoint exam za každú skupinu a Final exam zo všetkých modulov','Vysvetlenie pri každej otázke – 402 otázok','Nové učivo: Siete dnes (M1) a Číselné sústavy (M5)','Odstránené ústne skúšanie – appka je čisto na učenie']],['1.0','14. 12. 2026',['Prvá verzia podľa kapitol učebnice']]];
 const DSET={n:50,min:60,pass:70,order:'r',mix:true,auto:true,exAuto:true,vib:true,rq:true,showA:true,prep:10,pool:'all',theme:'auto',acc:'bl',bg:'black',fs:1,anim:'on',start:'ot'};
 const ACCS=[['re','Červená','#d62828'],['or','Oranžová','#e8590c'],['bl','Modrá','#0a66d8'],['gr','Zelená','#1e9e52'],['te','Tyrkysová','#0d9488'],['pu','Fialová','#7c3aed'],['pi','Ružová','#db2777']];
 function applyLook(){const r=document.documentElement,t=S.set;t.theme==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',t.theme);t.acc==='re'?r.removeAttribute('data-acc'):r.setAttribute('data-acc',t.acc);t.bg==='gray'?r.setAttribute('data-bg','gray'):r.removeAttribute('data-bg');+t.fs===1?r.removeAttribute('data-fs'):r.setAttribute('data-fs',String(t.fs));t.anim==='off'?r.setAttribute('data-anim','off'):r.removeAttribute('data-anim')}
@@ -856,7 +856,7 @@ function startQuiz(list,o={}){if(!list.length){toast('V tejto skupine zatiaľ ni
  push({kind:'quiz',z,modal:true,cls:'qz',render:rQuiz,mount:mQuiz,refresh:p=>qUp(p,0),close:p=>clearInterval(p.z.tm)})}
 const startExam=(pool,o)=>{popAll();renderMain(true);startQuiz(pool||Q,Object.assign({mode:'e',title:'Skúška'},o||{}))};
 function rQuiz(p){const z=p.z,ex=z.mode==='e',n=z.items.length;
- return `<div class="qbar">${ex?`<span class="pill timer" id="tmr">${fmt(z.end-Date.now())}</span>`:`<button class="ib" data-act="back" aria-label="Zavrieť">${I.x}</button>`}<span class="mid">${esc(z.title)}</span><button class="pill" data-act="${ex?'finishAsk':'pdone'}">${ex?'Vyhodnotiť':'Hotovo'}</button></div>
+ return `<div class="qbar"><button class="ib" data-act="${ex?'exitAsk':'back'}" aria-label="Zavrieť">${I.x}</button><span class="mid">${esc(z.title)}${ex?`<small class="tsub" id="tmr">${fmt(z.end-Date.now())}</small>`:''}</span><button class="pill" data-act="${ex?'finishAsk':'pdone'}">${ex?'Vyhodnotiť':'Hotovo'}</button></div>
  <div class="qprog"><i id="qpi"></i></div><div class="qbody" id="qb"></div>
  <div class="qfoot"><div class="qr1"><span class="l"><button id="qst" class="st" data-act="mark" aria-label="Zmeniť stav otázky"></button></span><button class="qcnt" id="qcnt" data-act="grid" aria-label="Prehľad otázok"></button><span class="r"><button class="ib0" data-act="qmat" aria-label="Učivo k otázke">${I.book}</button><button class="ib0" id="qstar" data-act="qstar" aria-label="Hviezdička"></button></span></div>
  <div class="qr2"><button class="arr" id="qprev" data-act="prev" aria-label="Predchádzajúca">${I.left}</button><input type="range" id="qr" min="1" max="${n}" value="1" aria-label="Posun medzi otázkami"><button class="arr" id="qnext" data-act="next" aria-label="Ďalšia">${I.right}</button></div></div>`}
@@ -924,10 +924,11 @@ const A={
  pdone:()=>{const z=top().z,a=z.items.filter(x=>x.a!==null);if(!a.length){pop();return}const s=a.filter(x=>x.a===0).length;stack.pop().el.remove();openRes({mode:'p',title:z.title,items:a,s,n:a.length,dur:Date.now()-z.t0})},
  finishAsk:()=>{const z=top().z,un=z.items.filter(x=>x.a===null).length;sheet(`<h3>Vyhodnotiť test?</h3><p class="note">${un?`Nezodpovedané: ${un} ${pl(un,'otázka','otázky','otázok')}. Rátajú sa ako chybné.`:'Všetky otázky máš zodpovedané.'}</p><button class="btn" data-act="finishNow">Vyhodnotiť</button><button class="btn sec" data-act="closeSheet">Pokračovať v teste</button><button class="btn txt" data-act="quit">Ukončiť bez vyhodnotenia</button>`)},
  finishNow:()=>finishExam(top()),
+ exitAsk:()=>sheet(`<h3>Ukončiť test?</h3><p class="note">Odpovede sa nezapočítajú a test sa neuloží do histórie.</p><button class="btn" style="background:var(--bad)" data-act="quit">Ukončiť test</button><button class="btn sec" data-act="closeSheet">Pokračovať v teste</button><button class="btn txt" data-act="finishNow">Radšej vyhodnotiť</button>`),
  quit:()=>{closeSheet();pop()},
  closeSheet:()=>closeSheet(),
  startExam:()=>startExam(),
- gexam:b=>{const g=GRP.find(x=>x.id===b.dataset.g),qs=grpQ(g),k=Math.min(30,qs.length);startExam(qs,{title:'Checkpoint: Moduly '+g.r,n:k,min:k,g:g.id})},
+ gexam:b=>{const g=GRP.find(x=>x.id===b.dataset.g),qs=grpQ(g),k=Math.min(30,qs.length);startExam(qs,{title:'Checkpoint '+g.r,n:k,min:k,g:g.id})},
  gprac:b=>{const g=GRP.find(x=>x.id===b.dataset.g);const pr={x:0,n:1,l:2,u:3};startQuiz(shuf(grpQ(g)).sort((a,c)=>pr[stat(a.id)]-pr[stat(c.id)]),{keep:true,title:'Moduly '+g.r})},
  fexam:()=>startExam(Q,{title:'Final exam',g:'final'}),
  redo:()=>{const r=top().r,l=r.items.filter(x=>x.a!==0).map(x=>x.q);pop(true);startQuiz(l,{keep:true,title:'Chybné otázky'})},
