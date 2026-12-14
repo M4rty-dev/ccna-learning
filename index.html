@@ -78,10 +78,11 @@ mark{background:light-dark(#ffe58a,#6b5300);color:inherit;border-radius:3px;padd
 @keyframes bump{40%{transform:scale(1.28) translateY(-3px)}}
 .tabs button:active{transform:scale(.92)}
 </style>
-<nav class="tabs" id="tabs" aria-label="Hlavné menu">
+<nav class="tabs t7" id="tabs" aria-label="Hlavné menu">
 <button data-tab="ot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2h7A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>Otázky</button>
 <button data-tab="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>Exámy</button>
 <button data-tab="ma"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="8.5" y="2.5" width="4" height="17.5" rx="1"/><path d="m14 5.2 3.7-1.1 3.3 15.1-3.7 1z"/></svg>Učivo</button>
+<button data-tab="lab"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="3.5" width="20" height="17" rx="3.5"/><path d="m6.5 9 3.2 3-3.2 3M12 15.5h5" fill="none" stroke="var(--glass-ink,#fff)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Lab</button>
 <button data-tab="st"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="11" width="5" height="10" rx="1.5"/><rect x="9.5" y="6" width="5" height="15" rx="1.5"/><rect x="16" y="2.5" width="5" height="18.5" rx="1.5"/></svg>Štatistiky</button>
 <button data-tab="hl"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="3" r="1.8"/><path d="M12 5.2 5.4 19.5h13.2z"/><rect x="3.5" y="19" width="17" height="3" rx="1.5"/></svg>Hlupák</button>
 <button data-tab="ad" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6.2c0 5 3.4 9.4 8 10.8 4.6-1.4 8-5.8 8-10.8V5z"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="var(--glass-ink,#fff)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Admin</button>
@@ -433,6 +434,165 @@ table.mt{width:100%;border-collapse:collapse;font-size:15px}
 @keyframes fring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(9)}}
 @keyframes fflash{0%{opacity:.55}100%{opacity:0}}
 .mcode{background:var(--card2);border-radius:12px;padding:12px 14px;margin:10px 0;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre;color:var(--txt,inherit);-webkit-overflow-scrolling:touch}
+/* ===== Lab ===== */
+.tabs button{min-width:0}
+@media (max-width:999px){.tabs.t7 button{font-size:9.6px;padding:7px 0 6px}.tabs.t7 button svg{width:21px;height:21px}}
+.lov{padding:18px 16px 14px}
+.lrings{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lring{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.lring svg{width:96px;height:96px;transform:rotate(-90deg)}
+.lring .rbg{fill:none;stroke:var(--card2);stroke-width:8}
+.lring .rfg{fill:none;stroke-width:8;stroke-linecap:round;stroke-dashoffset:var(--off);transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.lov:not(.ready) .rfg{stroke-dashoffset:999}
+.lring>b{position:absolute;top:34px;left:0;right:0;font-size:21px;font-weight:800;letter-spacing:-.02em}
+.lring span{font-weight:700;font-size:15px;margin-top:6px}
+.lring small{color:var(--mut);font-size:12px;line-height:1.3;margin-top:2px}
+.lovt{margin:14px 2px 0;font-size:14.5px;line-height:1.45;text-align:center;color:var(--ink)}
+.sbx{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;background:linear-gradient(135deg,rgba(var(--rgb),.13),rgba(var(--rgb),.03)),var(--card)}
+.sbxi{width:96px;height:52px;flex:none}
+.sbl{stroke:var(--mut);stroke-width:2.2;fill:none;opacity:.6}
+.sbxt{flex:1;min-width:0}.sbxt b{display:block;font-size:17px}.sbxt small{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:2px}
+.sbx>svg:last-child{width:18px;height:18px;color:var(--mut);flex:none}
+.lrow .lst{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--card2);color:var(--mut);font-weight:800;font-size:13px;position:relative;overflow:hidden}
+.lrow .lst.g{background:var(--ok);color:#fff}.lrow .lst svg{width:18px;height:18px}
+.lrow .lst.o{background:conic-gradient(var(--or) var(--p),var(--card2) 0)}
+.lrow .lst.o i{position:absolute;inset:5px;border-radius:50%;background:var(--card)}
+.lexc .q4{margin-top:0}
+.chh{margin:16px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.chl div{display:flex;flex-direction:column;gap:1px;padding:8px 0;border-bottom:1px solid var(--line)}
+.chl code,.lsol pre,.fb code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13px}
+.chl code{color:var(--red);font-weight:600;white-space:pre-wrap}.chl span{font-size:13.5px;color:var(--mut)}
+/* lab stránka */
+.labp{display:flex;flex-direction:column;height:100%;overflow:hidden!important;padding:0!important}
+.labp .lbar{flex:none}
+.lbar .mid{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lpill{background:var(--card)!important;color:var(--ink)!important;font-weight:700}
+.lpill.ok{background:var(--ok)!important;color:#fff!important}
+.lpill.pop{animation:lpop .5s}
+@keyframes lpop{40%{transform:scale(1.15)}}
+.lwrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:0 10px calc(env(safe-area-inset-bottom) + 8px)}
+.ltop{position:relative;flex:0 0 auto;height:34vh;min-height:190px;max-height:330px;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line);transition:height .3s}
+.ltop::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,light-dark(rgba(0,0,0,.09),rgba(255,255,255,.08)) 1px,transparent 1.2px);background-size:18px 18px;pointer-events:none}
+.tsvgw{position:absolute;inset:0}
+.tsvg{width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.td{cursor:grab}.td:active{cursor:grabbing}
+.td .tsel{fill:rgba(var(--rgb),.14);stroke:var(--red);stroke-width:2;opacity:0;transition:opacity .2s}
+.td.sel .tsel{opacity:1}.td.pick .tsel{opacity:1;stroke-dasharray:4 3;animation:spin 6s linear infinite}
+@keyframes spin{to{stroke-dashoffset:-60}}
+.td.off>*:not(.tsel):not(text):not(.toff){opacity:.35;filter:grayscale(1)}
+.toff circle{fill:#555}.toff path{stroke:#fff;stroke-width:1.4;fill:none;stroke-linecap:round}
+.tname{font-size:11px;font-weight:700;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.tsb{font-size:8.5px;text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:2.5px;fill:var(--mut);font-family:ui-monospace,Menlo,monospace}
+.tll{stroke:var(--mut);stroke-width:2;opacity:.55}.tll.up{stroke:light-dark(#1a1a1a,#d0d0d5);opacity:.8}
+.tlh{stroke:transparent;stroke-width:16}
+.tl.delm .tll{stroke:var(--bad);stroke-dasharray:5 4;opacity:1}.tl.delm{cursor:pointer}
+.tdot.g{fill:#22c55e}.tdot.r{fill:#ef4444}
+.tpl{font-size:7.5px;fill:var(--mut);font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:2.5px}
+.pkt rect{fill:#facc15;stroke:#a16207;stroke-width:1.2}.pkt path{fill:none;stroke:#a16207;stroke-width:1.2}
+.pkt.bad rect{fill:#fca5a5;stroke:#b91c1c}.pkt.bad path{stroke:#b91c1c}
+.pkt.end{animation:pend .45s forwards}.pkt.bad.end{animation:pbad .9s forwards}
+@keyframes pend{to{opacity:0;transform:var(--t,none) scale(1.6)}}
+@keyframes pbad{0%,30%,60%{opacity:1}15%,45%{opacity:.2}100%{opacity:0}}
+.sbt{position:absolute;top:8px;left:8px;z-index:2;display:flex;gap:6px}
+.sbt button{display:flex;align-items:center;gap:5px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;color:var(--ink)}
+.sbt button span{font-size:12px;font-weight:600}
+.sbt button.on{background:var(--red);color:#fff;border-color:transparent}
+.sbh{position:absolute;bottom:8px;left:8px;right:8px;z-index:2;text-align:center;font-size:12.5px;font-weight:600;color:var(--red);pointer-events:none}
+.sbh:empty{display:none}
+.ltask{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;text-align:left;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:12px;padding:7px 11px;font-size:13px;line-height:1.3;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ltask b{color:var(--red);margin-right:3px}.ltask.ok b{color:var(--ok)}
+.ldev{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--card);border-radius:18px;overflow:hidden}
+.ldh{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 12px;border-bottom:1px solid var(--line);flex:none}
+.ldi{width:34px;height:32px;flex:none}
+.ldn{flex:1;min-width:0}.ldn b{display:block;font-size:15px}.ldn small{display:block;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lseg{flex:none;margin:0!important}.lseg button{font-size:12.5px;padding:6px 10px}
+.lpane{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}
+.loff{margin:auto;text-align:center;padding:20px}.loff p{color:var(--mut);margin:4px 0 14px}
+/* terminál */
+.term{flex:1;min-height:0;display:flex;flex-direction:column;background:#0d1117;color:#d6deeb;font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:11.8px;line-height:1.42;cursor:text}
+.term.mini{height:230px;flex:none;border-radius:14px 14px 0 0;margin-top:12px}
+.tout{flex:1;min-height:0;overflow:auto;padding:10px 12px 0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.tout .tl{white-space:pre;min-height:1.42em}
+.tout .tl.ech{color:#fff}
+.tin{display:flex;align-items:center;padding:2px 12px 10px;gap:0}
+.tpr{white-space:pre;color:#7ee787;flex:none}
+.tinp{flex:1;min-width:30px;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:16px;padding:4px 0 4px 2px;caret-color:#7ee787}
+@media (pointer:fine){.tinp{font-size:12.5px}}
+.tinp::placeholder{color:#5c6773}
+.tkeys{display:flex;gap:5px;padding:6px 8px;background:#161b22;overflow-x:auto;flex:none}
+.term.mini+.tkeys{border-radius:0 0 14px 14px}
+.tkeys button{flex:none;background:#21262d;color:#c9d1d9;border:1px solid #30363d;border-radius:8px;padding:6px 11px;font:600 13px ui-monospace,Menlo,monospace}
+.tkeys button:active,.tkeys .on{background:#2f81f7;color:#fff;border-color:#2f81f7}
+.tkeys .tsg{margin-left:auto;font-family:inherit}
+.tsug{display:flex;flex-wrap:wrap;gap:5px;padding:0 8px 8px;background:#161b22;flex:none;max-height:92px;overflow:auto}
+.tsug button{background:#0d1117;color:#7ee787;border:1px solid #30363d;border-radius:7px;padding:4px 8px;font:12px ui-monospace,Menlo,monospace}
+.labp.kbd .ltop{height:96px;min-height:96px}
+.labp.kbd .ltask,.labp.kbd .sbt{display:none}
+/* IP konfigurácia */
+.ipc{padding:4px 14px 16px}.ipc h4{margin:12px 0 4px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.ipf{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
+.ipf span{flex:0 0 42%;font-size:14px}.ipf input{flex:1;min-width:0;border:0;background:var(--card2);border-radius:9px;padding:9px 10px;font:16px ui-monospace,Menlo,monospace;color:var(--ink);outline:0}
+.ipf input:focus{box-shadow:0 0 0 2px var(--red)}
+.iperr{color:var(--bad);font-size:13.5px;min-height:4px;margin:8px 0}
+.ipc .btn{margin-top:4px}
+/* panel */
+.fpw{padding:12px 12px 0}
+.fp{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.fp .ch{fill:#2b3036;stroke:#15181c;stroke-width:1.5}.fp .ch.fsw{fill:#30363b}.fp .chl{fill:#3a4047}
+.fpt{fill:#e6e9ec;font:800 11px system-ui;letter-spacing:.12em}.fps{fill:#9aa3ad;font:600 7.5px system-ui}
+.fpl{fill:#9aa3ad;font:600 6.5px system-ui}
+.rj{fill:#14171a;stroke:#596069;stroke-width:1}.rjh{fill:#050607}
+.fport{cursor:pointer}.fport:active .rj{stroke:#2f81f7}
+.led{fill:#1c2024;stroke:#000;stroke-width:.5;transition:fill .3s}
+.led.on{fill:#3ee06b;filter:drop-shadow(0 0 2.5px #3ee06b)}
+.led.act{fill:#3ee06b;animation:blink .16s steps(2) infinite;filter:drop-shadow(0 0 2.5px #3ee06b)}
+.led.amb{fill:#ffb020;filter:drop-shadow(0 0 2.5px #ffb020)}
+@keyframes blink{50%{fill:#155e2b;filter:none}}
+.pwrb{cursor:pointer}.pb{fill:#1a1d21;stroke:#59606a;stroke-width:1.2}.pb.on{stroke:#3ee06b}.pbi{fill:none;stroke:#cfd5db;stroke-width:1.6;stroke-linecap:round}
+.isoff .fp{filter:grayscale(.4) brightness(.85)}
+.pnote{margin:10px 14px!important}
+.prows{padding:0 12px}
+.prow{display:grid;grid-template-columns:12px 62px 1fr auto;gap:4px 8px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
+.prow b{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+.prow .pip{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--mut);text-align:right}
+.prow .pto{grid-column:2/-1;font-size:12px;color:var(--mut);margin-top:-4px}.prow .pto:empty{display:none}
+.pled{width:10px;height:10px;border-radius:50%;background:#9aa0a6}.pled.ok{background:#22c55e;box-shadow:0 0 6px #22c55e}.pled.dn{background:#ef4444}.pled.sh{background:#9aa0a6}
+.pact{padding:12px 12px 16px}
+/* hárky */
+.ltl{margin:6px 0 12px}
+.lti{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.lti>span{width:26px;height:26px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.lti.ok>span{background:var(--ok);color:#fff}.lti>span svg{width:15px;height:15px}
+.lti p{margin:3px 0 0;font-size:15px;line-height:1.35}.lti.ok p{color:var(--mut)}
+.lintro{font-size:14.5px!important;line-height:1.45;color:var(--ink)!important}
+.lsol{margin:4px 0 12px;background:var(--card2);border-radius:12px;padding:10px 12px}
+.lsol summary{font-weight:700;cursor:pointer;color:var(--red)}
+.lsol pre{margin:10px 0 2px;white-space:pre-wrap;line-height:1.5}
+.lwin{text-align:center}.lwico{width:64px;height:64px;margin:6px auto 8px;border-radius:50%;background:var(--ok);color:#fff;font-size:34px;font-weight:800;display:grid;place-items:center;animation:lpop .6s}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin:10px 0 6px;max-height:50vh;overflow:auto}
+.pgrid button{background:var(--card2);border-radius:10px;padding:10px 4px;font:600 13px ui-monospace,Menlo,monospace;color:var(--ink)}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.dgrid button{background:var(--card2);border-radius:14px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink)}
+.dgrid svg{width:48px;height:44px}.dgrid b{font-size:14px}.dgrid small{font-size:11px;color:var(--mut)}
+/* cvičenie v kvíze */
+.exd{font-size:13.5px;color:var(--mut);margin:-4px 0 0}
+.exb{display:flex;gap:8px;margin-top:12px}.exb .btn{flex:1;margin:0}
+.fb code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:5px}
+@media (min-width:1000px){
+ .labp .lwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px;padding:0 18px 18px}
+ .labp .ltop{height:auto;max-height:none}
+ .labp.kbd .ltop{height:auto}
+ .labp.kbd .ltask{display:block}.labp.kbd .sbt{display:flex}
+ .lrings{grid-template-columns:1fr 1fr;max-width:520px;margin:0 auto}
+}
+.tsug[hidden]{display:none}
+body:has(.labp) .toast{bottom:auto;top:calc(env(safe-area-inset-top) + 64px)}
+.pact .btn{border:1px solid var(--line)}
+.tinp:focus,.tinp:focus-visible{outline:none!important;box-shadow:none!important}
+.labp.kbd .ldh{padding-top:5px;padding-bottom:5px}
+.lseg button{white-space:nowrap}
+.ltop.hast .tsvgw{bottom:40px}.ltop.hasb .tsvgw{top:38px}
+.tout .tl:first-child{}
 .exg .exh{display:flex;align-items:center;gap:12px;margin-bottom:12px}.exn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none}.ext2{flex:1;min-width:0}.ext2 b{display:block;font-size:17px}.ext2 small{color:var(--mut);font-size:13px}.exok{color:var(--ok);flex:none}.exok svg{width:26px;height:26px}.exm{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.exm button{font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--card2);color:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.exb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.exb .btn{margin:0;padding-left:8px;padding-right:8px}.exb .btn.sec{background:var(--card2)}.hlh{text-align:center}.hlh p{color:var(--mut);margin:6px 0 14px;font-size:15px}.hlh .btn{margin-top:14px}.hlcap{font-size:44px;margin-bottom:6px}.hlm b{display:block;font-size:54px;font-weight:800;line-height:1;letter-spacing:-.03em}.hlm small{color:var(--mut);font-weight:600}.hlv{display:block;font-size:22px;margin-top:12px}.hls{display:block;color:var(--mut);font-size:12.5px;margin-top:8px}.hlb{min-width:38px;height:30px;padding:0 6px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12.5px;flex:none;margin-right:12px}.hlq{padding:12px 16px;border-bottom:1px solid var(--line)}.hlq b{display:block;font-size:15px;line-height:1.35}.hlq small{display:block;color:var(--mut);font-size:13px;margin-top:4px}.hlq small span{color:var(--ok);font-weight:600}#qr{visibility:hidden}.exi{display:block;text-align:center;color:var(--mut);font-size:12.5px;margin-top:8px}.exf .trio{margin:4px 0 12px}
 </style>
 
@@ -451,8 +611,8 @@ const LAW=[];
 const STL={n:['nepoznám','var(--mut)'],l:['učím sa','var(--or)'],x:['neviem','var(--bad)'],u:['viem','var(--ok)']};
 const RT=[['Neviem','var(--bad)'],['Čiastočne','var(--or)'],['Viem','var(--ok)']];
 const KEY='ccna1-v1';
-const VER='2.3',VDATE='14. 12. 2026';
-const CHANGES=[['2.3','14. 12. 2026',['Nových vyše 230 otázok – teraz 634, aj viac otázok na tú istú vec z iného uhla','Každá otázka má vysvetlenie, prečo je odpoveď správna','Vyrovnané možnosti – správna odpoveď sa už nedá uhádnuť podľa dĺžky','Nové učivo: ARP a Neighbor Discovery (M9), ICMPv6 (M13)']],['2.2','14. 12. 2026',['Nová záložka Hlupák – z čoho si ešte hlupák, kde si neistý, čo ti ide a na čom sa zasekávaš','Opravené prázdne farebné pruhy pokroku v kartách exámov']],['2.1.1','14. 12. 2026',['Z testu sa dá odísť tlačidlom ✕, časovač je pod názvom testu','Skrytý posuvník medzi otázkami – na pohyb slúžia šípky alebo potiahnutie']],['2.1','14. 12. 2026',['Účet s menom a PINom – pokrok sa ukladá automaticky a prenesie sa na iné zariadenia','Zmena PINu a odhlásenie z ostatných zariadení v Nastaveniach']],['2.0','14. 12. 2026',['Učenie podľa 17 modulov CCNA 1 v7 v 6 skupinách','Checkpoint exam za každú skupinu a Final exam zo všetkých modulov','Vysvetlenie pri každej otázke – 634 otázok','Nové učivo: Siete dnes (M1) a Číselné sústavy (M5)','Odstránené ústne skúšanie – appka je čisto na učenie']],['1.0','14. 12. 2026',['Prvá verzia podľa kapitol učebnice']]];
+const VER='3.0',VDATE='14. 12. 2026';
+const CHANGES=[['3.0','14. 12. 2026',['Nová záložka Lab – simulátor Cisco IOS a príkazového riadka PC','11 labov s úlohami a automatickou kontrolou: switch, router, IPv6, SSH, ARP, hľadanie chýb, malá sieť','Sandbox – mini Packet Tracer: pridávaj zariadenia, zapájaj káble, konfiguruj','Panely zariadení so svietiacimi portami, zapnutie a vypnutie, animácia paketov pri pingu','Krátke cvičenia v konzole občas medzi otázkami – počítajú sa v Lab, nie v pokroku otázok','Prehľad, ako ti to ide prakticky aj teoreticky']],['2.3','14. 12. 2026',['Nových vyše 230 otázok – teraz 634, aj viac otázok na tú istú vec z iného uhla','Každá otázka má vysvetlenie, prečo je odpoveď správna','Vyrovnané možnosti – správna odpoveď sa už nedá uhádnuť podľa dĺžky','Nové učivo: ARP a Neighbor Discovery (M9), ICMPv6 (M13)']],['2.2','14. 12. 2026',['Nová záložka Hlupák – z čoho si ešte hlupák, kde si neistý, čo ti ide a na čom sa zasekávaš','Opravené prázdne farebné pruhy pokroku v kartách exámov']],['2.1.1','14. 12. 2026',['Z testu sa dá odísť tlačidlom ✕, časovač je pod názvom testu','Skrytý posuvník medzi otázkami – na pohyb slúžia šípky alebo potiahnutie']],['2.1','14. 12. 2026',['Účet s menom a PINom – pokrok sa ukladá automaticky a prenesie sa na iné zariadenia','Zmena PINu a odhlásenie z ostatných zariadení v Nastaveniach']],['2.0','14. 12. 2026',['Učenie podľa 17 modulov CCNA 1 v7 v 6 skupinách','Checkpoint exam za každú skupinu a Final exam zo všetkých modulov','Vysvetlenie pri každej otázke – 634 otázok','Nové učivo: Siete dnes (M1) a Číselné sústavy (M5)','Odstránené ústne skúšanie – appka je čisto na učenie']],['1.0','14. 12. 2026',['Prvá verzia podľa kapitol učebnice']]];
 const DSET={n:50,min:60,pass:70,order:'r',mix:true,auto:true,exAuto:true,vib:true,rq:true,showA:true,prep:10,pool:'all',theme:'auto',acc:'bl',bg:'black',fs:1,anim:'on',start:'ot'};
 const ACCS=[['re','Červená','#d62828'],['or','Oranžová','#e8590c'],['bl','Modrá','#0a66d8'],['gr','Zelená','#1e9e52'],['te','Tyrkysová','#0d9488'],['pu','Fialová','#7c3aed'],['pi','Ružová','#db2777']];
 function applyLook(){const r=document.documentElement,t=S.set;t.theme==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',t.theme);t.acc==='re'?r.removeAttribute('data-acc'):r.setAttribute('data-acc',t.acc);t.bg==='gray'?r.setAttribute('data-bg','gray'):r.removeAttribute('data-bg');+t.fs===1?r.removeAttribute('data-fs'):r.setAttribute('data-fs',String(t.fs));t.anim==='off'?r.setAttribute('data-anim','off'):r.removeAttribute('data-anim')}
@@ -537,7 +697,7 @@ const uuid4=()=>{try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}c
 if(!C.dev){C.dev=uuid4();csave()}
 const isAdm=()=>!!(C.token&&C.admin&&cloudOn());
 function devDesc(){const u=navigator.userAgent,os=/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Macintosh/.test(u)?'Mac':/Windows/.test(u)?'Windows':/Linux/.test(u)?'Linux':'Zariadenie',br=/Edg/.test(u)?'Edge':/CriOS|Chrome/.test(u)?'Chrome':/FxiOS|Firefox/.test(u)?'Firefox':/Safari/.test(u)?'Safari':'',pwa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;return os+(br?' · '+br:'')+(pwa?' · appka':'')+' · '+C.dev.slice(0,4)}
-const hasProg=()=>Object.keys(S.st||{}).length||Object.keys(S.tp||{}).length||(S.ex||[]).length;
+const hasProg=()=>Object.keys(S.st||{}).length||Object.keys((S.lab||{}).st||{}).length||Object.keys((S.lab||{}).ex||{}).length||Object.keys(S.tp||{}).length||(S.ex||[]).length;
 let aBusy=false;
 async function anonSync(){if(aBusy||C.token||!cloudOn()||!hasProg())return;aBusy=true;try{await rpc('uloz_zariadenie',{p_id:C.dev,p_popis:devDesc(),p_data:S});C.alast=Date.now();csave()}catch(e){}finally{aBusy=false}}
 let syncing=false,cTimer=null,cMode='login';
@@ -546,7 +706,7 @@ async function rpc(fn,args){const r=await fetch(CLOUD_URL.replace(/\/+$/,'')+'/r
  if(!r.ok)throw new Error((j&&(j.message||j.hint))||('Chyba servera ('+r.status+')'));if(j&&j.error)throw new Error(j.error);return j}
 function mergeS(a,b){if(!b)return a;const o=JSON.parse(JSON.stringify(a));o.st=o.st||{};
  for(const k in b.st||{}){const x=o.st[k],y=b.st[k];if(!x||((y.r||0)+(y.w||0))>((x.r||0)+(x.w||0)))o.st[k]=y}
- o.star=[...new Set([...(o.star||[]),...(b.star||[])])];
+ o.star=[...new Set([...(o.star||[]),...(b.star||[])])];o.lab=mergeLab(o.lab,b.lab);
  const ex=new Map();[...(o.ex||[]),...(b.ex||[])].forEach(e=>ex.set((e.t||e.d)+'|'+e.s+'|'+e.n,e));o.ex=[...ex.values()].sort((x,y)=>(x.t||0)-(y.t||0)).slice(-40);
  o.days=o.days||{};for(const d in b.days||{}){const x=o.days[d]||{a:0,r:0},y=b.days[d];o.days[d]={a:Math.max(x.a,y.a),r:Math.max(x.r,y.r)}}
  o.tp=o.tp||{};for(const k in b.tp||{}){const x=o.tp[k],y=b.tp[k];if(!x||(y.t||0)>(x.t||0))o.tp[k]=y}
@@ -597,7 +757,7 @@ function edgeSwipe(el){let sx=null,sy=0;el.addEventListener('touchstart',e=>{con
 
 /* ---------- main tabs ---------- */
 applyLook();
-let tab=['ot','sk','ma','st','hl','na'].includes(S.set.start)?S.set.start:'ot',GQ='',GSR=[],MQ='';
+let tab=['ot','sk','ma','lab','st','hl','na'].includes(S.set.start)?S.set.start:'ot',GQ='',GSR=[],MQ='';
 const row=(act,args,ic,t,n)=>`<button class="row" data-act="${act}" ${args}><span class="ic">${ic}</span><span class="t">${t}</span>${n!==undefined?`<span class="n">${n}</span>`:''}${I.chev}</button>`;
 const V={};
 const HLV=[[0,'Totálny hlupák','Zatiaľ si v CCNA čistý hlupák. Ale aj Cisco raz začínal ako jeden router v garáži.'],[15,'Hlupák v rozbehu','Už vieš, že sieť nie je len heslo od Wi-Fi. Začiatok to je.'],[35,'Polohlupák','Niečo už vieš, niečo tipuješ. Kamoš by sa ešte smial.'],[55,'Skoro nie hlupák','Ide ti to. Ešte pár dier a kamoš príde o argumenty.'],[75,'Hlupák už len miestami','Väčšinu dáš. Hlupák si už len tu a tam.'],[90,'Bývalý hlupák','CCNA ťa už nerozhodí. Hlupák si už len vo vtipoch.']];
@@ -684,7 +844,7 @@ V.na=()=>`<h1 class="lt">Nastavenia</h1>
  <h2 class="gh">Môj účet</h2><div class="group">${cloudHtml()}</div>
  <h2 class="gh">Final exam</h2><div class="group"><div class="srow"><span class="lab">Počet otázok</span>${seg('n',[[30,'30'],[40,'40'],[50,'50'],[60,'60']])}</div><div class="srow"><span class="lab">Časový limit</span>${seg('min',[[45,'45 min'],[60,'60 min'],[75,'75 min']])}</div><div class="srow"><span class="lab">Potrebná úspešnosť</span>${seg('pass',[[70,'70 %'],[80,'80 %'],[90,'90 %']])}</div><div class="srow inl"><span class="lab">Po zvolení odpovede ísť na ďalšiu</span>${tog('exAuto')}</div></div>
  <h2 class="gh">Precvičovanie testových otázok</h2><div class="group"><div class="srow"><span class="lab">Poradie otázok</span>${seg('order',[['r','Náhodne'],['s','Postupne']])}</div><div class="srow inl"><span class="lab">Chybné otázky zopakovať ešte v tom istom kole<small>kolo neskončí, kým ich nezodpovieš správne</small></span>${tog('rq')}</div><div class="srow inl"><span class="lab">Miešať poradie odpovedí</span>${tog('mix')}</div><div class="srow inl"><span class="lab">Po správnej odpovedi automaticky ďalej</span>${tog('auto')}</div><div class="srow inl"><span class="lab">V zoznamoch ukazovať správne odpovede<small>vypni, ak sa chceš skúšať aj pri prezeraní</small></span>${tog('showA')}</div><div class="srow inl"><span class="lab">Vibrácie<small>len na telefónoch, ktoré to podporujú</small></span>${tog('vib')}</div></div>
- <h2 class="gh">Vzhľad</h2><div class="group"><div class="srow"><span class="lab">Farba aplikácie<small>${(ACCS.find(a=>a[0]===S.set.acc)||ACCS[0])[1]}${S.set.acc==='bl'?' (predvolená)':''}</small></span><div class="swatches">${ACCS.map(([v,l,c])=>`<button class="sw" style="--c:${c}" data-act="set" data-k="acc" data-v="${v}" aria-pressed="${S.set.acc===v}" aria-label="${l}"></button>`).join('')}</div></div><div class="srow"><span class="lab">Režim</span>${seg('theme',[['auto','Systém'],['light','Svetlý'],['dark','Tmavý']])}</div><div class="srow"><span class="lab">Pozadie v tmavom režime</span>${seg('bg',[['black','Čierne'],['gray','Grafitové']])}</div><div class="srow"><span class="lab">Veľkosť písma</span>${seg('fs',[[0.9,'Menšie'],[1,'Normálne'],[1.1,'Väčšie'],[1.2,'Najväčšie']])}</div><div class="srow"><span class="lab">Animácie<small>obmedzené = bez pohybu, rýchlejšie na slabších mobiloch</small></span>${seg('anim',[['on','Plné'],['off','Obmedzené']])}</div><div class="srow"><span class="lab">Po otvorení zobraziť</span>${seg('start',[['ot','Otázky'],['sk','Exámy'],['ma','Učivo'],['st','Štatistiky'],['hl','Hlupák']])}</div><button class="row" data-act="lookReset" style="justify-content:center;color:var(--red);font-weight:600">Obnoviť predvolený vzhľad</button></div>
+ <h2 class="gh">Vzhľad</h2><div class="group"><div class="srow"><span class="lab">Farba aplikácie<small>${(ACCS.find(a=>a[0]===S.set.acc)||ACCS[0])[1]}${S.set.acc==='bl'?' (predvolená)':''}</small></span><div class="swatches">${ACCS.map(([v,l,c])=>`<button class="sw" style="--c:${c}" data-act="set" data-k="acc" data-v="${v}" aria-pressed="${S.set.acc===v}" aria-label="${l}"></button>`).join('')}</div></div><div class="srow"><span class="lab">Režim</span>${seg('theme',[['auto','Systém'],['light','Svetlý'],['dark','Tmavý']])}</div><div class="srow"><span class="lab">Pozadie v tmavom režime</span>${seg('bg',[['black','Čierne'],['gray','Grafitové']])}</div><div class="srow"><span class="lab">Veľkosť písma</span>${seg('fs',[[0.9,'Menšie'],[1,'Normálne'],[1.1,'Väčšie'],[1.2,'Najväčšie']])}</div><div class="srow"><span class="lab">Animácie<small>obmedzené = bez pohybu, rýchlejšie na slabších mobiloch</small></span>${seg('anim',[['on','Plné'],['off','Obmedzené']])}</div><div class="srow"><span class="lab">Po otvorení zobraziť</span>${seg('start',[['ot','Otázky'],['sk','Exámy'],['ma','Učivo'],['lab','Lab'],['st','Štatistiky'],['hl','Hlupák']])}</div><button class="row" data-act="lookReset" style="justify-content:center;color:var(--red);font-weight:600">Obnoviť predvolený vzhľad</button></div>
  <h2 class="gh">O aplikácii</h2><div class="group"><div class="row"><span class="ic">${I.flame.replace('<svg','<svg width="26" height="26" style="color:var(--red)"')}</span><span class="t">Verzia ${VER}<small>vydaná ${VDATE}</small></span></div>${row('changes','',I.doc,'Čo je nové')}<div class="row"><span class="ic">${I.q}</span><span class="t">Spustené ${matchMedia('(display-mode: standalone)').matches||navigator.standalone?'ako appka na ploche':'v prehliadači'}<small>${'serviceWorker' in navigator&&navigator.serviceWorker.controller?'offline režim zapnutý':'offline režim len v appke z GitHubu'}</small></span></div>${'serviceWorker' in navigator&&navigator.serviceWorker.controller?`<button class="row" data-act="update" style="justify-content:center;color:var(--blue);font-weight:600">Skontrolovať aktualizácie</button>`:''}</div>
  <h2 class="gh">Záloha kódom</h2><div class="group">${row('backup','',I.doc,'Zálohovať pokrok<small>skopíruje kód s celým pokrokom</small>')}${row('restore','',I.law,'Obnoviť zo zálohy<small>vlož skopírovaný kód</small>')}</div>
  <h2 class="gh">Vynulovať</h2><div class="group"><button class="row danger" data-act="resetCat">Vynulovať pokrok jednej témy…</button><button class="row danger" data-act="askReset" data-w="st">Vynulovať všetky testové otázky</button><button class="row danger" data-act="askReset" data-w="nt">Vymazať moje osnovy</button><button class="row danger" data-act="askReset" data-w="star">Odstrániť všetky hviezdičky</button><button class="row danger" data-act="askReset" data-w="ex">Vymazať históriu testov</button><button class="row danger" data-act="askReset" data-w="all" style="font-weight:800">Vynulovať úplne všetko</button></div>
@@ -877,7 +1037,7 @@ function rOral(p){const o=p.o,S3=subs(o.n),bar=(r)=>`<div class="nbar"><button c
 /* ---------- quiz ---------- */
 function startQuiz(list,o={}){if(!list.length){toast('V tejto skupine zatiaľ nie sú žiadne otázky');return}
  const ex=o.mode==='e';let arr=o.keep?list.slice():(ex||S.set.order==='r'?shuf(list):list.slice());if(ex)arr=arr.slice(0,o.n||S.set.n);
- const z={mode:ex?'e':'p',title:o.title||'Precvičovanie',items:arr.map(q=>({q,o:S.set.mix?shuf([0,1,2]):[0,1,2],a:null})),i:o.start||0,t0:Date.now(),min:o.min||S.set.min,g:o.g||'',end:ex?Date.now()+(o.min||S.set.min)*60000:0};
+ const z={mode:ex?'e':'p',title:o.title||'Precvičovanie',items:o.exOnly?o.exOnly.map(exItem):(ex||o.noEx?x=>x:exInsert)(arr.map(q=>({q,o:S.set.mix?shuf([0,1,2]):[0,1,2],a:null}))),i:o.start||0,t0:Date.now(),min:o.min||S.set.min,g:o.g||'',end:ex?Date.now()+(o.min||S.set.min)*60000:0};
  push({kind:'quiz',z,modal:true,cls:'qz',render:rQuiz,mount:mQuiz,refresh:p=>qUp(p,0),close:p=>clearInterval(p.z.tm)})}
 const startExam=(pool,o)=>{popAll();renderMain(true);startQuiz(pool||Q,Object.assign({mode:'e',title:'Skúška'},o||{}))};
 function rQuiz(p){const z=p.z,ex=z.mode==='e',n=z.items.length;
@@ -887,22 +1047,22 @@ function rQuiz(p){const z=p.z,ex=z.mode==='e',n=z.items.length;
  <div class="qr2"><button class="arr" id="qprev" data-act="prev" aria-label="Predchádzajúca">${I.left}</button><input type="range" id="qr" min="1" max="${n}" value="1" aria-label="Posun medzi otázkami"><button class="arr" id="qnext" data-act="next" aria-label="Ďalšia">${I.right}</button></div></div>`}
 function mQuiz(p){const z=p.z,el=p.el;qUp(p,0);
  $('#qr',el).addEventListener('input',e=>{const v=+e.target.value-1;if(v!==z.i){const d=v>z.i?1:-1;z.i=v;qUp(p,d,false,true)}});
- let sx=0,sy=0;const qb=$('#qb',el);qb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
- qb.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx;if(Math.abs(dx)>70&&Math.abs(t.clientY-sy)<60)go(p,dx<0?1:-1)},{passive:true});
+ let sx=0,sy=0;const qb=$('#qb',el);qb.addEventListener('touchstart',e=>{if(e.target.closest('.term,.tkeys,.tsug')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ qb.addEventListener('touchend',e=>{if(sx===null)return;const t=e.changedTouches[0],dx=t.clientX-sx;if(Math.abs(dx)>70&&Math.abs(t.clientY-sy)<60)go(p,dx<0?1:-1)},{passive:true});
  if(z.mode==='e')z.tm=setInterval(()=>{const left=z.end-Date.now(),t=$('#tmr',el);if(t){t.textContent=fmt(left);t.classList.toggle('warn',left<300000)}if(left<=0)finishExam(p)},250)}
-function qHtml(z,just){const it=z.items[z.i],q=it.q,ex=z.mode==='e',sh=!ex&&it.a!==null,cat=catOf(q.c);
+function qHtml(z,just){const it0=z.items[z.i];if(it0.cli)return exHTML(z,it0);const it=it0,q=it.q,ex=z.mode==='e',sh=!ex&&it.a!==null,cat=catOf(q.c);
  const ans=it.o.map((k,j)=>{let c='';if(sh){c=k===0?(it.a===0?'ok hit':'ok'):it.a===k?'bad':'dim'}else if(ex&&it.a===k)c='sel';
   return `<button class="ans ${c}" data-act="ans" data-k="${k}"><span class="L">${'ABC'[j]}</span><span class="tx">${esc(q.a[k])}</span>${sh&&k===0?I.check:''}${sh&&it.a===k&&k!==0?I.cross:''}</button>`}).join('');
  const fb=sh?`<div class="fb ${it.a===0?'g':'r'}">${it.a===0?I.check:I.cross}<span><b>${it.a===0?'Správne':'Nesprávne'}</b>${it.a===0?'':'Správna odpoveď je zvýraznená zelenou. '}${q.e?esc(q.e):''}</span></div><button class="pozri" data-act="mat" data-id="${q.t}"><span>Pozri učivo – téma <b>${q.t}</b></span>${I.book}</button>`:'';
  return `<div class="qcard${just?' just':''}"><span class="tag" style="--c:${cat.c}">${esc(cat.n)}${it.rq?' · opakovanie':''}</span><h2 class="qt">${esc(q.q)}</h2><div>${ans}</div>${fb}</div>`}
 function qUp(p,dir,just,fromRange){const z=p.z,el=p.el,it=z.items[z.i],n=z.items.length,qb=$('#qb',el);if(!qb)return;
- qb.innerHTML=qHtml(z,just);if(dir){qb.firstChild.classList.add(dir>0?'inr':'inl');qb.scrollTop=0}
+ qb.innerHTML=qHtml(z,just);if(it.cli)exMount(p,it);if(dir){qb.firstChild.classList.add(dir>0?'inr':'inl');qb.scrollTop=0}
  const s=stat(it.q.id),se=$('#qst',el);se.className='st st-'+s;se.textContent=STL[s][0];se.dataset.id=it.q.id;$('#qr',el).max=n;
  $('#qcnt',el).textContent=(z.i+1)+'/'+n;const sb=$('#qstar',el);sb.innerHTML=star(isStar(it.q.id));sb.setAttribute('aria-pressed',isStar(it.q.id));
  if(!fromRange)$('#qr',el).value=z.i+1;$('#qprev',el).disabled=z.i===0;$('#qnext',el).disabled=z.i===n-1;
- $('#qpi',el).style.width=z.items.filter(x=>x.a!==null).length/n*100+'%'}
+ $('#qst',el).style.visibility=$('#qstar',el).style.visibility=it.cli?'hidden':'';$('#qpi',el).style.width=z.items.filter(x=>x.a!==null).length/n*100+'%'}
 function go(p,d){const z=p.z,ni=z.i+d;if(ni<0||ni>=z.items.length)return;z.i=ni;qUp(p,d)}
-function answer(p,k){const z=p.z,it=z.items[z.i],n=z.items.length,i=z.i;
+function answer(p,k){const z=p.z,it=z.items[z.i],n=z.items.length,i=z.i;if(it.cli)return;
  if(z.mode==='p'){if(it.a!==null)return;it.a=k;const ok=k===0;record(it.q.id,ok);vib(ok?12:[40,60,40]);
   if(!ok&&S.set.rq&&!z.items.some((x,j)=>j>i&&x.q===it.q&&x.a===null))z.items.push({q:it.q,o:S.set.mix?shuf([0,1,2]):[0,1,2],a:null,rq:1});
   qUp(p,0,true);
@@ -946,7 +1106,7 @@ const A={
  grid:()=>{const z=top().z;sheet(`<h3>Prehľad otázok</h3><p class="note">${z.mode==='e'?'Modré sú zodpovedané.':'Zelené správne, červené chybné.'} Ťukni na číslo.</p><div class="grid">${z.items.map((x,j)=>`<button class="${z.mode==='e'?(x.a!==null?'done':''):(x.a===null?'':x.a===0?'g':'r')} ${j===z.i?'cur':''}" data-act="gridGo" data-i="${j}">${j+1}</button>`).join('')}</div>`)},
  gridGo:b=>{closeSheet();const p=top(),j=+b.dataset.i,d=Math.sign(j-p.z.i);p.z.i=j;qUp(p,d)},
  qmat:()=>{const p=top();openMat(p.z.items[p.z.i].q.t)},
- pdone:()=>{const z=top().z,a=z.items.filter(x=>x.a!==null);if(!a.length){pop();return}const s=a.filter(x=>x.a===0).length;stack.pop().el.remove();openRes({mode:'p',title:z.title,items:a,s,n:a.length,dur:Date.now()-z.t0})},
+ pdone:()=>{const z=top().z;if(z.items.every(x=>x.cli)){const d=z.items.filter(x=>x.a!==null),ok=d.filter(x=>x.a===0).length;pop();if(d.length)toast(`Konzola: ${ok} z ${d.length} úloh splnených`);return}const a=z.items.filter(x=>x.a!==null&&!x.cli);if(!a.length){pop();return}const s=a.filter(x=>x.a===0).length;stack.pop().el.remove();openRes({mode:'p',title:z.title,items:a,s,n:a.length,dur:Date.now()-z.t0})},
  finishAsk:()=>{const z=top().z,un=z.items.filter(x=>x.a===null).length;sheet(`<h3>Vyhodnotiť test?</h3><p class="note">${un?`Nezodpovedané: ${un} ${pl(un,'otázka','otázky','otázok')}. Rátajú sa ako chybné.`:'Všetky otázky máš zodpovedané.'}</p><button class="btn" data-act="finishNow">Vyhodnotiť</button><button class="btn sec" data-act="closeSheet">Pokračovať v teste</button><button class="btn txt" data-act="quit">Ukončiť bez vyhodnotenia</button>`)},
  finishNow:()=>finishExam(top()),
  exitAsk:()=>sheet(`<h3>Ukončiť test?</h3><p class="note">Odpovede sa nezapočítajú a test sa neuloží do histórie.</p><button class="btn" style="background:var(--bad)" data-act="quit">Ukončiť test</button><button class="btn sec" data-act="closeSheet">Pokračovať v teste</button><button class="btn txt" data-act="finishNow">Radšej vyhodnotiť</button>`),
@@ -1035,6 +1195,1381 @@ document.addEventListener('keydown',e=>{const p=top();if((e.target.tagName==='IN
  if(!p||p.kind!=='quiz'||$('.sbg'))return;const it=p.z.items[p.z.i],k='abc123'.indexOf(e.key.toLowerCase())%3;
  if(k>=0&&e.key.length===1){answer(p,it.o[k]);return}
  if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();go(p,1)}if(e.key==='ArrowLeft'){e.preventDefault();go(p,-1)}});
+/* CCNA Lab – jadro simulátora: zariadenia, adresy, L2/L3, ping, IOS CLI, príkazový riadok PC */
+const NET = (() => {
+'use strict';
+// ---------------- adresy ----------------
+const ip4 = s => { const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(String(s || '').trim()); if (!m) return null; const a = m.slice(1).map(Number); if (a.some(x => x > 255)) return null; return ((a[0] << 24) >>> 0) + (a[1] << 16) + (a[2] << 8) + a[3] };
+const s4 = n => [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
+const l2m = l => l ? (0xffffffff << (32 - l)) >>> 0 : 0;
+const m2l = m => { if (m == null) return -1; let l = 0; while (l < 32 && ((m >>> (31 - l)) & 1)) l++; return l2m(l) === m ? l : -1 };
+function ip6(s) {
+  s = String(s || '').trim().toLowerCase(); if (!s || !/^[0-9a-f:]+$/.test(s) || s.split('::').length > 2 || /:::/.test(s)) return null;
+  const [h, t] = s.split('::'); const H = h ? h.split(':') : [], T = t !== undefined ? (t ? t.split(':') : []) : null; let p;
+  if (T === null) { if (H.length !== 8) return null; p = H } else { const z = 8 - H.length - T.length; if (z < 1) return null; p = [...H, ...Array(z).fill('0'), ...T] }
+  if (p.some(x => !/^[0-9a-f]{1,4}$/.test(x))) return null; return p.reduce((a, x) => (a << 16n) + BigInt(parseInt(x, 16)), 0n)
+}
+function s6(n) {
+  const p = []; for (let i = 7; i >= 0; i--) p.push(Number((n >> BigInt(i * 16)) & 0xffffn).toString(16).toUpperCase());
+  let bs = -1, bl = 0; for (let i = 0; i < 8;) { if (p[i] === '0') { let j = i; while (j < 8 && p[j] === '0') j++; if (j - i > bl && j - i > 1) { bs = i; bl = j - i } i = j } else i++ }
+  return bs < 0 ? p.join(':') : p.slice(0, bs).join(':') + '::' + p.slice(bs + bl).join(':')
+}
+const ALL6 = (1n << 128n) - 1n;
+const m6 = l => l ? (ALL6 >> BigInt(128 - l)) << BigInt(128 - l) : 0n;
+const p6 = s => { const m = /^([0-9a-f:]+)\/(\d{1,3})$/i.exec(String(s || '').trim()); if (!m) return null; const n = ip6(m[1]), l = +m[2]; return n === null || l > 128 ? null : { n, l } };
+const same = (f, a, b, l) => f === 4 ? (((a ^ b) & l2m(l)) >>> 0) === 0 : ((a ^ b) & m6(l)) === 0n;
+const isLL = n => (n >> 118n) === 0x3fan;           // FE80::/10
+const isMC6 = n => (n >> 120n) === 0xffn;
+const astr = (f, n) => f === 4 ? s4(n) : s6(n);
+const parseAny = s => { const a = ip4(s); if (a !== null) return { f: 4, n: a }; const b = ip6(s); return b !== null ? { f: 6, n: b } : null };
+const netOf = (n, l) => (n & l2m(l)) >>> 0;
+function hostOk(ip, mask) { // platná adresa hostiteľa v sieti
+  const a = ip4(ip), m = ip4(mask), l = m2l(m); if (a === null || l < 1 || l > 30) return false;
+  const net = netOf(a, l), bc = (net | (~l2m(l) >>> 0)) >>> 0; return a !== net && a !== bc && (a >>> 24) !== 127 && (a >>> 24) < 224 && (a >>> 24) !== 0
+}
+// ---------------- pomocné ----------------
+const clone = o => JSON.parse(JSON.stringify(o));
+const pad = (s, n) => (s + '').padEnd(n);
+function h32(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return h >>> 0 }
+const XL = 'dsfd;kfoA,.iyewrkldJKDHSUBsgvca69834ncxv9873254k;fg87';
+function t7(p) { const s = (p.length * 7 + 3) % 13 + 2; let o = String(s).padStart(2, '0'); for (let i = 0; i < p.length; i++) o += (p.charCodeAt(i) ^ XL.charCodeAt((s + i) % XL.length)).toString(16).toUpperCase().padStart(2, '0'); return o }
+const B64 = './0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+function md5ish(p) { let h = h32('salt' + p), o = '$1$'; for (let i = 0; i < 4; i++) { o += B64[h % 64]; h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0 } o += '$'; for (let i = 0; i < 22; i++) { h = Math.imul(h ^ (h >>> 15) ^ i, 2246822519) >>> 0; o += B64[(h >>> 7) % 64] } return o }
+
+// ---------------- modely zariadení ----------------
+const SWP = [...Array(24)].map((_, i) => 'FastEthernet0/' + (i + 1)).concat(['GigabitEthernet0/1', 'GigabitEthernet0/2']);
+const MODEL = {
+  r: { m: 'ISR4331', n: 'Router', ports: ['GigabitEthernet0/0/0', 'GigabitEthernet0/0/1', 'GigabitEthernet0/0/2'] },
+  sw: { m: '2960-24TT', n: 'Switch', ports: SWP },
+  pc: { m: 'PC', n: 'PC', ports: ['FastEthernet0'] },
+  lt: { m: 'Laptop', n: 'Laptop', ports: ['FastEthernet0'] },
+  sv: { m: 'Server', n: 'Server', ports: ['FastEthernet0'] }
+};
+const isIOS = t => t === 'r' || t === 'sw';
+const isHost = t => t === 'pc' || t === 'lt' || t === 'sv';
+const short = n => n.replace('GigabitEthernet', 'Gig').replace('FastEthernet', 'Fa').replace('Loopback', 'Lo');
+const short2 = n => n.replace('GigabitEthernet', 'G').replace('FastEthernet', 'F');
+function iosDef(t) {
+  const ints = {}; MODEL[t].ports.forEach(n => ints[n] = { sh: t === 'r' }); if (t === 'sw') ints.Vlan1 = { sh: true };
+  return { host: MODEL[t].n, ints, con: { login: 0 }, vty: { login: 1, tr: 'all' }, aux: {}, users: {}, routes: [], r6: [], lookup: true, minlen: 0, spe: false, v6r: false, dom: '', rsa: 0, sshv: 0, gw: '', motd: null, es: null, ep: null, block: '' }
+}
+const hostDef = () => ({ ip: '', mask: '', gw: '', dns: '', ip6: '', len6: '64', gw6: '' });
+function newDev(t, n, x, y, id) { return { id: id || (t + Math.random().toString(36).slice(2, 8)), t, n, x, y, cfg: isIOS(t) ? iosDef(t) : hostDef(), start: null, arp: {}, mac: {} } }
+function macOf(d, ifn) {
+  const ports = MODEL[d.t].ports; let i = ports.indexOf(ifn); if (i < 0) i = 40 + (h32(ifn) % 200); const h = h32(d.id + d.t);
+  const b = [0x00, { r: 0x01, sw: 0x0d, pc: 0x60, lt: 0x90, sv: 0xd0 }[d.t], (h >>> 16) & 255, (h >>> 8) & 255, h & 255, (i + 1) & 255].map(x => x.toString(16).padStart(2, '0'));
+  return b[0] + b[1] + '.' + b[2] + b[3] + '.' + b[4] + b[5]
+}
+function eui(d, ifn) { const m = macOf(d, ifn).replace(/\./g, ''), b = m.match(/../g).map(x => parseInt(x, 16)); b[0] ^= 2; const g = [b[0], b[1], b[2], 0xff, 0xfe, b[3], b[4], b[5]]; let n = 0xfe80n << 112n; for (let i = 0; i < 8; i++)n += BigInt(g[i]) << BigInt((7 - i) * 8); return n }
+const winMac = m => m.replace(/\./g, '').match(/../g).join('-').toUpperCase();
+
+// ---------------- topológia ----------------
+const devById = (st, id) => st.devs.find(d => d.id === id);
+const devByName = (st, n) => st.devs.find(d => d.n.toLowerCase() === String(n).toLowerCase());
+const linkOf = (st, d, p) => st.links.find(l => (l.a[0] === d && l.a[1] === p) || (l.b[0] === d && l.b[1] === p));
+const peerOf = (l, d, p) => (l.a[0] === d && l.a[1] === p) ? l.b : l.a;
+function adminUp(d, p) { if (d.off) return false; if (isHost(d.t)) return true; const i = d.cfg.ints[p]; return !!i && !i.sh }
+function phyUp(st, d, p) {
+  if (!adminUp(d, p)) return false; if (/^Loopback/.test(p)) return true;
+  if (/^Vlan/.test(p)) { const v = p.slice(4); return MODEL.sw.ports.some(q => phyUp(st, d, q) && (vlanOf(d, q) === v || mode(d, q) === 'trunk')) }
+  const l = linkOf(st, d.id, p); if (!l) return false; const o = peerOf(l, d.id, p), od = devById(st, o[0]); return !!od && adminUp(od, o[1])
+}
+const vlanOf = (d, p) => (d.cfg.ints[p] && d.cfg.ints[p].vlan) || '1';
+const mode = (d, p) => (d.cfg.ints[p] && d.cfg.ints[p].mode) || 'access';
+function status(st, d, p) { if (!adminUp(d, p)) return ['administratively down', 'down']; if (phyUp(st, d, p)) return ['up', 'up']; return /^Vlan/.test(p) ? ['up', 'down'] : ['down', 'down'] }
+function addrs(d, p) { // { a4:[{n,l}], a6:[{n,l}], ll }
+  const r = { a4: [], a6: [], ll: null };
+  if (isHost(d.t)) {
+    const c = d.cfg, a = ip4(c.ip), m = ip4(c.mask), l = m2l(m); if (a !== null && l > 0) r.a4.push({ n: a, l });
+    const g = ip6(c.ip6), gl = +c.len6; if (g !== null && gl > 0 && gl <= 128 && !isLL(g)) r.a6.push({ n: g, l: gl }); r.ll = eui(d, p); return r
+  }
+  const i = d.cfg.ints[p]; if (!i) return r; const a = ip4(i.ip), m = ip4(i.mask), l = m2l(m); if (a !== null && l > 0) r.a4.push({ n: a, l });
+  for (const s of i.v6 || []) { const x = p6(s.replace(/\s*eui-64$/i, '')); if (!x) continue; let n = x.n; if (/eui-64$/i.test(s)) n = (n & m6(64)) | (eui(d, p) & ((1n << 64n) - 1n)); r.a6.push({ n, l: x.l }) }
+  if (r.a6.length || i.v6en || i.ll) r.ll = i.ll ? ip6(i.ll) : eui(d, p); return r
+}
+function eps(st) {
+  const r = [];
+  for (const d of st.devs) {
+    if (isHost(d.t)) { const p = 'FastEthernet0'; r.push(Object.assign({ d: d.id, p, up: phyUp(st, d, p) }, addrs(d, p))); continue }
+    for (const p of Object.keys(d.cfg.ints)) { if (d.t === 'sw' && !/^Vlan/.test(p)) continue; r.push(Object.assign({ d: d.id, p, up: phyUp(st, d, p) }, addrs(d, p))) }
+  }
+  return r
+}
+function graph(st) { // union-find nad koncovými bodmi a mostami switchov (podľa VLAN)
+  const par = {}, f = x => { while (par[x] && par[x] !== x) x = par[x] = par[par[x]] || par[x]; return x }, u = (a, b) => { par[a] = par[a] || a; par[b] = par[b] || b; const x = f(a), y = f(b); if (x !== y) par[x] = y };
+  const vl = new Set(['1']); st.devs.forEach(d => { if (d.t === 'sw') Object.entries(d.cfg.ints).forEach(([p, i]) => { if (i.vlan) vl.add(i.vlan); if (/^Vlan/.test(p)) vl.add(p.slice(4)) }) });
+  const nodes = (d, p) => d.t !== 'sw' ? ['E' + d.id + '|' + p] : mode(d, p) === 'trunk' ? [...vl].map(v => 'B' + d.id + ':' + v) : ['B' + d.id + ':' + vlanOf(d, p)];
+  const edges = [];
+  for (const l of st.links) {
+    const da = devById(st, l.a[0]), db = devById(st, l.b[0]); if (!da || !db || !phyUp(st, da, l.a[1])) continue;
+    const A = nodes(da, l.a[1]), Bn = nodes(db, l.b[1]);
+    let pairs = [];
+    if (A.length > 1 && Bn.length > 1) pairs = A.map((x, i) => [x, Bn[i]]);
+    else if (A.length > 1) pairs = [[A.find(x => x.endsWith(':1')) || A[0], Bn[0]]];
+    else if (Bn.length > 1) pairs = [[A[0], Bn.find(x => x.endsWith(':1')) || Bn[0]]];
+    else pairs = [[A[0], Bn[0]]];
+    for (const [x, y] of pairs) { u(x, y); edges.push({ x, y, px: [da.id, l.a[1]], py: [db.id, l.b[1]] }) }
+  }
+  for (const d of st.devs) if (d.t === 'sw') for (const p of Object.keys(d.cfg.ints)) if (/^Vlan/.test(p) && adminUp(d, p)) { const x = 'E' + d.id + '|' + p, y = 'B' + d.id + ':' + p.slice(4); u(x, y); edges.push({ x, y }) }
+  return { root: k => { par[k] = par[k] || k; return f(k) }, edges }
+}
+const epKey = e => 'E' + e.d + '|' + e.p;
+function ctx(st) { const E = eps(st), G = graph(st); return { st, E, G, root: e => G.root(epKey(e)) } }
+function owns(e, f, n) { return f === 4 ? e.a4.some(a => a.n === n) : (e.a6.some(a => a.n === n) || e.ll === n) }
+function findEp(C, root, f, n, not) { return C.E.find(e => e !== not && e.up && owns(e, f, n) && C.root(e) === root) }
+function lookup(C, d, f, dst) {
+  const mine = C.E.filter(e => e.d === d.id && e.up); let best = null;
+  const cand = (len, ep, nh, kind) => { if (!best || len > best.len || (len === best.len && kind === 'C' && best.kind !== 'C')) best = { len, ep, nh, kind } };
+  for (const e of mine) for (const a of (f === 4 ? e.a4 : e.a6)) if (same(f, a.n, dst, a.l)) cand(a.l, e, dst, 'C');
+  if (f === 6 && isLL(dst)) return null;
+  const R = f === 4 ? (d.cfg.routes || []).map(r => ({ n: ip4(r.n), l: m2l(ip4(r.m)), h: r.h })) : (d.cfg.r6 || []).map(r => { const x = p6(r.p); return x ? { n: x.n, l: x.l, h: r.h } : null }).filter(Boolean);
+  for (const r of R) {
+    if (r.n === null || r.l < 0 || !same(f, r.n, dst, r.l)) continue;
+    const ifn = normIf(d, r.h, true); if (ifn && typeof ifn === 'string') { const e = mine.find(x => x.p === ifn); if (e) cand(r.l, e, dst, 'S'); continue }
+    const h = f === 4 ? ip4(r.h) : ip6(r.h); if (h === null) continue;
+    for (const e of mine) for (const a of (f === 4 ? e.a4 : e.a6)) if (same(f, a.n, h, a.l)) cand(r.l, e, h, 'S')
+  }
+  return best
+}
+function hostEp(C, d) {
+  if (isHost(d.t)) return C.E.find(e => e.d === d.id);
+  const s = C.E.filter(e => e.d === d.id && e.up && (e.a4.length || e.a6.length)); return s[0] || C.E.find(e => e.d === d.id)
+}
+function send(C, from, f, dst, src) {
+  let cur = from, transit = false, first = true, miss = false; const path = [];
+  for (let ttl = 0; ttl < 30; ttl++) {
+    const D = devById(C.st, cur); if (C.E.some(e => e.d === cur && e.up && owns(e, f, dst))) return { res: 'ok', dev: cur, path, miss, src, ttl };
+    let eg, nh;
+    if (D.t !== 'r') {
+      if (transit) return { res: '.', at: cur, path, src };
+      const ep = hostEp(C, D), host = isHost(D.t);
+      if (!ep || !ep.up) return { res: host ? 'gf' : '.', at: cur, path, src, why: 'down' };
+      const own = f === 4 ? ep.a4[0] : (ep.a6[0] || (ep.ll != null ? { n: ep.ll, l: 64 } : null));
+      if (!own) return { res: host ? 'gf' : '.', at: cur, path, src, why: 'noip' };
+      if (src == null) src = own.n;
+      const on = f === 4 ? same(4, own.n, dst, own.l) : (isLL(dst) || ep.a6.some(a => same(6, a.n, dst, a.l)));
+      if (on) nh = dst; else {
+        const g = f === 4 ? ip4(D.cfg.gw) : (host ? ip6(D.cfg.gw6) : null);
+        if (g === null) return { res: host ? 'gf' : '.', at: cur, path, src, why: 'nogw' }; nh = g
+      }
+      eg = ep
+    } else {
+      if (transit && f === 6 && !D.cfg.v6r) return { res: '.', at: cur, path, src, why: 'v6r' };
+      const r = lookup(C, D, f, dst); if (!r) return { res: transit ? 'U' : '.', at: cur, path, src, why: 'noroute' };
+      eg = r.ep; nh = r.nh;
+      if (src == null) src = f === 4 ? eg.a4[0].n : (eg.a6[0] ? eg.a6[0].n : eg.ll)
+    }
+    const T = findEp(C, C.root(eg), f, nh, eg);
+    if (!T) return { res: first && isHost(D.t) ? 'H' : '.', at: cur, path, src, why: 'arp', nh };
+    if (!D.arp[f + ':' + astr(f, nh)] && !(first && isHost(D.t))) miss = true;
+    path.push({ d: cur, eg, nh, T }); cur = T.d; transit = true; first = false
+  }
+  return { res: '.', at: cur, path, src, why: 'ttl' }
+}
+function bfs(C, a, b) { // cesta cez L2 graf
+  const adj = {}; for (const e of C.G.edges) { (adj[e.x] = adj[e.x] || []).push([e.y, e, 0]); (adj[e.y] = adj[e.y] || []).push([e.x, e, 1]) }
+  const prev = { [a]: null }, q = [a]; while (q.length) { const x = q.shift(); if (x === b) break; for (const [y, e, r] of adj[x] || []) if (!(y in prev)) { prev[y] = [x, e, r]; q.push(y) } }
+  if (!(b in prev)) return []; const out = []; let x = b; while (prev[x]) { const [p, e, r] = prev[x]; out.unshift({ from: p, to: x, e, r }); x = p } return out
+}
+function learn(C, path, f) {
+  for (const h of path) {
+    const D = devById(C.st, h.d), T = devById(C.st, h.T.d), tm = macOf(T, h.T.p), sm = macOf(D, h.eg.p);
+    D.arp[f + ':' + astr(f, h.nh)] = { m: tm, p: h.eg.p };
+    const back = f === 4 ? h.eg.a4[0] : (h.eg.a6[0] || { n: h.eg.ll }); if (back) T.arp[f + ':' + astr(f, back.n)] = { m: sm, p: h.T.p };
+    for (const s of bfs(C, epKey(h.eg), epKey(h.T))) {
+      const e = s.e; if (!e.px) continue; const toSide = s.r ? e.px : e.py, fromSide = s.r ? e.py : e.px;
+      const vl = s.to[0] === 'B' ? s.to.split(':')[1] : '1';
+      const ts = devById(C.st, toSide[0]); if (ts.t === 'sw') ts.mac[sm] = { p: toSide[1], v: vl };
+      const fs = devById(C.st, fromSide[0]); if (fs.t === 'sw') fs.mac[tm] = { p: fromSide[1], v: s.from[0] === 'B' ? s.from.split(':')[1] : vl }
+    }
+  }
+}
+// ping: vráti { ok, marks:[...], f, dst, r1, r2, hopIp }
+function ping(st, fromId, target, n) {
+  const t = parseAny(target); if (!t) return null; const C = ctx(st), D = devById(st, fromId);
+  const r1 = send(C, fromId, t.f, t.n); let r2 = null, ok = false;
+  if (r1.path.length) learn(C, r1.path, t.f);
+  if (r1.res === 'ok') { r2 = send(C, r1.dev, t.f, r1.src); ok = r2.res === 'ok'; if (r2.path.length) learn(C, r2.path, t.f) }
+  const miss = ok && (r1.miss || (r2 && r2.miss));
+  const code = ok ? '!' : r1.res === 'ok' ? '.' : r1.res; const marks = [];
+  for (let i = 0; i < n; i++) marks.push(ok ? (miss && i === 0 && !isHost(D.t) ? '.' : '!') : code === 'U' && !isHost(D.t) ? (i % 2 ? '.' : 'U') : code);
+  if (ok && miss && isHost(D.t)) marks[0] = '.';
+  const last = r1.path[r1.path.length - 1]; let hopIp = null;
+  if (r1.res === 'U' && last) { const a = t.f === 4 ? last.T.a4[0] : (last.T.a6[0] || { n: last.T.ll }); hopIp = a ? astr(t.f, a.n) : null }
+  return { ok, marks, f: t.f, dst: t.n, r1, r2, hopIp, src: r1.src, ttl: ok ? r1.ttl : 0, dstDev: ok ? devById(st, r1.dev) : null }
+}
+function trace(st, fromId, target) {
+  const t = parseAny(target); if (!t) return null; const C = ctx(st), r = send(C, fromId, t.f, t.n), hops = [];
+  for (const h of r.path) { const a = t.f === 4 ? h.T.a4.find(x => true) : (h.T.a6[0] || { n: h.T.ll }); const isDst = r.res === 'ok' && h === r.path[r.path.length - 1]; const back = send(C, h.T.d, t.f, r.src); hops.push(back.res === 'ok' ? astr(t.f, isDst ? t.n : (a ? a.n : t.n)) : null) }
+  if (r.res === 'ok' && !r.path.length) hops.push(astr(t.f, t.n));
+  return { ok: r.res === 'ok', hops, f: t.f }
+}
+
+// ---------------- konfigurácia: výpisy ----------------
+const pw = (o, key) => o ? `${key} ${o.e ? '7 ' + t7(o.p) : o.p}` : null;
+function runCfg(d, c) {
+  c = c || d.cfg; const L = [], r = d.t === 'r';
+  L.push('!', r ? 'version 16.9' : 'version 15.0', 'no service timestamps log datetime msec', 'no service timestamps debug datetime msec', c.spe ? 'service password-encryption' : 'no service password-encryption', '!', 'hostname ' + c.host, '!');
+  if (c.es) L.push('enable secret 5 ' + md5ish(c.es)); if (c.ep) L.push(pw(c.ep, 'enable password')); if (c.es || c.ep) L.push('!');
+  if (r) L.push('no ip cef'); if (c.v6r) L.push('ipv6 unicast-routing'); if (r) L.push('!', 'no ipv6 cef', '!');
+  for (const [u, x] of Object.entries(c.users)) L.push(`username ${u}${x.pr ? ' privilege ' + x.pr : ''} ${x.s ? 'secret 5 ' + md5ish(x.p) : pw(x, 'password')}`);
+  if (Object.keys(c.users).length) L.push('!');
+  if (c.rsa) L.push('ip ssh version ' + (c.sshv === 2 ? '2' : '1.99').replace('1.99', '1'));
+  if (!c.lookup) L.push('no ip domain-lookup'); if (c.dom) L.push('ip domain-name ' + c.dom);
+  if (c.minlen) L.push('security passwords min-length ' + c.minlen); if (c.block) L.push('login block-for ' + c.block);
+  L.push('!', r ? 'spanning-tree mode pvst' : 'spanning-tree mode pvst', '!');
+  const names = Object.keys(c.ints).sort((a, b) => ifOrder(a) - ifOrder(b) || a.localeCompare(b, 'en', { numeric: true }));
+  for (const n of names) {
+    const i = c.ints[n]; L.push('interface ' + n); if (i.desc) L.push(' description ' + i.desc);
+    if (d.t === 'sw' && !/^Vlan/.test(n)) { if (i.vlan && i.vlan !== '1') L.push(' switchport access vlan ' + i.vlan); if (i.mode) L.push(' switchport mode ' + i.mode) }
+    if (i.ip) L.push(` ip address ${i.ip} ${i.mask}`); else if (r || /^Vlan/.test(n)) L.push(' no ip address');
+    if (!/^(Vlan|Loopback)/.test(n)) { if (i.dup && i.dup !== 'auto') L.push(' duplex ' + i.dup); else if (r) L.push(' duplex auto'); if (i.spd && i.spd !== 'auto') L.push(' speed ' + i.spd); else if (r) L.push(' speed auto') }
+    if (i.ll) L.push(` ipv6 address ${i.ll.toUpperCase()} link-local`); if (i.v6en) L.push(' ipv6 enable'); for (const v of i.v6 || []) L.push(' ipv6 address ' + v.toUpperCase().replace('EUI-64', 'eui-64'));
+    if (i.sh) L.push(' shutdown'); L.push('!')
+  }
+  if (r) L.push('ip classless'); if (c.gw) L.push('ip default-gateway ' + c.gw);
+  for (const x of c.routes) L.push(`ip route ${x.n} ${x.m} ${x.h}`);
+  L.push('!', 'ip flow-export version 9', '!'); for (const x of c.r6) L.push(`ipv6 route ${x.p.toUpperCase()} ${x.h.toUpperCase()}`); if (c.r6.length) L.push('!');
+  if (c.motd !== null && c.motd !== undefined) L.push('banner motd ^C' + c.motd + '^C', '!');
+  L.push('!', 'line con 0'); if (c.con.to) L.push(' exec-timeout ' + c.con.to); if (c.con.sync) L.push(' logging synchronous'); if (c.con.p) L.push(' ' + pw(c.con.p, 'password')); if (c.con.login) L.push(c.con.login === 'local' ? ' login local' : ' login');
+  L.push('!'); if (r) L.push('line aux 0', '!');
+  const vt = () => { if (c.vty.to) L.push(' exec-timeout ' + c.vty.to); if (c.vty.p) L.push(' ' + pw(c.vty.p, 'password')); if (c.vty.login) L.push(c.vty.login === 'local' ? ' login local' : ' login'); if (c.vty.tr && c.vty.tr !== 'all') L.push(' transport input ' + c.vty.tr) };
+  L.push('line vty 0 4'); vt(); L.push('line vty 5 15'); vt(); L.push('!', '!', '!', 'end');
+  const body = L.join('\n'); return body
+}
+const ifOrder = n => /^Fast/.test(n) ? 1 : /^Gig/.test(n) ? 2 : /^Serial/.test(n) ? 3 : /^Loop/.test(n) ? 0 : 4;
+const cfgEq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+// ---------------- rozhrania – názvy ----------------
+const IFT = ['GigabitEthernet', 'FastEthernet', 'Vlan', 'Loopback', 'Serial'];
+function normIf(d, s, quiet) {
+  if (!s || !isIOS(d.t)) return null; const m = /^([a-z]+)\s*(\d+(?:\/\d+)*)$/i.exec(String(s).trim()); if (!m) return null;
+  const t = IFT.filter(x => x.toLowerCase().startsWith(m[1].toLowerCase())); if (t.length !== 1) return null; const n = t[0] + m[2];
+  if (d.cfg.ints[n]) return n;
+  if (quiet) return null;
+  if (t[0] === 'Loopback' && /^\d+$/.test(m[2]) && +m[2] < 2147483648) return { make: n, lo: 1 };
+  if (t[0] === 'Vlan' && d.t === 'sw' && /^\d+$/.test(m[2]) && +m[2] >= 1 && +m[2] <= 4094) return { make: n };
+  return null
+}
+function parseRange(d, s) {
+  const out = [];
+  for (let part of s.split(',')) {
+    part = part.replace(/\s+/g, ''); const m = /^([a-z]+)((?:\d+\/)*)(\d+)(?:-(?:[a-z]+(?:\d+\/)*)?(\d+))?$/i.exec(part); if (!m) return null;
+    const a = +m[3], b = m[4] ? +m[4] : a; if (b < a) return null;
+    for (let k = a; k <= b; k++) { const n = normIf(d, m[1] + m[2] + k, true); if (!n) return null; out.push(n) }
+  }
+  return out.length ? out : null
+}
+
+// ---------------- CLI: gramatika ----------------
+const ARGV = {
+  'A.B.C.D': t => ip4(t) !== null, 'X:X:X:X::X': t => ip6(t) !== null, 'X:X:X:X::X/<0-128>': t => !!p6(t), WORD: () => true, LINE: () => true,
+  IF: (t, s) => !!normIf(s.d, t), 'NH': () => true
+};
+const N = (w, d, f, c) => ({ w, d, f, c });
+function argOk(w, t, s) { const k = w.slice(1, -1); if (ARGV[k]) return ARGV[k](t, s); const m = /^(\d+)-(\d+)$/.exec(k); if (m) return /^\d+$/.test(t) && +t >= +m[1] && +t <= +m[2]; return true }
+// výsledok parsovania: {node, args, err, pos, path}
+function parse(tree, toks, s) {
+  let level = tree, args = [], node = null, path = [];
+  for (let i = 0; i < toks.length; i++) {
+    const t = toks[i], tl = t.v.toLowerCase();
+    if (!level || !level.length) return { err: 'inv', pos: t.i };
+    const kws = level.filter(n => n.w[0] !== '<' && n.w.toLowerCase().startsWith(tl));
+    const ex = kws.find(n => n.w.toLowerCase() === tl);
+    let pick = ex || (kws.length === 1 ? kws[0] : null);
+    if (!pick && kws.length > 1) return { err: 'amb', pos: t.i, tok: t.v };
+    if (!pick) { pick = level.find(n => n.w[0] === '<' && argOk(n.w, t.v, s)); if (!pick) return { err: 'inv', pos: t.i }
+      if (pick.w === '<LINE>') { args.push(s._raw.slice(t.i)); path.push('<LINE>'); node = pick; return { node, args, path } }
+      args.push(t.v) } else path.push(pick.w);
+    node = pick; level = typeof pick.c === 'function' ? pick.c(s) : pick.c
+  }
+  if (!node) return { err: 'none' };
+  if (!node.f) return { err: 'inc' };
+  return { node, args, path }
+}
+function step(level, t, s) { // jeden krok bez kontroly úplnosti
+  const tl = t.v.toLowerCase(); const kws = (level || []).filter(n => n.w[0] !== '<' && n.w.toLowerCase().startsWith(tl));
+  const pick = kws.find(n => n.w.toLowerCase() === tl) || (kws.length === 1 ? kws[0] : null) || (kws.length ? null : (level || []).find(n => n.w[0] === '<' && argOk(n.w, t.v, s)));
+  return pick || null
+}
+const kids = (n, s) => typeof n.c === 'function' ? n.c(s) : (n.c || []);
+function helpList(tree, toks, partial, s) {
+  let level = tree, node = null;
+  for (const t of toks) { node = step(level, t, s); if (!node) return null; if (node.w === '<LINE>') { level = []; break } level = kids(node, s) }
+  const out = []; if (partial !== null) { for (const n of level || []) if (n.w[0] !== '<' && n.w.toLowerCase().startsWith(partial.toLowerCase())) out.push(n.w); return out.length ? [out.join('  ')] : null }
+  const w = Math.max(10, ...(level || []).map(n => n.w.length + 2));
+  for (const n of level || []) out.push('  ' + pad(n.w, w) + (n.d || ''));
+  if (node && node.f) out.push('  <cr>');
+  return out
+}
+function tokenize(line) {
+  const toks = []; const re = /\S+/g; let m; while ((m = re.exec(line))) toks.push({ v: m[0], i: m.index });
+  // zlúčenie "g 0/0/0" -> "g0/0/0" za slovom interface/interfaces
+  for (let i = 1; i < toks.length - 1; i++) {
+    const p = toks[i - 1].v.toLowerCase(), a = toks[i].v, b = toks[i + 1].v;
+    if (((p.length >= 3 && ('interfaces'.startsWith(p))) || p === 'range') && /^[a-z]+$/i.test(a) && /^\d+(\/\d+)*$/.test(b) && IFT.some(x => x.toLowerCase().startsWith(a.toLowerCase()))) { toks[i] = { v: a + b, i: toks[i].i }; toks.splice(i + 1, 1) }
+  }
+  return toks
+}
+
+// ---------------- CLI: relácia ----------------
+const CFGMODES = ['conf', 'if', 'rng', 'line'];
+function prompt(s) {
+  if (s.host) return s.rem ? prompt(s.rem) : (s.ask ? '' : 'C:\\>');
+  if (s.ask) return '';
+  const h = s.d.cfg.host; return { idle: '', user: h + '>', priv: h + '#', conf: h + '(config)#', if: h + '(config-if)#', rng: h + '(config-if-range)#', line: h + '(config-line)#' }[s.mode]
+}
+function newSession(st, d, kind) { // kind: 'con' | 'vty' | 'host'
+  const s = { st, d, line: kind === 'vty' ? 'vty' : 'con', mode: kind === 'vty' ? 'user' : 'idle', hist: [], hi: -1, ask: null, host: isHost(d.t) };
+  return s
+}
+function used(s, txt) { const u = s.st.used = s.st.used || {}; const k = s.d.n; const a = u[k] = u[k] || []; if (!a.includes(txt)) { a.push(txt); if (a.length > 80) a.shift() } }
+const ask = (s, q, hide, fn) => { s.ask = { q, hide, fn } };
+function bootLines(d) {
+  const r = d.t === 'r'; return r ? ['System Bootstrap, Version 16.9(4r), RELEASE SOFTWARE', 'Copyright (c) 1994-2019 by cisco Systems, Inc.', '', 'Initializing Hardware ...', 'Self decompressing the image : ################################ [OK]', '', 'Cisco IOS XE Software, Version 16.09.04', 'cisco ISR4331/K9 (1RU) processor with 1795999K/6147K bytes of memory.', '3 Gigabit Ethernet interfaces', '32768K bytes of non-volatile configuration memory.']
+    : ['C2960 Boot Loader (C2960-HBOOT-M) Version 12.2(25r)FX, RELEASE SOFTWARE (fc4)', 'POST: CPU MIC register Tests : Begin', 'POST: CPU MIC register Tests : End, Status Passed', 'POST: Ethernet Controller Test : Begin', 'POST: Ethernet Controller Test : End, Status Passed', 'Loading "flash:/c2960-lanbasek9-mz.150-2.SE4.bin"...########################## [OK]', '', 'Cisco IOS Software, C2960 Software (C2960-LANBASEK9-M), Version 15.0(2)SE4', '24 FastEthernet interfaces', '2 Gigabit Ethernet interfaces']
+}
+// spustenie relácie – úvodný text
+function start(s) {
+  if (s.host) return ['Cisco Packet Tracer PC Command Line 1.0', ''];
+  if (s.line === 'vty') return login(s);
+  return ['', 'Press RETURN to get started!', '']
+}
+function login(s) {
+  const c = s.d.cfg, L = c[s.line], out = [];
+  if (c.motd) out.push(...c.motd.split('\n'));
+  if (s.line === 'vty' && L.login === 1 && !L.p) { out.push('', 'Password required, but none set'); s.closed = true; return out }
+  if (L.login === 'local') { out.push('', 'User Access Verification', ''); askUser(s, 0); return out }
+  if (L.login === 1 && L.p) { out.push('', 'User Access Verification', ''); askPw(s, 0); return out }
+  s.mode = 'user'; return out
+}
+function askPw(s, n) { ask(s, 'Password: ', true, v => { if (v === s.d.cfg[s.line].p.p) { s.mode = 'user'; return [] } if (n >= 2) { if (s.line === 'vty') { s.closed = true; return ['% Bad passwords'] } s.mode = 'idle'; return ['% Bad passwords', '', 'Press RETURN to get started!'] } askPw(s, n + 1); return [] }) }
+function askUser(s, n) { ask(s, 'Username: ', false, u => { ask(s, 'Password: ', true, v => { const x = s.d.cfg.users[u]; if (x && x.p === v) { s.mode = 'user'; s.user = u; return [] } if (n >= 2) { if (s.line === 'vty') { s.closed = true; return ['% Login invalid', '', '% Bad passwords'] } s.mode = 'idle'; return ['% Login invalid', '', 'Press RETURN to get started!'] } askUser(s, n + 1); return ['% Login invalid', ''] }); return [] }) }
+function exitLine(s) {
+  if (s.line === 'vty') { s.closed = true; return [] }
+  s.mode = 'idle'; return ['', s.d.cfg.host + ' con0 is now available', '', '', '', '', 'Press RETURN to get started.', '']
+}
+// hlavný vstup – vráti pole riadkov (reťazec alebo {t, w:ms})
+function exec(s, raw) {
+  if (s.host) return hostExec(s, raw);
+  if (s.ask) { const a = s.ask; s.ask = null; return a.fn(raw) || [] }
+  if (s.banner) return bannerLine(s, raw);
+  if (s.mode === 'idle') return login(s);
+  const line = raw.replace(/\s+$/, ''); if (!line.trim()) return [];
+  if (line.trim() === '?' || /\?$/.test(line)) return help(s, line);
+  s.hist.push(line.trim()); if (s.hist.length > 30) s.hist.shift();
+  return run(s, line)
+}
+function treeFor(s) { const m = s.mode; return m === 'user' ? T_USER(s) : m === 'priv' ? T_PRIV(s) : m === 'conf' ? T_CONF(s) : (m === 'if' || m === 'rng') ? T_IF(s) : T_LINE(s) }
+function help(s, line) {
+  const body = line.replace(/\?$/, ''); let tree = treeFor(s), tk = tokenize(body), neg = false;
+  if (CFGMODES.includes(s.mode) && tk.length && 'no'.startsWith(tk[0].v.toLowerCase()) && tk[0].v.length >= 1 && tk[0].v.toLowerCase() === 'no' && (tk.length > 1 || /\s$/.test(body))) { tk = tk.slice(1); neg = true }
+  if (CFGMODES.includes(s.mode) && tk.length && tk[0].v.toLowerCase() === 'do' && (tk.length > 1 || /\s$/.test(body))) { tk = tk.slice(1); tree = T_PRIV(s) }
+  const partial = /\s$/.test(body) || !body ? null : tk.pop().v;
+  s._raw = body; const r = helpList(tree, tk, partial, s);
+  return r ? r : ['% Unrecognized command']
+}
+function complete(s, line) { // Tab
+  if (s.host || s.ask) return line; let tree = treeFor(s); const tk = tokenize(line); if (!tk.length || /\s$/.test(line)) return line;
+  let pre = 0; if (CFGMODES.includes(s.mode) && tk[0].v.toLowerCase() === 'no' && tk.length > 1) pre = 1;
+  if (CFGMODES.includes(s.mode) && tk[0].v.toLowerCase() === 'do' && tk.length > 1) { pre = 1; tree = T_PRIV(s) }
+  const last = tk[tk.length - 1]; s._raw = line; let level = tree;
+  for (const t of tk.slice(pre, -1)) { const n = step(level, t, s); if (!n) return line; level = kids(n, s) }
+  const m = (level || []).filter(n => n.w[0] !== '<' && n.w.toLowerCase().startsWith(last.v.toLowerCase()));
+  if (m.length !== 1) { // rozhranie
+    if (/^int/i.test((tk[tk.length - 2] || {}).v || '')) { const n = normIf(s.d, last.v, true); if (n) return line.slice(0, last.i) + n + ' ' } return line }
+  return line.slice(0, last.i) + m[0].w + ' '
+}
+function err(s, r, line) {
+  const p = prompt(s).length;
+  if (r.err === 'amb') return [`% Ambiguous command: "${line.trim()}"`];
+  if (r.err === 'inc') return ['% Incomplete command.', ''];
+  return [' '.repeat(p + (r.pos || 0)) + '^', "% Invalid input detected at '^' marker.", '']
+}
+function run(s, line) {
+  const m = s.mode; let toks = tokenize(line), tree = treeFor(s), neg = false, viaDo = false; s._raw = line;
+  if (CFGMODES.includes(m) && toks.length && toks[0].v.toLowerCase() === 'do') { if (toks.length < 2) return ['% Incomplete command.']; s._raw = line; toks = toks.slice(1); tree = T_PRIV(s); viaDo = true }
+  else if (CFGMODES.includes(m) && toks.length && toks[0].v.toLowerCase() === 'no') { if (toks.length < 2) return ['% Incomplete command.']; toks = toks.slice(1); neg = true }
+  let r = parse(tree, toks, s);
+  if (r.err && !viaDo && ['if', 'rng', 'line'].includes(m)) { const r2 = parse(T_CONF(s), toks, s); if (!r2.err) { r = r2; s.mode = 'conf' } }
+  if (r.err) {
+    if ((m === 'user' || m === 'priv') && r.err === 'inv' && toks.length === 1 && r.pos === 0) {
+      return (s.d.cfg.lookup ? [`Translating "${toks[0].v}"...domain server (255.255.255.255)`, { t: '% Unknown command or computer name, or unable to find computer address', w: 900 }] : ['% Unknown command or computer name, or unable to find computer address'])
+    }
+    return err(s, r, line)
+  }
+  used(s, (neg ? 'no ' : '') + r.path.filter(x => x[0] !== '<').join(' '));
+  s.neg = neg; const prev = s.mode; if (viaDo) s.mode = 'priv';
+  let out = r.node.f(s, r.args, neg) || [];
+  if (viaDo) s.mode = prev;
+  return out
+}
+function bannerLine(s, raw) {
+  const b = s.banner, k = raw.indexOf(b.d);
+  if (k >= 0) { b.t.push(raw.slice(0, k)); s.d.cfg.motd = b.t.join('\n'); s.banner = null; return [] }
+  b.t.push(raw); return []
+}
+// ---------------- IOS príkazy ----------------
+const isR = s => s.d.t === 'r';
+const ifc = s => s.ifs.map(n => s.d.cfg.ints[n]);
+function lmsg(s, n, up) { const st = status(s.st, s.d, n); return up ? (st[0] === 'up' ? [`%LINK-5-CHANGED: Interface ${n}, changed state to up`, `%LINEPROTO-5-UPDOWN: Line protocol on Interface ${n}, changed state to ${st[1]}`] : (/^Vlan/.test(n) ? [`%LINK-5-CHANGED: Interface ${n}, changed state to up`] : [])) : [`%LINK-5-CHANGED: Interface ${n}, changed state to administratively down`, `%LINEPROTO-5-UPDOWN: Line protocol on Interface ${n}, changed state to down`] }
+function peerMsgs(s, n, up) { // správy pre susedné zariadenie sa nezobrazujú – len stav
+  return [] }
+function cpw(s, p) { return { p, e: !!s.d.cfg.spe } }
+function minOk(s, p) { const m = s.d.cfg.minlen; return !m || p.length >= m }
+const tooShort = s => [`% Password too short - must be at least ${s.d.cfg.minlen} characters. Password configured unsuccessfully.`];
+function doSave(s) { s.d.start = clone(s.d.cfg); return ['Building configuration...', { t: '[OK]', w: 500 }] }
+function doReload(s) {
+  const out = []; const d = s.d; d.cfg = d.start ? clone(d.start) : iosDef(d.t); d.arp = {}; d.mac = {};
+  bootLines(d).forEach((l, i) => out.push({ t: l, w: i === 0 ? 400 : 120 }));
+  if (!d.start && d.t === 'r') { out.push({ t: '', w: 300 }, '         --- System Configuration Dialog ---', '', 'Would you like to enter the initial configuration dialog? [yes/no]: '); s.mode = 'idle'; ask(s, '', false, () => ['', 'Press RETURN to get started!', '']); return out }
+  out.push({ t: '', w: 300 }, 'Press RETURN to get started!', ''); s.mode = 'idle'; return out
+}
+const SHOW = s => {
+  const priv = s.mode !== 'user';
+  const L = [
+    N('arp', 'ARP table', showArp),
+    N('clock', 'Display the system clock', () => ['*' + new Date().toTimeString().slice(0, 8) + '.123 UTC ' + new Date().toDateString().replace(/^(\w+) (\w+) (\d+) (\d+)$/, '$1 $2 $3 $4')]),
+    N('history', 'Display the session command history', s => s.hist.slice(-10).map(x => '  ' + x)),
+    N('interfaces', 'Interface status and configuration', s => showInts(s, Object.keys(s.d.cfg.ints)), [N('<IF>', 'Interface name', (s, a) => showInts(s, [normIf(s.d, a[0], true) || a[0]]))]),
+    N('ip', 'IP information', null, [
+      N('arp', 'IP ARP table', showArp),
+      N('interface', 'IP interface status and configuration', null, [N('brief', 'Brief summary of IP status and configuration', showBrief)]),
+      ...(isR(s) ? [N('route', 'IP routing table', showRoute)] : [N('default-gateway', 'default-gateway', s => ['Default Gateway is ' + (s.d.cfg.gw || 'not set')])]),
+      N('ssh', 'Information on SSH', showSsh)]),
+    ...(isR(s) ? [N('ipv6', 'IPv6 information', null, [N('interface', 'IPv6 interface status and configuration', null, [N('brief', 'Brief summary of IPv6 status and configuration', showBrief6)]), N('neighbors', 'Show IPv6 neighbor cache entries', showNb6), N('route', 'Show IPv6 route table entries', showRoute6)])] : []),
+    ...(s.d.t === 'sw' ? [N('mac', 'MAC configuration', null, [N('address-table', 'MAC forwarding table', showMac)]), N('mac-address-table', 'MAC forwarding table', showMac)] : []),
+    ...(priv ? [N('running-config', 'Current operating configuration', s => { const b = runCfg(s.d); return ['Building configuration...', '', `Current configuration : ${b.length} bytes`, ...b.split('\n')] }),
+      N('startup-config', 'Contents of startup configuration', s => { if (!s.d.start) return ['startup-config is not present']; const b = runCfg(s.d, s.d.start); return [`Using ${b.length} bytes`, ...b.split('\n')] })] : []),
+    N('users', 'Display information about terminal lines', s => ['    Line       User       Host(s)              Idle       Location', `*  0 con 0                idle                 00:00:00 `]),
+    N('version', 'System hardware and software status', showVer),
+    ...(s.d.t === 'sw' ? [N('vlan', 'VTP VLAN status', null, [N('brief', 'VTP all VLAN status in brief', showVlan)])] : [])
+  ];
+  return L
+};
+function T_USER(s) { return [
+  N('disable', 'Turn off privileged commands', () => []), N('enable', 'Turn on privileged commands', doEnable),
+  N('exit', 'Exit from the EXEC', s => exitLine(s)), N('logout', 'Exit from the EXEC', s => exitLine(s)),
+  N('ping', 'Send echo messages', null, [N('<WORD>', 'Ping destination address or hostname', (s, a) => iosPing(s, a[0])), N('ipv6', 'IPv6 echo', null, [N('<X:X:X:X::X>', 'Ping destination address', (s, a) => iosPing(s, a[0]))])]),
+  N('show', 'Show running system information', null, SHOW),
+  N('traceroute', 'Trace route to destination', null, [N('<WORD>', 'Trace route to destination address or hostname', (s, a) => iosTrace(s, a[0]))])] }
+function T_PRIV(s) { const u = T_USER(s).filter(n => n.w !== 'enable' && n.w !== 'disable'); return [
+  N('clear', 'Reset functions', null, [N('arp-cache', 'Clear the entire ARP cache', s => { s.d.arp = {}; return [] }), ...(s.d.t === 'sw' ? [N('mac', 'MAC forwarding table', null, [N('address-table', 'MAC forwarding table', null, [N('dynamic', 'dynamic entry type', s => { s.d.mac = {}; return [] })])])] : [])]),
+  N('configure', 'Enter configuration mode', null, [N('terminal', 'Configure from the terminal', s => { s.mode = 'conf'; return ['Enter configuration commands, one per line.  End with CNTL/Z.'] })]),
+  N('copy', 'Copy from one file to another', null, [N('running-config', 'Copy from current system configuration', null, [N('startup-config', 'Copy to startup configuration', s => { ask(s, 'Destination filename [startup-config]? ', false, () => doSave(s)); return [] })]), N('startup-config', 'Copy from startup configuration', null, [N('running-config', 'Update (merge with) current system configuration', s => { if (!s.d.start) return ['%Error opening nvram:startup-config (No such file or directory)']; ask(s, 'Destination filename [running-config]? ', false, () => { s.d.cfg = clone(s.d.start); return [`${runCfg(s.d).length} bytes copied in 0.416 secs`] }); return [] })])]),
+  N('disable', 'Turn off privileged commands', s => { s.mode = 'user'; return [] }),
+  N('enable', 'Turn on privileged commands', () => []),
+  N('erase', 'Erase a filesystem', null, [N('startup-config', 'Erase contents of configuration memory', doErase)]),
+  ...u,
+  N('reload', 'Halt and perform a cold restart', doReloadAsk),
+  N('write', 'Write running configuration to memory, network, or terminal', s => doSave(s), [N('erase', 'Erase NV memory', doErase), N('memory', 'Write to NV memory', s => doSave(s))])
+].sort((a, b) => a.w.localeCompare(b.w)) }
+function doErase(s) { ask(s, 'Erasing the nvram filesystem will remove all configuration files! Continue? [confirm]', false, v => { if (/^n/i.test(v)) return []; s.d.start = null; return ['[OK]', 'Erase of nvram: complete', '%SYS-7-NV_BLOCK_INIT: Initialized the geometry of nvram'] }); return [] }
+function doReloadAsk(s) {
+  const go = () => { ask(s, 'Proceed with reload? [confirm]', false, v => /^n/i.test(v) ? [] : doReload(s)); return [] };
+  if (!cfgEq(s.d.cfg, s.d.start || iosDef(s.d.t))) { ask(s, 'System configuration has been modified. Save? [yes/no]:', false, v => { if (/^y/i.test(v)) { s.d.start = clone(s.d.cfg); go(); return ['Building configuration...', '[OK]'] } if (/^n/i.test(v)) return go(); return ['% Please answer \'yes\' or \'no\'.'] }); return [] }
+  return go()
+}
+function doEnable(s) {
+  const c = s.d.cfg, sec = c.es || (c.ep && c.ep.p);
+  if (!sec) { if (s.line === 'vty') return ['% No password set']; s.mode = 'priv'; return [] }
+  const tryp = n => ask(s, 'Password: ', true, v => { if (v === sec) { s.mode = 'priv'; return [] } if (n >= 2) return ['% Bad secrets', '']; tryp(n + 1); return [] });
+  tryp(0); return []
+}
+const IFNODE = N('interface', 'Select an interface to configure', null, [N('<IF>', 'Interface name, e.g. GigabitEthernet0/0/0', (s, a) => enterIf(s, a[0])), N('range', 'interface range command', null, [N('<LINE>', 'Interfaces, e.g. FastEthernet0/1 - 24', (s, a) => { const r = parseRange(s.d, a[0]); if (!r) return ['% Invalid input detected.']; s.ifs = r; s.mode = 'rng'; return [] })])]);
+function enterIf(s, t) {
+  const n = normIf(s.d, t); if (!n) return ['% Invalid input detected.'];
+  if (typeof n === 'object') { s.d.cfg.ints[n.make] = { sh: !n.lo }; s.ifs = [n.make]; s.mode = 'if'; return n.lo ? [`%LINK-5-CHANGED: Interface ${n.make}, changed state to up`, `%LINEPROTO-5-UPDOWN: Line protocol on Interface ${n.make}, changed state to up`] : [] }
+  s.ifs = [n]; s.mode = 'if'; return []
+}
+const ENDN = N('end', 'Exit from configure mode', s => { s.mode = 'priv'; return ['%SYS-5-CONFIG_I: Configured from console by console'] });
+function T_CONF(s) { const r = isR(s); return [
+  N('banner', 'Define a login banner', null, [N('motd', 'Set Message of the Day banner', (s, a, neg) => { if (neg) { s.d.cfg.motd = null; return [] } return [] }, [N('<LINE>', 'c banner-text c, where \'c\' is a delimiting character', (s, a) => {
+    const t = a[0]; const dch = t[0]; const rest = t.slice(1); const k = rest.indexOf(dch);
+    if (k >= 0) { s.d.cfg.motd = rest.slice(0, k); return [] }
+    s.banner = { d: dch, t: rest ? [rest] : [] }; return [`Enter TEXT message.  End with the character '${dch}'.`] })])]),
+  N('crypto', 'Encryption module', null, [N('key', 'Long term key operations', null, [
+    N('generate', 'Generate new keys', null, [N('rsa', 'Generate RSA keys', (s, a) => genRsa(s, null), [N('<LINE>', 'general-keys modulus <360-4096>', (s, a) => { const m = /modulus\s+(\d+)/i.exec(a[0]); return genRsa(s, m ? +m[1] : null) })])]),
+    N('zeroize', 'Remove keys', null, [N('rsa', 'Remove RSA keys', s => { s.d.cfg.rsa = 0; return ['% All keys will be removed.', '%SSH-5-DISABLED: SSH 1.99 has been disabled'] })])])]),
+  N('do', 'To run exec commands in config mode', null, []),
+  N('enable', 'Modify enable password parameters', null, [
+    N('password', 'Assign the privileged level password', (s, a, neg) => { if (neg) { s.d.cfg.ep = null; return [] } return ['% Incomplete command.'] }, [N('<LINE>', 'The UNENCRYPTED (cleartext) \'enable\' password', (s, a) => { const p = a[0].replace(/^0\s+/, ''); if (!minOk(s, p)) return tooShort(s); s.d.cfg.ep = cpw(s, p); return [] })]),
+    N('secret', 'Assign the privileged level secret', (s, a, neg) => { if (neg) { s.d.cfg.es = null; return [] } return ['% Incomplete command.'] }, [N('<LINE>', 'The UNENCRYPTED (cleartext) \'enable\' secret', (s, a) => { const p = a[0].replace(/^0\s+/, ''); if (/^5\s/.test(p)) return ['% Encrypted secrets are not supported in the lab.']; if (!minOk(s, p)) return tooShort(s); s.d.cfg.es = p; return [] })])]),
+  ENDN, N('exit', 'Exit from configure mode', s => { s.mode = 'priv'; return [] }),
+  N('hostname', 'Set system\'s network name', (s, a, neg) => { if (neg) { s.d.cfg.host = MODEL[s.d.t].n; return [] } return ['% Incomplete command.'] }, [N('<WORD>', 'This system\'s network name', (s, a) => { if (!/^[a-z][\w-]{0,62}$/i.test(a[0]) || /-$/.test(a[0])) return ['% Hostname contains one or more illegal characters.']; s.d.cfg.host = a[0]; return [] })]),
+  IFNODE,
+  N('ip', 'Global IP configuration subcommands', null, [
+    ...(!r ? [N('default-gateway', 'Specify default gateway (if not routing IP)', (s, a, neg) => { if (neg) { s.d.cfg.gw = ''; return [] } return ['% Incomplete command.'] }, [N('<A.B.C.D>', 'IP address of default gateway', (s, a) => { s.d.cfg.gw = s4(ip4(a[0])); return [] })])] : []),
+    N('domain-lookup', 'Enable IP Domain Name System hostname translation', (s, a, neg) => { s.d.cfg.lookup = !neg; return [] }),
+    N('domain-name', 'Define the default domain name', (s, a, neg) => { if (neg) { s.d.cfg.dom = ''; return [] } return ['% Incomplete command.'] }, [N('<WORD>', 'Default domain name', (s, a) => { s.d.cfg.dom = a[0]; return [] })]),
+    ...(r ? [N('route', 'Establish static routes', null, [N('<A.B.C.D>', 'Destination prefix', null, [N('<A.B.C.D>', 'Destination prefix mask', null, [N('<NH>', 'Forwarding router\'s address or exit interface', ipRoute)])])])] : []),
+    N('ssh', 'Configure ssh options', null, [N('version', 'Specify protocol version to be supported', (s, a, neg) => { if (neg) { s.d.cfg.sshv = 0; return [] } return ['% Incomplete command.'] }, [N('<1-2>', 'Protocol version', (s, a) => { s.d.cfg.sshv = +a[0]; if (+a[0] === 2 && s.d.cfg.rsa && s.d.cfg.rsa < 768) return ['Please create RSA keys (of atleast 768 bits size) to enable SSH v2.']; if (!s.d.cfg.rsa) return ['Please create RSA keys to enable SSH (and of atleast 768 bits for SSH v2).']; return [] })]), N('time-out', 'Specify SSH time-out interval', null, [N('<1-120>', 'SSH time-out interval (secs)', () => [])]), N('authentication-retries', 'Specify number of authentication retries', null, [N('<0-5>', 'Number of authentication retries', () => [])])])]),
+  ...(r ? [N('ipv6', 'Global IPv6 configuration commands', null, [
+    N('route', 'Configure static routes', null, [N('<X:X:X:X::X/<0-128>>', 'IPv6 prefix', null, [N('<NH>', 'IPv6 address of next-hop or exit interface', (s, a, neg) => { const x = { p: a[0], h: a[1] }; const c = s.d.cfg; if (neg) { c.r6 = c.r6.filter(y => !(y.p.toLowerCase() === x.p.toLowerCase())); return [] } if (ip6(a[1]) === null && !normIf(s.d, a[1], true)) return ['% Invalid input detected.']; c.r6 = c.r6.filter(y => !(y.p.toLowerCase() === x.p.toLowerCase() && y.h.toLowerCase() === x.h.toLowerCase())); c.r6.push(x); return [] })])]),
+    N('unicast-routing', 'Enable unicast routing', (s, a, neg) => { s.d.cfg.v6r = !neg; return [] })])] : []),
+  N('line', 'Configure a terminal line', null, [
+    N('aux', 'Auxiliary line', null, [N('<0-0>', 'First Line number', s => { s.lin = 'aux'; s.mode = 'line'; return [] })]),
+    N('console', 'Primary terminal line', null, [N('<0-0>', 'First Line number', s => { s.lin = 'con'; s.mode = 'line'; return [] })]),
+    N('vty', 'Virtual terminal', null, [N('<0-15>', 'First Line number', null, [N('<0-15>', 'Last Line number', (s, a) => { if (+a[1] < +a[0]) return ['% Invalid input detected.']; s.lin = 'vty'; s.mode = 'line'; return [] })])])]),
+  N('login', 'Enable secure login checking', null, [N('block-for', 'Set quiet-mode active time period', (s, a, neg) => { if (neg) { s.d.cfg.block = ''; return [] } return ['% Incomplete command.'] }, [N('<LINE>', '<1-65535> attempts <1-65535> within <1-65535>', (s, a) => { if (!/^\d+\s+attempts\s+\d+\s+within\s+\d+$/i.test(a[0].trim())) return ['% Incomplete command.']; s.d.cfg.block = a[0].trim().replace(/\s+/g, ' '); return [] })])]),
+  N('security', 'Infra Security CLIs', null, [N('passwords', 'Password security configuration', null, [N('min-length', 'Minimum length of passwords', (s, a, neg) => { if (neg) { s.d.cfg.minlen = 0; return [] } return ['% Incomplete command.'] }, [N('<0-16>', 'Minimum length of a valid password', (s, a) => { s.d.cfg.minlen = +a[0]; return [] })])])]),
+  N('service', 'Modify use of network based services', null, [N('password-encryption', 'Encrypt system passwords', (s, a, neg) => { const c = s.d.cfg; c.spe = !neg; if (!neg) { [c.ep, c.con.p, c.vty.p, c.aux.p, ...Object.values(c.users).filter(u => !u.s)].forEach(p => { if (p) p.e = true }) } return [] })]),
+  N('username', 'Establish User Name Authentication', null, [N('<WORD>', 'User name', (s, a, neg) => { if (neg) { delete s.d.cfg.users[a[0]]; return [] } return ['% Incomplete command.'] }, [N('<LINE>', 'privilege | secret | password', (s, a) => {
+    const m = /^(?:privilege\s+(\d+)\s+)?(secret|password)\s+(?:0\s+)?(\S.*)$/i.exec(a[1].trim()); if (!m) return ['% Incomplete command.'];
+    if (!minOk(s, m[3])) return tooShort(s); const sec = m[2].toLowerCase() === 'secret'; s.d.cfg.users[a[0]] = { p: m[3], s: sec ? 1 : 0, e: !sec && !!s.d.cfg.spe, pr: m[1] || '' }; return [] })])])
+].sort((a, b) => a.w.localeCompare(b.w)) }
+function ipRoute(s, a, neg) {
+  const n = ip4(a[0]), m = ip4(a[1]), c = s.d.cfg; if (m2l(m) < 0) return ['%Inconsistent address and mask'];
+  if ((n & ~m) >>> 0) return ['%Inconsistent address and mask'];
+  const hIf = normIf(s.d, a[2], true), h = hIf || (ip4(a[2]) !== null ? s4(ip4(a[2])) : null); if (!h) return ['% Invalid input detected.'];
+  const x = { n: s4(n), m: s4(m), h };
+  if (neg) { c.routes = c.routes.filter(y => !(y.n === x.n && y.m === x.m)); return [] }
+  if (!c.routes.some(y => y.n === x.n && y.m === x.m && y.h === x.h)) c.routes.push(x); return []
+}
+function genRsa(s, mod) {
+  const c = s.d.cfg; if (c.host === MODEL[s.d.t].n) return [`% Please define a hostname other than ${c.host}.`]; if (!c.dom) return ['% Please define a domain-name first.'];
+  const fin = m => { m = +m || 512; if (m < 360 || m > 4096) return ['% Invalid modulus. Must be between 360 and 4096.']; c.rsa = m; return [`% Generating ${m} bit RSA keys, keys will be non-exportable...`, { t: '[OK]', w: 700 }, `%SSH-5-ENABLED: SSH 1.99 has been enabled`] };
+  const head = [`The name for the keys will be: ${c.host}.${c.dom}`]; if (c.rsa) head.unshift(`% You already have RSA keys defined named ${c.host}.${c.dom} .`, '% They will be replaced.', '');
+  if (mod) return [...head, ...fin(mod)];
+  ask(s, 'How many bits in the modulus [512]: ', false, v => fin(v.trim() || 512));
+  return [...head, 'Choose the size of the key modulus in the range of 360 to 4096 for your', '  General Purpose Keys. Choosing a key modulus greater than 512 may take', '  a few minutes.', '']
+}
+function T_IF(s) { const r = isR(s), sw = s.d.t === 'sw', svi = s.ifs.length === 1 && /^Vlan/.test(s.ifs[0]), lo = s.ifs.every(n => /^Loopback/.test(n)), l3 = r || svi; return [
+  N('description', 'Interface specific description', (s, a, neg) => { if (neg) { ifc(s).forEach(i => delete i.desc); return [] } return ['% Incomplete command.'] }, [N('<LINE>', 'Up to 240 characters describing this interface', (s, a) => { ifc(s).forEach(i => i.desc = a[0].slice(0, 240)); return [] })]),
+  N('do', 'To run exec commands in config mode', null, []),
+  ...(!svi && !lo ? [N('duplex', 'Configure duplex operation.', null, ['auto', 'full', 'half'].map(x => N(x, `Enable ${x} duplex`, (s, a, neg) => { ifc(s).forEach(i => i.dup = neg ? 'auto' : x); return [] })))] : []),
+  ENDN, N('exit', 'Exit from interface configuration mode', s => { s.mode = 'conf'; return [] }), IFNODE,
+  ...(l3 ? [N('ip', 'Interface Internet Protocol config commands', null, [N('address', 'Set the IP address of an interface', (s, a, neg) => { if (neg) { ifc(s).forEach(i => { i.ip = ''; i.mask = '' }); return [] } return ['% Incomplete command.'] }, [N('<A.B.C.D>', 'IP address', null, [N('<A.B.C.D>', 'IP subnet mask', ifIp)])])])] : []),
+  ...(r ? [N('ipv6', 'IPv6 interface subcommands', null, [N('address', 'Configure IPv6 address on interface', (s, a, neg) => { if (neg) { ifc(s).forEach(i => { i.v6 = []; delete i.ll }); return [] } return ['% Incomplete command.'] }, [N('<LINE>', 'X:X:X:X::X/<0-128> [eui-64] | X:X:X:X::X link-local', ifIp6)]), N('enable', 'Enable IPv6 on interface', (s, a, neg) => { ifc(s).forEach(i => i.v6en = !neg); return [] })])] : []),
+  N('shutdown', 'Shutdown the selected interface', (s, a, neg) => { const out = []; for (const n of s.ifs) { const i = s.d.cfg.ints[n]; if (i.sh === !neg) continue; i.sh = !neg; out.push(...lmsg(s, n, neg)) } return out }),
+  ...(!svi && !lo ? [N('speed', 'Configure speed operation.', null, [...(r ? ['10', '100', '1000'] : ['10', '100']), 'auto'].map(x => N(x, x === 'auto' ? 'Enable AUTO speed configuration' : `Force ${x} Mbps operation`, (s, a, neg) => { ifc(s).forEach(i => i.spd = neg ? 'auto' : x); return [] })))] : []),
+  ...(sw && !svi ? [N('switchport', 'Set switching mode characteristics', null, [N('access', 'Set access mode characteristics of the interface', null, [N('vlan', 'Set VLAN when interface is in access mode', (s, a, neg) => { if (neg) { ifc(s).forEach(i => delete i.vlan); return [] } return ['% Incomplete command.'] }, [N('<1-4094>', 'VLAN ID of the VLAN when this port is in access mode', (s, a) => { ifc(s).forEach(i => i.vlan = String(+a[0])); return [] })])]), N('mode', 'Set trunking mode of the interface', null, ['access', 'trunk'].map(x => N(x, x === 'access' ? 'Set trunking mode to ACCESS unconditionally' : 'Set trunking mode to TRUNK unconditionally', (s, a, neg) => { ifc(s).forEach(i => { if (neg || x === 'access') delete i.mode; else i.mode = x }); return [] })))])] : [])
+].sort((a, b) => a.w.localeCompare(b.w)) }
+function ifIp(s, a) {
+  const ip = ip4(a[0]), m = ip4(a[1]), l = m2l(m); if (l < 1) return ['% Inconsistent address and mask'];
+  if (l < 31 && (ip === netOf(ip, l) || ip === ((netOf(ip, l) | ~l2m(l)) >>> 0))) return ['% Inconsistent address and mask'];
+  for (const n of s.ifs) { // prekrytie s iným rozhraním
+    for (const [o, i] of Object.entries(s.d.cfg.ints)) { if (o === n || !i.ip) continue; const oi = ip4(i.ip), ol = m2l(ip4(i.mask)); if (same(4, oi, ip, Math.min(ol, l))) return [`% ${s4(netOf(ip, l))} overlaps with ${o}`] }
+    const i = s.d.cfg.ints[n]; i.ip = s4(ip); i.mask = s4(m)
+  }
+  return []
+}
+function ifIp6(s, a) {
+  const t = a[0].trim(); let m;
+  if ((m = /^(\S+)\s+link-local$/i.exec(t))) { const n = ip6(m[1]); if (n === null || !isLL(n)) return ['% Invalid link-local address']; ifc(s).forEach(i => i.ll = s6(n)); return [] }
+  if ((m = /^(\S+)(\s+eui-64)?$/i.exec(t))) { const x = p6(m[1]); if (!x || isLL(x.n) || isMC6(x.n)) return ['% Invalid input detected.']; const v = s6(x.n) + '/' + x.l + (m[2] ? ' eui-64' : ''); ifc(s).forEach(i => { i.v6 = (i.v6 || []).filter(y => y.toLowerCase() !== v.toLowerCase()); i.v6.push(v) }); return [] }
+  return ['% Invalid input detected.']
+}
+function T_LINE(s) { const ln = s.lin; return [
+  N('do', 'To run exec commands in config mode', null, []), ENDN,
+  N('exec-timeout', 'Set the EXEC timeout', (s, a, neg) => { if (neg) { delete s.d.cfg[ln].to; return [] } return ['% Incomplete command.'] }, [N('<0-35791>', 'Timeout in minutes', (s, a) => { s.d.cfg[ln].to = a[0]; return [] }, [N('<0-2147483>', 'Timeout in seconds', (s, a) => { s.d.cfg[ln].to = a[0] + ' ' + a[1]; return [] })])]),
+  N('exit', 'Exit from line configuration mode', s => { s.mode = 'conf'; return [] }),
+  N('logging', 'Modify message logging facilities', null, [N('synchronous', 'Synchronized message output', (s, a, neg) => { s.d.cfg[ln].sync = !neg; return [] })]),
+  N('login', 'Enable password checking', (s, a, neg) => { const L = s.d.cfg[ln]; L.login = neg ? 0 : 1; if (!neg && !L.p) return [`% Login disabled on line ${ln === 'vty' ? 1 : 0}, until 'password' is set`]; return [] }, [N('local', 'Local password checking', (s, a, neg) => { s.d.cfg[ln].login = neg ? 0 : 'local'; return [] })]),
+  N('password', 'Set a password', (s, a, neg) => { if (neg) { delete s.d.cfg[ln].p; return [] } return ['% Incomplete command.'] }, [N('<LINE>', 'The UNENCRYPTED (cleartext) line password', (s, a) => { const p = a[0].replace(/^0\s+/, ''); if (!minOk(s, p)) return tooShort(s); s.d.cfg[ln].p = cpw(s, p); return [] })]),
+  ...(ln === 'vty' ? [N('transport', 'Define transport protocols for line', null, [N('input', 'Define which protocols to use when connecting to the terminal server', null, [N('<LINE>', 'all | none | ssh | telnet', (s, a, neg) => { const w = a[0].trim().toLowerCase().split(/\s+/); if (!w.every(x => ['all', 'none', 'ssh', 'telnet'].includes(x))) return ['% Invalid input detected.']; s.d.cfg.vty.tr = neg ? 'all' : (w.includes('all') ? 'all' : w.includes('ssh') && w.includes('telnet') ? 'ssh telnet' : w[0]); return [] })])])] : [])
+].sort((a, b) => a.w.localeCompare(b.w)) }
+// ---------------- show výpisy ----------------
+function showBrief(s) {
+  const d = s.d, out = ['Interface              IP-Address      OK? Method Status                Protocol '];
+  const names = Object.keys(d.cfg.ints).sort((a, b) => ifOrder(a) - ifOrder(b) || a.localeCompare(b, 'en', { numeric: true }));
+  for (const n of names) { const i = d.cfg.ints[n], st = status(s.st, d, n); out.push(pad(n, 23) + pad(i.ip || 'unassigned', 16) + 'YES ' + pad(i.ip ? 'manual' : 'unset', 7) + pad(st[0], 22) + st[1] + ' ') }
+  return out
+}
+function showBrief6(s) {
+  const d = s.d, out = []; for (const n of Object.keys(d.cfg.ints).sort((a, b) => ifOrder(a) - ifOrder(b))) {
+    const st = status(s.st, d, n), a = addrs(d, n); out.push(pad(n, 23) + `[${st[0]}/${st[1]}]`);
+    if (a.ll == null) out.push('    unassigned'); else { out.push('    ' + s6(a.ll)); a.a6.forEach(x => out.push('    ' + s6(x.n))) }
+  } return out
+}
+function showInts(s, names) {
+  const d = s.d, out = [];
+  for (const n of names) {
+    const i = d.cfg.ints[n]; if (!i) return ['% Invalid input detected.']; const st = status(s.st, d, n), m = macOf(d, n), a = addrs(d, n);
+    out.push(`${n} is ${st[0]}, line protocol is ${st[1]}${st[1] === 'up' && !/^(Vlan|Loop)/.test(n) ? ' (connected)' : ''}`);
+    out.push(`  Hardware is ${/^Vlan/.test(n) ? 'CPU Interface' : /^Loop/.test(n) ? 'Loopback' : /^Gig/.test(n) ? (d.t === 'r' ? 'ISR4331-3x1GE' : 'Lance') : 'Lance'}, address is ${m} (bia ${m})`);
+    if (i.desc) out.push('  Description: ' + i.desc); if (a.a4[0]) out.push(`  Internet address is ${s4(a.a4[0].n)}/${a.a4[0].l}`);
+    const g = /^Gig/.test(n); out.push(`  MTU 1500 bytes, BW ${g ? 1000000 : 100000} Kbit/sec, DLY ${g ? 10 : 100} usec,`, '     reliability 255/255, txload 1/255, rxload 1/255', '  Encapsulation ARPA, loopback not set');
+    if (!/^(Vlan|Loop)/.test(n)) out.push(`  ${(i.dup || 'auto') === 'half' ? 'Half' : 'Full'}-duplex, ${i.spd && i.spd !== 'auto' ? i.spd + 'Mb/s' : g ? '1000Mb/s' : '100Mb/s'}, media type is RJ45`);
+    out.push('  5 minute input rate 0 bits/sec, 0 packets/sec', '     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored', '     0 output errors, 0 collisions, 0 interface resets')
+  } return out
+}
+function showArp(s) {
+  const d = s.d, out = ['Protocol  Address          Age (min)  Hardware Addr   Type   Interface'], C = ctx(s.st);
+  for (const e of C.E.filter(e => e.d === d.id && e.up && e.a4.length)) out.push(`Internet  ${pad(s4(e.a4[0].n), 17)}-   ${macOf(d, e.p)}  ARPA   ${e.p}`);
+  for (const [k, v] of Object.entries(d.arp)) if (k.startsWith('4:')) out.push(`Internet  ${pad(k.slice(2), 17)}0   ${v.m}  ARPA   ${v.p}`);
+  return out
+}
+function showNb6(s) { const out = ['IPv6 Address                              Age Link-layer Addr State Interface']; for (const [k, v] of Object.entries(s.d.arp)) if (k.startsWith('6:')) out.push(pad(k.slice(2), 42) + pad('0', 4) + pad(v.m, 15) + 'REACH ' + short(v.p)); return out }
+function showMac(s) {
+  const out = ['          Mac Address Table', '-------------------------------------------', '', 'Vlan    Mac Address       Type        Ports', '----    -----------       --------    -----', ''];
+  for (const [m, v] of Object.entries(s.d.mac)) out.push(`${pad(('   ' + v.v).slice(-4), 8)}${pad(m, 18)}DYNAMIC     ${short2(v.p).replace('F', 'Fa').replace('G', 'Gig')}`);
+  return out
+}
+function showVlan(s) {
+  const d = s.d, by = {}; MODEL.sw.ports.forEach(p => { if (mode(d, p) === 'trunk') return; const v = vlanOf(d, p); (by[v] = by[v] || []).push(short2(p).replace('F', 'Fa').replace('G', 'Gig')) });
+  const out = ['', 'VLAN Name                             Status    Ports', '---- -------------------------------- --------- -------------------------------'];
+  const vl = [...new Set(['1', ...Object.keys(by), ...Object.keys(d.cfg.ints).filter(n => /^Vlan/.test(n)).map(n => n.slice(4))])].sort((a, b) => a - b);
+  for (const v of vl) { const ps = by[v] || [], rows = []; for (let i = 0; i < ps.length; i += 4) rows.push(ps.slice(i, i + 4).join(', ')); const nm = v === '1' ? 'default' : 'VLAN' + v.padStart(4, '0'); out.push(pad(v, 5) + pad(nm, 33) + pad('active', 10) + (rows[0] || '')); rows.slice(1).forEach(r => out.push(' '.repeat(48) + r)) }
+  out.push('1002 fddi-default                     active    ', '1003 token-ring-default               active    ', '1004 fddinet-default                  active    ', '1005 trnet-default                    active    ');
+  return out
+}
+function showRoute(s) {
+  const d = s.d, C = ctx(s.st), out = ['Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP', '       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area', '       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2', '       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP', '       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area', '       * - candidate default, U - per-user static route, o - ODR', '       P - periodic downloaded static route', ''];
+  const def = d.cfg.routes.find(r => r.n === '0.0.0.0' && r.m === '0.0.0.0'); out.push(def ? `Gateway of last resort is ${def.h} to network 0.0.0.0` : 'Gateway of last resort is not set', '');
+  const R = [];
+  for (const e of C.E.filter(e => e.d === d.id && e.up)) for (const a of e.a4) { R.push([netOf(a.n, a.l), a.l, `C        ${s4(netOf(a.n, a.l))}/${a.l} is directly connected, ${e.p}`]); R.push([a.n, 32, `L        ${s4(a.n)}/32 is directly connected, ${e.p}`]) }
+  for (const r of d.cfg.routes) { const l = m2l(ip4(r.m)); const ok = ip4(r.h) === null ? C.E.some(e => e.d === d.id && e.up && e.p === r.h) : C.E.some(e => e.d === d.id && e.up && e.a4.some(a => same(4, a.n, ip4(r.h), a.l))); if (!ok) continue; R.push([ip4(r.n), l, `S${l === 0 ? '*' : ' '}    ${r.n}/${l} ${ip4(r.h) === null ? 'is directly connected, ' + r.h : '[1/0] via ' + r.h}`]) }
+  R.sort((a, b) => a[0] - b[0] || a[1] - b[1]); R.forEach(r => out.push(r[2])); return out
+}
+function showRoute6(s) {
+  const d = s.d, C = ctx(s.st), R = [];
+  for (const e of C.E.filter(e => e.d === d.id && e.up)) for (const a of e.a6) { R.push([`C   ${s6(a.n & m6(a.l))}/${a.l} [0/0]`, `     via ${e.p}, directly connected`]); R.push([`L   ${s6(a.n)}/128 [0/0]`, `     via ${e.p}, receive`]) }
+  for (const r of d.cfg.r6) R.push([`S   ${r.p.toUpperCase()} [1/0]`, `     via ${r.h.toUpperCase()}`]);
+  R.push(['L   FF00::/8 [0/0]', '     via Null0, receive']);
+  return [`IPv6 Routing Table - default - ${R.length} entries`, 'Codes: C - Connected, L - Local, S - Static, U - Per-user Static route', '       B - BGP, R - RIP, H - NHRP, I1 - ISIS L1, I2 - ISIS L2', '       IA - ISIS interarea, IS - ISIS summary, D - EIGRP, EX - EIGRP external', '       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect', '       O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1, OE2 - OSPF ext 2', '       ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2', ...R.flat()]
+}
+function showSsh(s) { const c = s.d.cfg; if (!c.rsa) return ['SSH Disabled - version 1.99', '%Please create RSA keys to enable SSH (and of atleast 768 bits for SSH v2).', 'Authentication timeout: 120 secs; Authentication retries: 3']; return [`SSH Enabled - version ${c.sshv === 2 ? '2.0' : '1.99'}`, 'Authentication timeout: 120 secs; Authentication retries: 3'] }
+function showVer(s) {
+  const r = isR(s), c = s.d.cfg; return r ? ['Cisco IOS XE Software, Version 16.09.04', 'Cisco IOS Software [Fuji], ISR Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 16.9.4, RELEASE SOFTWARE (fc2)', 'Technical Support: http://www.cisco.com/techsupport', '', `${c.host} uptime is 12 minutes`, 'System image file is "bootflash:isr4300-universalk9.16.09.04.SPA.bin"', '', 'cisco ISR4331/K9 (1RU) processor with 1795999K/6147K bytes of memory.', '3 Gigabit Ethernet interfaces', '32768K bytes of non-volatile configuration memory.', '4194304K bytes of physical memory.', '', 'Configuration register is 0x2102']
+    : ['Cisco IOS Software, C2960 Software (C2960-LANBASEK9-M), Version 15.0(2)SE4, RELEASE SOFTWARE (fc1)', 'Technical Support: http://www.cisco.com/techsupport', '', `${c.host} uptime is 12 minutes`, 'System image file is "flash:c2960-lanbasek9-mz.150-2.SE4.bin"', '', 'cisco WS-C2960-24TT-L (PowerPC405) processor with 65536K bytes of memory.', '24 FastEthernet interfaces', '2 Gigabit Ethernet interfaces', '64K bytes of flash-simulated non-volatile configuration memory.', `Base ethernet MAC Address       : ${macOf(s.d, 'FastEthernet0/1')}`, 'Model number                    : WS-C2960-24TT-L', '', 'Configuration register is 0xF']
+}
+function iosPing(s, target) {
+  const t = parseAny(target); if (!t) return s.d.cfg.lookup ? [`Translating "${target}"...domain server (255.255.255.255)`, { t: '% Unrecognized host or address, or protocol not running.', w: 900 }] : ['% Unrecognized host or address, or protocol not running.'];
+  const p = ping(s.st, s.d.id, target, 5); const out = ['Type escape sequence to abort.', `Sending 5, 100-byte ICMP Echos to ${astr(t.f, t.n)}, timeout is 2 seconds:`];
+  if (p.r1.res === '.' && p.r1.why === 'noroute' && p.r1.path.length === 0 && false) return out;
+  out.push({ t: '', marks: p.marks, w: 0 });
+  const k = p.marks.filter(x => x === '!').length; out.push(`Success rate is ${k * 20} percent (${k}/5)${k ? ', round-trip min/avg/max = 0/0/1 ms' : ''}`);
+  s.st.ev = { from: s.d.id, ok: p.ok, path: p.r1.path.map(h => [h.d, h.eg.p, h.T.d, h.T.p]), t: Date.now() };
+  return out
+}
+function iosTrace(s, target) {
+  const t = parseAny(target); if (!t) return ['% Unrecognized host or address, or protocol not running.'];
+  const r = trace(s.st, s.d.id, target), out = ['Type escape sequence to abort.', `Tracing the route to ${astr(t.f, t.n)}`, 'VRF info: (vrf in name/id, vrf out name/id)'];
+  r.hops.forEach((h, i) => out.push({ t: `  ${i + 1} ${h ? h + ' 0 msec 0 msec 0 msec' : '*    *    *'}`, w: 250 }));
+  if (!r.ok) for (let i = r.hops.length; i < r.hops.length + 3; i++) out.push({ t: `  ${i + 1}  *    *    *`, w: 400 });
+  return out
+}
+
+// ---------------- PC príkazový riadok ----------------
+const PCHELP = ['Available Commands:', '?            Display the list of available commands', 'arp          Display the arp table', 'cls          Clear screen', 'ipconfig     Display network configuration (ipconfig /all)', 'ipv6config   Display IPv6 network configuration', 'netstat      Displays protocol statistics', 'ping         Send echo messages', 'ssh          Ssh client (ssh -l username ip)', 'telnet       Telnet client', 'tracert      Trace route to destination'];
+function hostExec(s, raw) {
+  if (s.rem) { const r = s.rem; const out = exec(r, raw); if (r.closed) { s.rem = null; return [...out, '', `[Connection to ${r.ip} closed by foreign host]`] } return out }
+  if (s.ask) { const a = s.ask; s.ask = null; return a.fn(raw) || [] }
+  const line = raw.trim(); if (!line) return []; s.hist.push(line); if (s.hist.length > 30) s.hist.shift();
+  const w = line.split(/\s+/), c = w[0].toLowerCase(), d = s.d, cf = d.cfg;
+  if (c === '?' || c === 'help') return PCHELP;
+  if (c === 'cls') return [{ cls: 1 }];
+  if (c === 'ipconfig' || c === 'ipv6config') {
+    used(s, w[1] && w[1].toLowerCase() === '/all' ? 'ipconfig /all' : 'ipconfig');
+    const a = addrs(d, 'FastEthernet0'), all = w[1] && w[1].toLowerCase() === '/all', out = ['', 'FastEthernet0 Connection:(default port)', ''];
+    if (all) out.push(`   Physical Address................: ${winMac(macOf(d, 'FastEthernet0'))}`);
+    out.push('   Connection-specific DNS Suffix..: ', `   Link-local IPv6 Address.........: ${s6(a.ll)}`, `   IPv6 Address....................: ${a.a6[0] ? s6(a.a6[0].n) : '::'}`, `   IPv4 Address....................: ${cf.ip && ip4(cf.ip) !== null ? cf.ip : '0.0.0.0'}`, `   Subnet Mask.....................: ${cf.mask || '0.0.0.0'}`, `   Default Gateway.................: ${cf.gw6 || '::'}`, `                                     ${cf.gw || '0.0.0.0'}`);
+    if (all) out.push(`   DNS Servers.....................: ${cf.dns || '0.0.0.0'}`);
+    return [...out, '']
+  }
+  if (c === 'arp') { used(s, 'arp -a'); if (w[1] && w[1].toLowerCase() === '-d') { d.arp = {}; return [] } const e = Object.entries(d.arp).filter(([k]) => k.startsWith('4:')); if (!e.length) return ['No ARP Entries Found']; return ['  Internet Address      Physical Address      Type', ...e.map(([k, v]) => '  ' + pad(k.slice(2), 22) + pad(v.m, 22) + 'dynamic')] }
+  if (c === 'netstat') return ['', 'Active Connections', '', '  Proto  Local Address          Foreign Address        State'];
+  if (c === 'ping') {
+    used(s, 'ping'); const tg = w.slice(1).find(x => !/^-/.test(x)); if (!tg) return ['Usage: ping [-n count] target_name'];
+    const t = parseAny(tg); if (!t) return ['Ping request could not find host ' + tg + '. Please check the name and try again.'];
+    const p = ping(s.st, d.id, tg, 4), dst = astr(t.f, t.n), out = ['', `Pinging ${dst} with 32 bytes of data:`, ''];
+    let rec = 0, lost = 0;
+    p.marks.forEach((mk, i) => {
+      let tx; if (mk === '!') { rec++; const ttl = (isHost(p.dstDev.t) ? 128 : 255) - p.r1.path.filter(h => devById(s.st, h.d).t === 'r' && h !== p.r1.path[0]).length; tx = `Reply from ${dst}: bytes=32 time<1ms TTL=${t.f === 6 ? '' : ttl}`.replace('TTL=', t.f === 6 ? '' : 'TTL=').replace(/ $/, '') }
+      else if (mk === 'H') { rec++; tx = `Reply from ${astr(t.f, p.src != null ? p.src : 0)}: Destination host unreachable.` }
+      else if (mk === 'U') { rec++; tx = `Reply from ${p.hopIp || '0.0.0.0'}: Destination host unreachable.` }
+      else if (mk === 'gf') { lost++; tx = 'PING: transmit failed. General failure. ' }
+      else { lost++; tx = 'Request timed out.' }
+      out.push({ t: tx, w: mk === '.' ? 1000 : 300 })
+    });
+    out.push('', `Ping statistics for ${dst}:`, `    Packets: Sent = 4, Received = ${rec}, Lost = ${lost} (${lost * 25}% loss),`);
+    if (p.ok) out.push('Approximate round trip times in milli-seconds:', '    Minimum = 0ms, Maximum = 1ms, Average = 0ms');
+    s.st.ev = { from: d.id, ok: p.ok, path: p.r1.path.map(h => [h.d, h.eg.p, h.T.d, h.T.p]), t: Date.now() };
+    return [...out, '']
+  }
+  if (c === 'tracert') {
+    used(s, 'tracert'); const tg = w[1]; if (!tg) return ['Usage: tracert target_name']; const t = parseAny(tg); if (!t) return ['Unable to resolve target system name ' + tg + '.'];
+    const r = trace(s.st, d.id, tg), out = ['', `Tracing route to ${astr(t.f, t.n)} over a maximum of 30 hops: `, ''];
+    r.hops.forEach((h, i) => out.push({ t: `  ${pad(i + 1, 3)} ${h ? '0 ms      0 ms      0 ms      ' + h : '*         *         *         Request timed out.'}`, w: 300 }));
+    if (!r.ok) for (let i = r.hops.length; i < r.hops.length + 3; i++) out.push({ t: `  ${pad(i + 1, 3)} *         *         *         Request timed out.`, w: 700 });
+    out.push('', 'Trace complete.'); return out
+  }
+  if (c === 'ssh' || c === 'telnet') {
+    used(s, c); let user = null, ip;
+    if (c === 'ssh') { const k = w.findIndex(x => x === '-l'); if (k < 0 || !w[k + 1] || !w[k + 2]) return ['', 'Usage: SSH -l username target']; user = w[k + 1]; ip = w[k + 2] } else { ip = w[1]; if (!ip) return ['Usage: telnet target'] }
+    const t = parseAny(ip); if (!t) return [`% Unknown command or computer name, or unable to find computer address`];
+    const out = [c === 'ssh' ? '' : `Trying ${ip} ...`];
+    const p = ping(s.st, d.id, ip, 1); if (!p.ok || !p.dstDev || !isIOS(p.dstDev.t)) return [...out, { t: '% Connection timed out; remote host not responding', w: 1500 }];
+    const D = p.dstDev, vc = D.cfg.vty, tr = vc.tr || 'all';
+    if (c === 'ssh') {
+      if (!D.cfg.rsa || !(tr === 'all' || tr.includes('ssh'))) return [...out, '% Connection refused by remote host'];
+      if (vc.login !== 'local') return [...out, '% Connection refused by remote host'];
+      const r = newSession(s.st, D, 'vty'); r.ip = ip; r.mode = 'idle';
+      ask(s, 'Password: ', true, v => { const u = D.cfg.users[user]; if (!u || u.p !== v) return ['% Login invalid', '', '[Connection to ' + ip + ' closed by foreign host]']; r.mode = 'user'; r.user = user; s.rem = r; s.st.sshOk = s.st.sshOk || {}; s.st.sshOk[D.n] = 1; return D.cfg.motd ? ['', ...D.cfg.motd.split('\n'), ''] : [''] });
+      return out
+    }
+    if (!(tr === 'all' || tr.includes('telnet'))) return [...out, '% Connection refused by remote host'];
+    const r = newSession(s.st, D, 'vty'); r.ip = ip; const o2 = [{ t: `Open`, w: 400 }, ...login(r)]; if (r.closed) return [...out, ...o2, '', `[Connection to ${ip} closed by foreign host]`];
+    s.rem = r; s.st.telOk = s.st.telOk || {}; s.st.telOk[D.n] = 1; return [...out, ...o2]
+  }
+  return ['Invalid Command.']
+}
+
+// ---------------- verejné API ----------------
+return { doReload, bootLines, ip4, s4, ip6, s6, m2l, l2m, p6, parseAny, hostOk, MODEL, isIOS, isHost, newDev, iosDef, hostDef, macOf, eui, devById, devByName, linkOf, peerOf, phyUp, adminUp, status, addrs, ping, trace, runCfg, cfgEq, normIf, newSession, start, exec, prompt, complete, clone, short, t7, ctx }
+})();
+/* CCNA Lab – laby (topológie, úlohy, kontroly) a krátke cvičenia v konzole */
+const LABDATA = (() => {
+'use strict';
+const D = (st, n) => NET.devByName(st, n);
+const C = (st, n) => (D(st, n) || {}).cfg || {};
+const I = (st, n, i) => (C(st, n).ints || {})[i] || {};
+const up = (st, n, i) => { const d = D(st, n); return !!d && NET.status(st, d, i)[1] === 'up' };
+const saved = (st, n) => { const d = D(st, n); return !!d && !!d.start && NET.cfgEq(d.start, d.cfg) };
+const used = (st, n, re) => ((st.used || {})[n] || []).some(x => re.test(x));
+const ping = (st, from, ip) => { const c = NET.clone(st); const d = NET.devByName(c, from); if (!d) return false; const r = NET.ping(c, d.id, ip, 1); return !!(r && r.ok) };
+const pcIs = (st, n, ip, mask, gw) => { const c = C(st, n); return c.ip === ip && c.mask === mask && (gw === undefined || c.gw === gw) };
+const ifIs = (st, n, i, ip, mask) => { const x = I(st, n, i); return x.ip === ip && x.mask === mask };
+const pwIs = (o, p) => !!o && (p ? o.p === p : !!o.p);
+const has6 = (st, n, i, a) => (I(st, n, i).v6 || []).some(x => NET.p6(x) && NET.p6(a) && NET.p6(x).n === NET.p6(a).n && NET.p6(x).l === NET.p6(a).l);
+const ll = (st, n, i, a) => { const x = I(st, n, i).ll; return !!x && NET.ip6(x) === NET.ip6(a) };
+
+// topológia: zariadenia [meno, typ, x, y, konfig] + káble [A, portA, B, portB]
+function topo(devs, links) {
+  const st = { devs: [], links: [], used: {} };
+  for (const [n, t, x, y, f] of devs) { const d = NET.newDev(t, n, x, y, n); if (f) f(d.cfg, d); st.devs.push(d) }
+  for (const [a, pa, b, pb] of links) st.links.push({ a: [a, pa], b: [b, pb] });
+  return st
+}
+const G0 = 'GigabitEthernet0/0/0', G1 = 'GigabitEthernet0/0/1', G2 = 'GigabitEthernet0/0/2', F0 = 'FastEthernet0', SG1 = 'GigabitEthernet0/1';
+const pc = (ip, mask, gw) => c => Object.assign(c, { ip, mask, gw });
+const rIf = (i, ip, mask, extra) => c => { Object.assign(c.ints[i], { ip, mask, sh: false }, extra || {}) };
+const all = (...f) => (c, d) => f.forEach(x => x(c, d));
+const host = h => c => { c.host = h };
+const saveNow = () => (c, d) => { d.start = NET.clone(d.cfg) };
+const twoLan = (rf, p1, p2) => topo([['R1', 'r', 180, 38, rf], ['S1', 'sw', 75, 115], ['S2', 'sw', 285, 115], ['PC1', 'pc', 75, 200, p1], ['PC2', 'pc', 285, 200, p2]],
+  [['R1', G0, 'S1', SG1], ['R1', G1, 'S2', SG1], ['S1', 'FastEthernet0/1', 'PC1', F0], ['S2', 'FastEthernet0/1', 'PC2', F0]]);
+
+const LABS = [
+{ id: 'sw-zaklad', m: 2, lvl: 1, min: 10, t: 'Základné zabezpečenie switchu', sel: 'S1',
+  intro: 'Nový switch nemá žiadne heslá – ktokoľvek s konzolovým káblom sa dostane k celej konfigurácii. Nastav mu meno, heslá, banner a ulož to.',
+  build: () => topo([['S1', 'sw', 180, 70], ['PC1', 'pc', 180, 190]], [['S1', 'FastEthernet0/1', 'PC1', F0]]),
+  tasks: [
+    ['Nastav switchu názov S1', st => C(st, 'S1').host === 'S1'],
+    ['Šifrované heslo do privilegovaného režimu: class', st => C(st, 'S1').es === 'class'],
+    ['Heslo na konzolu cisco a zapnuté prihlasovanie', st => pwIs(C(st, 'S1').con.p, 'cisco') && C(st, 'S1').con.login === 1],
+    ['Heslo na VTY linky 0–15 cisco a zapnuté prihlasovanie', st => pwIs(C(st, 'S1').vty.p, 'cisco') && C(st, 'S1').vty.login === 1],
+    ['Zašifruj všetky heslá v konfigurácii', st => !!C(st, 'S1').spe && !!(C(st, 'S1').con.p || {}).e],
+    ['Nastav banner MOTD s upozornením', st => !!(C(st, 'S1').motd || '').trim()],
+    ['Ulož konfiguráciu do NVRAM', st => saved(st, 'S1') && C(st, 'S1').host === 'S1']],
+  sol: ['enable', 'configure terminal', 'hostname S1', 'enable secret class', 'line console 0', ' password cisco', ' login', ' exit', 'line vty 0 15', ' password cisco', ' login', ' exit', 'service password-encryption', 'banner motd #Len pre opravnenych!#', 'end', 'copy running-config startup-config'],
+  tip: 'Po uložení skús „reload“ alebo vypni a zapni switch na paneli – uvidíš, že sa konfigurácia zachovala a konzola pýta heslo.' },
+
+{ id: 'sw-ip', m: 2, lvl: 1, min: 10, t: 'IP adresy – PC a switch', sel: 'PC1',
+  intro: 'Dva počítače a switch v sieti 192.168.10.0/24. Nastav adresy počítačom (záložka IP konfigurácia), switchu daj adresu na rozhraní VLAN 1, aby sa dal spravovať na diaľku, a over to pingom.',
+  build: () => topo([['S1', 'sw', 180, 70, host('S1')], ['PC1', 'pc', 80, 190], ['PC2', 'pc', 280, 190]], [['S1', 'FastEthernet0/1', 'PC1', F0], ['S1', 'FastEthernet0/2', 'PC2', F0]]),
+  tasks: [
+    ['PC1: IP 192.168.10.11, maska 255.255.255.0, brána 192.168.10.1', st => pcIs(st, 'PC1', '192.168.10.11', '255.255.255.0', '192.168.10.1')],
+    ['PC2: IP 192.168.10.12, maska 255.255.255.0, brána 192.168.10.1', st => pcIs(st, 'PC2', '192.168.10.12', '255.255.255.0', '192.168.10.1')],
+    ['S1: rozhranie VLAN 1 má 192.168.10.2/24 a je zapnuté', st => ifIs(st, 'S1', 'Vlan1', '192.168.10.2', '255.255.255.0') && !I(st, 'S1', 'Vlan1').sh],
+    ['S1: predvolená brána 192.168.10.1', st => C(st, 'S1').gw === '192.168.10.1'],
+    ['PC1 úspešne pingne PC2', st => ping(st, 'PC1', '192.168.10.12') && used(st, 'PC1', /^ping/)],
+    ['PC1 úspešne pingne switch S1', st => ping(st, 'PC1', '192.168.10.2')],
+    ['Ulož konfiguráciu switchu', st => saved(st, 'S1') && !!I(st, 'S1', 'Vlan1').ip]],
+  sol: ['PC1 → IP konfigurácia: 192.168.10.11 / 255.255.255.0 / 192.168.10.1', 'PC2 → IP konfigurácia: 192.168.10.12 / 255.255.255.0 / 192.168.10.1', 'S1: enable', 'configure terminal', 'interface vlan 1', ' ip address 192.168.10.2 255.255.255.0', ' no shutdown', ' exit', 'ip default-gateway 192.168.10.1', 'end', 'copy running-config startup-config', 'PC1 → Príkazový riadok: ping 192.168.10.12 a ping 192.168.10.2'] },
+
+{ id: 'r-zaklad', m: 10, lvl: 2, min: 15, t: 'Základná konfigurácia routra', sel: 'R1',
+  intro: 'Router spája dve LAN siete. Počítače už majú adresy aj bránu – rozhrania routra sú však bez adries a vypnuté. Rozbehaj komunikáciu medzi sieťami.',
+  build: () => twoLan(null, pc('192.168.1.10', '255.255.255.0', '192.168.1.1'), pc('192.168.2.10', '255.255.255.0', '192.168.2.1')),
+  tasks: [
+    ['Nastav routru názov R1', st => C(st, 'R1').host === 'R1'],
+    ['Šifrované heslo do privilegovaného režimu: class', st => C(st, 'R1').es === 'class'],
+    ['Heslo na konzolu cisco a prihlasovanie', st => pwIs(C(st, 'R1').con.p, 'cisco') && !!C(st, 'R1').con.login],
+    ['G0/0/0: 192.168.1.1/24 a zapnuté', st => ifIs(st, 'R1', G0, '192.168.1.1', '255.255.255.0') && up(st, 'R1', G0)],
+    ['G0/0/1: 192.168.2.1/24 a zapnuté', st => ifIs(st, 'R1', G1, '192.168.2.1', '255.255.255.0') && up(st, 'R1', G1)],
+    ['Popis (description) na oboch rozhraniach', st => !!I(st, 'R1', G0).desc && !!I(st, 'R1', G1).desc],
+    ['PC1 úspešne pingne PC2 (cez router)', st => ping(st, 'PC1', '192.168.2.10') && used(st, 'PC1', /^ping/)],
+    ['Ulož konfiguráciu routra', st => saved(st, 'R1') && !!I(st, 'R1', G0).ip]],
+  sol: ['enable', 'configure terminal', 'hostname R1', 'enable secret class', 'line console 0', ' password cisco', ' login', ' exit', 'interface g0/0/0', ' description LAN 1', ' ip address 192.168.1.1 255.255.255.0', ' no shutdown', 'interface g0/0/1', ' description LAN 2', ' ip address 192.168.2.1 255.255.255.0', ' no shutdown', ' end', 'copy running-config startup-config', 'PC1: ping 192.168.2.10'],
+  tip: 'Skús „show ip interface brief“ a „show ip route“ pred a po zapnutí rozhraní. Prvý ping často stratí jeden paket – router sa práve učí MAC adresu cez ARP.' },
+
+{ id: 'arp', m: 9, lvl: 1, min: 8, t: 'ARP a MAC tabuľky v praxi', sel: 'PC1',
+  intro: 'Sieť už funguje. Pozri sa, ako sa zariadenia učia MAC adresy: najprv prázdne tabuľky, potom ping, a znova tabuľky. Switch sa učí MAC adresy podľa zdroja rámcov, PC a router cez ARP.',
+  build: () => twoLan(all(host('R1'), rIf(G0, '192.168.1.1', '255.255.255.0'), rIf(G1, '192.168.2.1', '255.255.255.0'), saveNow()), pc('192.168.1.10', '255.255.255.0', '192.168.1.1'), pc('192.168.2.10', '255.255.255.0', '192.168.2.1')),
+  tasks: [
+    ['PC1: pozri ARP tabuľku (arp -a)', st => used(st, 'PC1', /^arp/)],
+    ['PC1: pingni PC2 (192.168.2.10)', st => used(st, 'PC1', /^ping/) && ping(st, 'PC1', '192.168.2.10')],
+    ['PC1: v ARP tabuľke je už MAC adresa brány 192.168.1.1', st => !!(D(st, 'PC1').arp || {})['4:192.168.1.1']],
+    ['S1: zobraz MAC tabuľku (show mac address-table)', st => used(st, 'S1', /^show mac/)],
+    ['S1 sa naučil aspoň 2 MAC adresy', st => Object.keys(D(st, 'S1').mac || {}).length >= 2],
+    ['R1: zobraz ARP tabuľku (show arp alebo show ip arp)', st => used(st, 'R1', /^show (ip )?arp/)]],
+  sol: ['PC1: arp -a', 'PC1: ping 192.168.2.10', 'PC1: arp -a', 'S1: enable', 'S1: show mac address-table', 'R1: enable', 'R1: show arp'],
+  tip: 'PC si ARP-om nezisťuje MAC adresu PC2 – pozná len MAC brány. Paket do inej siete vždy ide na MAC adresu brány.' },
+
+{ id: 'chyby', m: 10, lvl: 2, min: 15, t: 'Hľadanie chýb – prečo nejde ping?', sel: 'PC1',
+  intro: 'Niekto túto sieť nakonfiguroval zle – PC1 a PC2 sa nevedia spojiť. V sieti sú 3 chyby. Nájdi ich pomocou ipconfig, ping, show ip interface brief a oprav ich.',
+  build: () => twoLan(all(host('R1'), rIf(G0, '192.168.1.1', '255.255.255.0'), rIf(G1, '192.168.2.1', '255.255.255.0', { sh: true }), saveNow()), pc('192.168.1.10', '255.255.255.0', '192.168.1.254'), pc('192.168.2.10', '255.255.0.0', '192.168.2.1')),
+  tasks: [
+    ['PC1 pingne druhé rozhranie routra 192.168.2.1', st => ping(st, 'PC1', '192.168.2.1')],
+    ['PC2 pingne PC1', st => ping(st, 'PC2', '192.168.1.10')],
+    ['PC1 pingne PC2', st => ping(st, 'PC1', '192.168.2.10') && used(st, 'PC1', /^ping/)],
+    ['Opravená konfigurácia routra je uložená', st => saved(st, 'R1') && !I(st, 'R1', G1).sh]],
+  sol: ['Chyba 1: PC1 má zlú bránu 192.168.1.254 → oprav na 192.168.1.1', 'Chyba 2: R1 G0/0/1 je vypnuté → interface g0/0/1, no shutdown', 'Chyba 3: PC2 má masku 255.255.0.0 → myslí si, že PC1 je v jeho sieti a hľadá ho ARP-om; oprav na 255.255.255.0', 'R1: copy running-config startup-config'],
+  tip: 'Postupuj od seba: ipconfig → ping na bránu → ping za bránu. Kde to prestane fungovať, tam je problém.' },
+
+{ id: 'ipv6', m: 12, lvl: 2, min: 15, t: 'IPv6 na routri a počítačoch', sel: 'R1',
+  intro: 'Rovnaká sieť, ale teraz IPv6. Zapni na routri smerovanie IPv6, nastav globálne aj link-local adresy a počítačom daj IPv6 adresy s bránou FE80::1.',
+  build: () => twoLan(host('R1'), pc('', '', ''), pc('', '', '')),
+  tasks: [
+    ['R1: zapni smerovanie IPv6 (ipv6 unicast-routing)', st => !!C(st, 'R1').v6r],
+    ['R1 G0/0/0: 2001:DB8:ACAD:1::1/64 a link-local FE80::1', st => has6(st, 'R1', G0, '2001:db8:acad:1::1/64') && ll(st, 'R1', G0, 'fe80::1') && up(st, 'R1', G0)],
+    ['R1 G0/0/1: 2001:DB8:ACAD:2::1/64 a link-local FE80::1', st => has6(st, 'R1', G1, '2001:db8:acad:2::1/64') && ll(st, 'R1', G1, 'fe80::1') && up(st, 'R1', G1)],
+    ['PC1: 2001:DB8:ACAD:1::10/64, brána FE80::1', st => NET.ip6(C(st, 'PC1').ip6) === NET.ip6('2001:db8:acad:1::10') && +C(st, 'PC1').len6 === 64 && NET.ip6(C(st, 'PC1').gw6) === NET.ip6('fe80::1')],
+    ['PC2: 2001:DB8:ACAD:2::10/64, brána FE80::1', st => NET.ip6(C(st, 'PC2').ip6) === NET.ip6('2001:db8:acad:2::10') && +C(st, 'PC2').len6 === 64 && NET.ip6(C(st, 'PC2').gw6) === NET.ip6('fe80::1')],
+    ['PC1 pingne PC2 cez IPv6', st => ping(st, 'PC1', '2001:db8:acad:2::10') && used(st, 'PC1', /^ping/)],
+    ['Ulož konfiguráciu routra', st => saved(st, 'R1') && !!C(st, 'R1').v6r]],
+  sol: ['enable', 'configure terminal', 'hostname R1', 'ipv6 unicast-routing', 'interface g0/0/0', ' ipv6 address 2001:db8:acad:1::1/64', ' ipv6 address fe80::1 link-local', ' no shutdown', 'interface g0/0/1', ' ipv6 address 2001:db8:acad:2::1/64', ' ipv6 address fe80::1 link-local', ' no shutdown', ' end', 'copy running-config startup-config', 'PC1/PC2 → IP konfigurácia: IPv6 adresa, prefix 64, brána FE80::1', 'PC1: ping 2001:db8:acad:2::10'],
+  tip: 'Rovnaká link-local adresa FE80::1 na oboch rozhraniach nevadí – link-local platí len na jednej linke. Pozri „show ipv6 interface brief“ a „show ipv6 route“.' },
+
+{ id: 'trace', m: 13, lvl: 1, min: 8, t: 'Ping a traceroute cez dva routre', sel: 'PC1',
+  intro: 'Sieť s dvoma routrami už funguje. Over spojenie pingom a pozri sa traceroutom, cez ktoré routre paket ide. Potom R2 vypni na paneli a pozri, kde sa trasa zastaví.',
+  build: () => topo([['R1', 'r', 110, 45, all(host('R1'), rIf(G0, '192.168.1.1', '255.255.255.0'), rIf(G2, '10.0.0.1', '255.255.255.252'), c => { c.routes.push({ n: '0.0.0.0', m: '0.0.0.0', h: '10.0.0.2' }) }, saveNow())],
+    ['R2', 'r', 250, 45, all(host('R2'), rIf(G0, '192.168.2.1', '255.255.255.0'), rIf(G2, '10.0.0.2', '255.255.255.252'), c => { c.routes.push({ n: '0.0.0.0', m: '0.0.0.0', h: '10.0.0.1' }) }, saveNow())],
+    ['PC1', 'pc', 60, 190, pc('192.168.1.10', '255.255.255.0', '192.168.1.1')], ['PC2', 'pc', 300, 190, pc('192.168.2.10', '255.255.255.0', '192.168.2.1')]],
+    [['R1', G2, 'R2', G2], ['R1', G0, 'PC1', F0], ['R2', G0, 'PC2', F0]]),
+  tasks: [
+    ['PC1: ping na PC2 (192.168.2.10)', st => used(st, 'PC1', /^ping/)],
+    ['PC1: tracert na PC2 – uvidíš 3 skoky', st => used(st, 'PC1', /^tracert/)],
+    ['R1: traceroute na PC2', st => used(st, 'R1', /^traceroute/)],
+    ['R1: pozri smerovaciu tabuľku (show ip route)', st => used(st, 'R1', /^show ip route/)],
+    ['Vypni R2 na paneli a znova spusti tracert z PC1', st => !!st.tr2],
+    ['Zapni R2 a over, že PC1 opäť pingne PC2', st => ping(st, 'PC1', '192.168.2.10') && !!st.tr3]],
+  sol: ['PC1: ping 192.168.2.10', 'PC1: tracert 192.168.2.10', 'R1: enable → traceroute 192.168.2.10', 'R1: show ip route', 'R2 → Panel → Vypnúť; PC1: tracert 192.168.2.10', 'R2 → Panel → Zapnúť (počkaj na štart); PC1: ping 192.168.2.10'],
+  hook: (st, n, cmd) => { const off = (D(st, 'R2') || {}).off; if (n === 'PC1' && /^tracert/.test(cmd) && off) st.tr2 = 1; if (n === 'PC1' && /^ping/.test(cmd) && !off && st.tr2) st.tr3 = 1 },
+  tip: 'Konfigurácia R2 bola uložená, preto po zapnutí funguje ďalej. „S*“ v show ip route je predvolená trasa.' },
+
+{ id: 'ssh', m: 16, lvl: 3, min: 15, t: 'Bezpečný vzdialený prístup – SSH', sel: 'R1',
+  intro: 'Telnet posiela heslá ako čistý text. Nastav na routri SSH, povoľ na VTY linkách len SSH s lokálnym účtom a prihlás sa z PC1.',
+  build: () => topo([['R1', 'r', 180, 45, all(rIf(G0, '192.168.1.1', '255.255.255.0'))], ['S1', 'sw', 180, 120, host('S1')], ['PC1', 'pc', 180, 200, pc('192.168.1.10', '255.255.255.0', '192.168.1.1')]],
+    [['R1', G0, 'S1', SG1], ['S1', 'FastEthernet0/1', 'PC1', F0]]),
+  tasks: [
+    ['Názov routra R1 a doména ccna.sk', st => C(st, 'R1').host === 'R1' && C(st, 'R1').dom === 'ccna.sk'],
+    ['Šifrované heslo do privilegovaného režimu (enable secret)', st => !!C(st, 'R1').es],
+    ['Lokálny používateľ admin so šifrovaným heslom (secret)', st => !!(C(st, 'R1').users.admin || {}).s],
+    ['RSA kľúče s dĺžkou aspoň 1024 bitov', st => C(st, 'R1').rsa >= 1024],
+    ['SSH verzie 2', st => C(st, 'R1').sshv === 2],
+    ['VTY: login local a transport input ssh', st => C(st, 'R1').vty.login === 'local' && C(st, 'R1').vty.tr === 'ssh'],
+    ['Prihlás sa z PC1: ssh -l admin 192.168.1.1', st => !!(st.sshOk || {}).R1],
+    ['Ulož konfiguráciu', st => saved(st, 'R1') && C(st, 'R1').rsa >= 1024]],
+  sol: ['enable', 'configure terminal', 'hostname R1', 'ip domain-name ccna.sk', 'enable secret class', 'username admin secret Cisco123', 'crypto key generate rsa', '1024', 'ip ssh version 2', 'line vty 0 15', ' login local', ' transport input ssh', ' end', 'copy running-config startup-config', 'PC1: ssh -l admin 192.168.1.1 (heslo Cisco123)'],
+  tip: 'Skús z PC1 aj „telnet 192.168.1.1“ – spojenie bude odmietnuté, lebo VTY povoľuje len SSH.' },
+
+{ id: 'sw-bezp', m: 16, lvl: 2, min: 12, t: 'Zabezpečenie switchu – pokročilé', sel: 'S1',
+  intro: 'Switch je zapojený len s jedným počítačom na Fa0/1. Sprísni heslá, vypni nepoužívané porty a zapni ochranu proti hádaniu hesiel.',
+  build: () => topo([['S1', 'sw', 180, 70, host('S1')], ['PC1', 'pc', 180, 190, pc('192.168.1.10', '255.255.255.0', '')]], [['S1', 'FastEthernet0/1', 'PC1', F0]]),
+  tasks: [
+    ['Minimálna dĺžka hesiel 8 znakov', st => C(st, 'S1').minlen >= 8],
+    ['enable secret s aspoň 8 znakmi', st => (C(st, 'S1').es || '').length >= 8],
+    ['Šifrovanie hesiel (service password-encryption)', st => !!C(st, 'S1').spe],
+    ['Vypni preklad neznámych príkazov (no ip domain-lookup)', st => C(st, 'S1').lookup === false],
+    ['Konzola: exec-timeout a logging synchronous', st => !!C(st, 'S1').con.to && !!C(st, 'S1').con.sync],
+    ['Ochrana proti hádaniu hesiel (login block-for)', st => !!C(st, 'S1').block],
+    ['Vypni nepoužívané porty Fa0/2–24 a G0/1–2', st => NET.MODEL.sw.ports.filter(p => p !== 'FastEthernet0/1').every(p => I(st, 'S1', p).sh)],
+    ['Port Fa0/1 k PC1 ostáva zapnutý', st => up(st, 'S1', 'FastEthernet0/1')],
+    ['Ulož konfiguráciu', st => saved(st, 'S1') && C(st, 'S1').minlen >= 8]],
+  sol: ['enable', 'configure terminal', 'security passwords min-length 8', 'enable secret Trieda123', 'service password-encryption', 'no ip domain-lookup', 'line console 0', ' exec-timeout 5 0', ' logging synchronous', ' exit', 'login block-for 120 attempts 3 within 60', 'interface range f0/2 - 24', ' shutdown', 'interface range g0/1 - 2', ' shutdown', ' end', 'copy running-config startup-config'],
+  tip: 'Pozri sa na panel switcha – vypnuté porty zhasnú. Krátke heslo po nastavení min-length switch odmietne.' },
+
+{ id: 'trasy', m: 17, lvl: 3, min: 15, t: 'Dva routre a predvolené trasy', sel: 'R1', bonus: 1,
+  intro: 'Dve pobočky spojené linkou 10.0.0.0/30. LAN rozhrania sú hotové, chýba prepojenie a smerovanie. Router pozná len priamo pripojené siete – vzdialenú sieť mu musíš ukázať trasou.',
+  build: () => topo([['R1', 'r', 110, 45, all(host('R1'), rIf(G0, '192.168.1.1', '255.255.255.0'))], ['R2', 'r', 250, 45, all(host('R2'), rIf(G0, '192.168.2.1', '255.255.255.0'))],
+    ['PC1', 'pc', 60, 190, pc('192.168.1.10', '255.255.255.0', '192.168.1.1')], ['PC2', 'pc', 300, 190, pc('192.168.2.10', '255.255.255.0', '192.168.2.1')]],
+    [['R1', G2, 'R2', G2], ['R1', G0, 'PC1', F0], ['R2', G0, 'PC2', F0]]),
+  tasks: [
+    ['R1 G0/0/2: 10.0.0.1/30 a zapnuté', st => ifIs(st, 'R1', G2, '10.0.0.1', '255.255.255.252') && !I(st, 'R1', G2).sh],
+    ['R2 G0/0/2: 10.0.0.2/30 a zapnuté', st => ifIs(st, 'R2', G2, '10.0.0.2', '255.255.255.252') && !I(st, 'R2', G2).sh],
+    ['R1 pingne R2 (10.0.0.2)', st => ping(st, 'R1', '10.0.0.2')],
+    ['R1: trasa do 192.168.2.0/24 alebo predvolená trasa cez 10.0.0.2', st => C(st, 'R1').routes.some(r => r.h === '10.0.0.2' && (r.n === '0.0.0.0' || r.n === '192.168.2.0'))],
+    ['R2: trasa do 192.168.1.0/24 alebo predvolená trasa cez 10.0.0.1', st => C(st, 'R2').routes.some(r => r.h === '10.0.0.1' && (r.n === '0.0.0.0' || r.n === '192.168.1.0'))],
+    ['PC1 pingne PC2', st => ping(st, 'PC1', '192.168.2.10') && used(st, 'PC1', /^ping/)],
+    ['Ulož konfiguráciu na oboch routroch', st => saved(st, 'R1') && saved(st, 'R2') && !!I(st, 'R1', G2).ip]],
+  sol: ['R1: enable', 'configure terminal', 'interface g0/0/2', ' ip address 10.0.0.1 255.255.255.252', ' no shutdown', ' exit', 'ip route 0.0.0.0 0.0.0.0 10.0.0.2', 'end', 'copy running-config startup-config', 'R2: rovnako s 10.0.0.2 a ip route 0.0.0.0 0.0.0.0 10.0.0.1', 'PC1: ping 192.168.2.10'],
+  tip: 'Statické trasy sú hlavne učivo CCNA 2 – tu si ich vyskúšaš vopred. Pozri „show ip route“: S* je predvolená trasa.' },
+
+{ id: 'mala-siet', m: 17, lvl: 3, min: 30, t: 'Malá sieť od nuly – záverečný lab', sel: 'R1',
+  intro: 'Všetko, čo si sa naučil, naraz. Nič nie je nakonfigurované. Sieť 192.168.10.0/24 (PC1) a 192.168.20.0/24 (Server). Brána je vždy .1, switch .2, koncové zariadenia .10.',
+  build: () => topo([['R1', 'r', 180, 38], ['S1', 'sw', 75, 115], ['S2', 'sw', 285, 115], ['PC1', 'pc', 75, 200], ['Server', 'sv', 285, 200]],
+    [['R1', G0, 'S1', SG1], ['R1', G1, 'S2', SG1], ['S1', 'FastEthernet0/1', 'PC1', F0], ['S2', 'FastEthernet0/1', 'Server', F0]]),
+  tasks: [
+    ['Názvy R1, S1, S2', st => C(st, 'R1').host === 'R1' && C(st, 'S1').host === 'S1' && C(st, 'S2').host === 'S2'],
+    ['enable secret na všetkých troch zariadeniach', st => ['R1', 'S1', 'S2'].every(n => !!C(st, n).es)],
+    ['Heslo na konzolu všetkých troch zariadení', st => ['R1', 'S1', 'S2'].every(n => pwIs(C(st, n).con.p) && !!C(st, n).con.login)],
+    ['R1: G0/0/0 192.168.10.1/24 a G0/0/1 192.168.20.1/24, zapnuté', st => ifIs(st, 'R1', G0, '192.168.10.1', '255.255.255.0') && ifIs(st, 'R1', G1, '192.168.20.1', '255.255.255.0') && up(st, 'R1', G0) && up(st, 'R1', G1)],
+    ['S1: VLAN 1 192.168.10.2/24 a brána; S2: 192.168.20.2/24 a brána', st => ifIs(st, 'S1', 'Vlan1', '192.168.10.2', '255.255.255.0') && C(st, 'S1').gw === '192.168.10.1' && ifIs(st, 'S2', 'Vlan1', '192.168.20.2', '255.255.255.0') && C(st, 'S2').gw === '192.168.20.1' && !I(st, 'S1', 'Vlan1').sh && !I(st, 'S2', 'Vlan1').sh],
+    ['PC1 192.168.10.10 a Server 192.168.20.10 s bránami', st => pcIs(st, 'PC1', '192.168.10.10', '255.255.255.0', '192.168.10.1') && pcIs(st, 'Server', '192.168.20.10', '255.255.255.0', '192.168.20.1')],
+    ['PC1 pingne Server a S2', st => ping(st, 'PC1', '192.168.20.10') && ping(st, 'PC1', '192.168.20.2')],
+    ['SSH na R1 (doména, RSA, používateľ, VTY len SSH)', st => C(st, 'R1').rsa >= 1024 && C(st, 'R1').vty.login === 'local' && C(st, 'R1').vty.tr === 'ssh'],
+    ['PC1 sa prihlási na R1 cez SSH', st => !!(st.sshOk || {}).R1],
+    ['Banner MOTD na R1 a šifrovanie hesiel na všetkých', st => !!C(st, 'R1').motd && ['R1', 'S1', 'S2'].every(n => C(st, n).spe)],
+    ['Ulož konfiguráciu R1, S1 aj S2', st => ['R1', 'S1', 'S2'].every(n => saved(st, n) && !!C(st, n).es)]],
+  sol: ['Postupuj ako v predchádzajúcich laboch:', '1. hostname, enable secret, line console 0 + password + login, service password-encryption na každom zariadení', '2. R1: interface g0/0/0 / g0/0/1 → ip address … → no shutdown', '3. S1/S2: interface vlan 1 → ip address … → no shutdown; ip default-gateway …', '4. PC1 a Server: IP konfigurácia', '5. R1: ip domain-name ccna.sk, username admin secret Cisco123, crypto key generate rsa (1024), ip ssh version 2, line vty 0 15 → login local, transport input ssh', '6. banner motd #...#', '7. copy running-config startup-config na všetkých troch', '8. PC1: ping 192.168.20.10, ssh -l admin 192.168.10.1'] }
+];
+
+// ---------------- krátke cvičenia v konzole (občas v precvičovaní otázok) ----------------
+// [id, modul, zadanie, zariadenie, štart (režim), príprava, kontrola, riešenie, vysvetlenie]
+const X = [
+['en', 2, 'Prejdi z používateľského do privilegovaného režimu (EXEC).', 'sw', 'user', null, (d, s) => s.mode === 'priv', 'enable', 'Prompt sa zmení zo „>“ na „#“. Privilegovaný režim umožňuje zobraziť celú konfiguráciu a uložiť ju.'],
+['conft', 2, 'Prejdi do režimu globálnej konfigurácie.', 'sw', 'priv', null, (d, s) => s.mode === 'conf', 'configure terminal', 'Skratka „conf t“ stačí. Prompt bude „Switch(config)#“.'],
+['host', 2, 'Nastav switchu názov S1.', 'sw', 'priv', null, d => d.cfg.host === 'S1', 'configure terminal → hostname S1', 'Názov sa hneď prejaví v prompte. Platí však len v running-config, kým ho neuložíš.'],
+['secret', 2, 'Nastav šifrované heslo „class“ do privilegovaného režimu.', 'sw', 'conf', null, d => d.cfg.es === 'class', 'enable secret class', 'enable secret ukladá heslo ako hash – je bezpečnejšie ako enable password, ktoré je čistý text.'],
+['con', 2, 'Zabezpeč konzolu heslom „cisco“ a zapni prihlasovanie.', 'sw', 'conf', null, d => pwIs(d.cfg.con.p, 'cisco') && d.cfg.con.login === 1, 'line console 0 → password cisco → login', 'Bez príkazu login sa heslo nevyžaduje, aj keď je nastavené.'],
+['vty', 2, 'Zabezpeč všetky VTY linky (0–15) heslom „cisco“ a zapni prihlasovanie.', 'sw', 'conf', null, d => pwIs(d.cfg.vty.p, 'cisco') && d.cfg.vty.login === 1, 'line vty 0 15 → password cisco → login', 'VTY linky slúžia na vzdialený prístup cez Telnet alebo SSH.'],
+['spe', 2, 'Zašifruj všetky heslá, ktoré sú v konfigurácii ako čistý text.', 'sw', 'conf', c => { c.con = { p: { p: 'cisco', e: false }, login: 1 } }, d => !!d.cfg.spe, 'service password-encryption', 'Heslá sa zobrazia ako „password 7 …“. Šifra typu 7 je slabá – chráni len pred pohľadom cez plece.'],
+['motd', 2, 'Nastav banner MOTD, ktorý upozorní, že prístup je len pre oprávnených.', 'sw', 'conf', null, d => !!(d.cfg.motd || '').trim(), 'banner motd #Len pre opravnenych!#', 'Prvý znak za motd je oddeľovač – text končí rovnakým znakom.'],
+['save', 2, 'Ulož bežiacu konfiguráciu tak, aby prežila reštart.', 'sw', 'priv', (c, d) => { c.host = 'S1' }, d => !!d.start && NET.cfgEq(d.start, d.cfg), 'copy running-config startup-config', 'running-config je v RAM a po vypnutí zmizne. startup-config je v NVRAM. Funguje aj „write“.'],
+['svi', 2, 'Nastav switchu adresu 192.168.1.2/24 na rozhraní VLAN 1 a rozhranie zapni.', 'sw', 'conf', null, d => d.cfg.ints.Vlan1.ip === '192.168.1.2' && d.cfg.ints.Vlan1.mask === '255.255.255.0' && !d.cfg.ints.Vlan1.sh, 'interface vlan 1 → ip address 192.168.1.2 255.255.255.0 → no shutdown', 'Switch je L2 zariadenie – IP adresu na správu má na virtuálnom rozhraní SVI.'],
+['dgw', 2, 'Nastav switchu predvolenú bránu 192.168.1.1.', 'sw', 'conf', null, d => d.cfg.gw === '192.168.1.1', 'ip default-gateway 192.168.1.1', 'Bez brány by bol switch dostupný na správu len zo svojej siete.'],
+['showrun', 2, 'Zobraz bežiacu konfiguráciu switcha.', 'sw', 'priv', null, (d, s, st) => used(st, d.n, /^show running-config/), 'show running-config', 'Skratka „sh run“. V globálnej konfigurácii použi „do show run“.'],
+['rip', 10, 'Nastav rozhraniu G0/0/0 adresu 10.1.1.1/24 a zapni ho.', 'r', 'conf', null, d => d.cfg.ints[G0].ip === '10.1.1.1' && d.cfg.ints[G0].mask === '255.255.255.0' && !d.cfg.ints[G0].sh, 'interface g0/0/0 → ip address 10.1.1.1 255.255.255.0 → no shutdown', 'Rozhrania routra sú predvolene vypnuté (administratively down) – bez no shutdown nefungujú.'],
+['desc', 10, 'Pridaj rozhraniu G0/0/1 popis „Pripojenie do LAN2“.', 'r', 'conf', null, d => /lan ?2/i.test(d.cfg.ints[G1].desc || ''), 'interface g0/0/1 → description Pripojenie do LAN2', 'Popis nemení funkciu, ale pomáha pri správe a hľadaní chýb.'],
+['shut', 10, 'Vypni rozhranie G0/0/2.', 'r', 'conf', c => { c.ints[G2].sh = false }, d => d.cfg.ints[G2].sh, 'interface g0/0/2 → shutdown', 'Stav bude „administratively down“.'],
+['erase', 10, 'Vymaž uloženú konfiguráciu (startup-config).', 'r', 'priv', (c, d) => { c.host = 'R1'; d.start = NET.clone(c) }, d => !d.start, 'erase startup-config (potvrď Enter)', 'Po reštarte by router naštartoval bez konfigurácie. Bežiaca konfigurácia zatiaľ ostáva.'],
+['brief', 10, 'Zobraz stručný prehľad rozhraní routra s IP adresami a stavom.', 'r', 'priv', null, (d, s, st) => used(st, d.n, /^show ip interface brief/), 'show ip interface brief', 'Najpoužívanejší príkaz pri hľadaní chýb – „sh ip int br“.'],
+['route', 10, 'Zobraz smerovaciu tabuľku routra.', 'r', 'priv', null, (d, s, st) => used(st, d.n, /^show ip route/), 'show ip route', 'C = priamo pripojená sieť, L = adresa rozhrania, S = statická trasa.'],
+['first', 11, 'Nastav G0/0/1 prvú použiteľnú adresu siete 192.168.5.64/26 (s maskou).', 'r', 'conf', null, d => d.cfg.ints[G1].ip === '192.168.5.65' && d.cfg.ints[G1].mask === '255.255.255.192', 'interface g0/0/1 → ip address 192.168.5.65 255.255.255.192', '/26 = 255.255.255.192, blok 64 adries. Sieť .64, prvá použiteľná .65, broadcast .127.'],
+['last', 11, 'Nastav G0/0/0 poslednú použiteľnú adresu siete 172.16.0.0/20 (s maskou).', 'r', 'conf', null, d => d.cfg.ints[G0].ip === '172.16.15.254' && d.cfg.ints[G0].mask === '255.255.240.0', 'interface g0/0/0 → ip address 172.16.15.254 255.255.240.0', '/20 = 255.255.240.0, v treťom oktete blok 16 → rozsah 172.16.0.0–172.16.15.255. Posledná použiteľná je .15.254.'],
+['p30', 11, 'Nastav G0/0/2 adresu 10.0.0.1 s maskou pre sieť s 2 hostiteľmi (/30).', 'r', 'conf', null, d => d.cfg.ints[G2].ip === '10.0.0.1' && d.cfg.ints[G2].mask === '255.255.255.252', 'interface g0/0/2 → ip address 10.0.0.1 255.255.255.252', '/30 má 4 adresy, z toho 2 použiteľné – ideálne na spoj dvoch routrov.'],
+['v6r', 12, 'Zapni na routri smerovanie IPv6.', 'r', 'conf', null, d => !!d.cfg.v6r, 'ipv6 unicast-routing', 'Bez tohto príkazu router IPv6 pakety neprepošle a neposiela správy RA.'],
+['v6a', 12, 'Nastav rozhraniu G0/0/0 adresu 2001:DB8:ACAD:1::1/64.', 'r', 'conf', null, d => (d.cfg.ints[G0].v6 || []).some(x => NET.p6(x) && NET.p6(x).n === NET.ip6('2001:db8:acad:1::1')), 'interface g0/0/0 → ipv6 address 2001:db8:acad:1::1/64', 'Prefix sa zadáva za lomku – masku ako pri IPv4 IPv6 nepoužíva.'],
+['v6ll', 12, 'Nastav rozhraniu G0/0/0 link-local adresu FE80::1.', 'r', 'conf', null, d => NET.ip6(d.cfg.ints[G0].ll || '') === NET.ip6('fe80::1'), 'interface g0/0/0 → ipv6 address fe80::1 link-local', 'Jednoduchá link-local adresa sa ľahko zadáva ako brána na počítačoch.'],
+['v6br', 12, 'Zobraz stručný prehľad IPv6 adries na rozhraniach.', 'r', 'priv', null, (d, s, st) => used(st, d.n, /^show ipv6 interface brief/), 'show ipv6 interface brief', 'Vidíš link-local aj globálne adresy a stav rozhraní.'],
+['ping', 13, 'Router má na G0/0/0 adresu 10.1.1.1. Over pingom, či odpovedá sám sebe.', 'r', 'priv', c => { Object.assign(c.ints[G0], { ip: '10.1.1.1', mask: '255.255.255.0', sh: false }) }, (d, s, st) => used(st, d.n, /^ping/), 'ping 10.1.1.1', '„!“ = odpoveď prišla, „.“ = vypršal čas, „U“ = cieľ nedostupný.'],
+['dom', 16, 'Nastav doménové meno ccna.sk.', 'r', 'conf', null, d => d.cfg.dom === 'ccna.sk', 'ip domain-name ccna.sk', 'Doména je potrebná na vygenerovanie RSA kľúčov pre SSH.'],
+['user', 16, 'Vytvor lokálneho používateľa admin so šifrovaným heslom Cisco123.', 'r', 'conf', null, d => !!d.cfg.users.admin && d.cfg.users.admin.s === 1 && d.cfg.users.admin.p === 'Cisco123', 'username admin secret Cisco123', 'secret = hash. Používa sa s „login local“ na VTY linkách.'],
+['rsa', 16, 'Vygeneruj RSA kľúče s dĺžkou 1024 bitov.', 'r', 'conf', c => { c.host = 'R1'; c.dom = 'ccna.sk' }, d => d.cfg.rsa >= 1024, 'crypto key generate rsa → 1024', 'Kľúče potrebuje SSH. Na SSH v2 treba aspoň 768 bitov.'],
+['vtyssh', 16, 'Na VTY linkách 0–15 povoľ iba SSH a overovanie lokálnymi účtami.', 'r', 'conf', null, d => d.cfg.vty.tr === 'ssh' && d.cfg.vty.login === 'local', 'line vty 0 15 → login local → transport input ssh', 'Telnet bude odmietnutý a prihlásenie bude meno + heslo z „username“.'],
+['minlen', 16, 'Nastav minimálnu dĺžku hesiel na 8 znakov.', 'r', 'conf', null, d => d.cfg.minlen === 8, 'security passwords min-length 8', 'Kratšie heslá zariadenie potom odmietne.'],
+['lookup', 16, 'Vypni preklad preklepov na doménové mená (DNS lookup).', 'sw', 'conf', null, d => d.cfg.lookup === false, 'no ip domain-lookup', 'Inak každý preklep v privilegovanom režime čaká na DNS server.'],
+['range', 16, 'Vypni naraz nepoužívané porty Fa0/5 až Fa0/24.', 'sw', 'conf', null, d => [...Array(20)].every((_, i) => d.cfg.ints['FastEthernet0/' + (i + 5)].sh) && !d.cfg.ints['FastEthernet0/1'].sh, 'interface range f0/5 - 24 → shutdown', 'Nepoužívaný zapnutý port je bezpečnostné riziko – môže sa doňho pripojiť ktokoľvek.'],
+['mac', 7, 'Zobraz MAC tabuľku switcha.', 'sw', 'priv', null, (d, s, st) => used(st, d.n, /^show mac/), 'show mac address-table', 'Switch si tu pamätá, na ktorom porte je ktorá MAC adresa.'],
+['arp', 9, 'Zobraz ARP tabuľku routra.', 'r', 'priv', null, (d, s, st) => used(st, d.n, /^show (ip )?arp/), 'show arp (alebo show ip arp)', 'ARP tabuľka mapuje IPv4 adresy na MAC adresy v lokálnej sieti.'],
+['ver', 2, 'Zobraz informácie o verzii IOS a hardvéri switcha.', 'sw', 'user', null, (d, s, st) => used(st, d.n, /^show version/), 'show version', 'Funguje aj v používateľskom režime. Uvidíš verziu IOS, pamäť a konfiguračný register.']
+];
+const EX = X.map(([id, m, q, dev, mode, pre, ok, sol, e]) => ({ id, m, q, dev, mode, pre, ok, sol, e }));
+function exState(x) {
+  const st = { devs: [], links: [], used: {} }; const d = NET.newDev(x.dev, x.dev === 'r' ? 'R1' : 'S1', 0, 0, 'X' + x.id); st.devs.push(d);
+  if (x.pre) x.pre(d.cfg, d); return st
+}
+return { LABS, EX, exState, topo }
+})();
+/* CCNA Lab – používateľské rozhranie (záložka Lab, lab stránka, terminál, panely, sandbox, cvičenia v otázkach) */
+const LS = () => { S.lab = S.lab || {}; const L = S.lab; L.st = L.st || {}; L.done = L.done || {}; L.ex = L.ex || {}; L.h = L.h || []; return L };
+const LABS = LABDATA.LABS, EXO = LABDATA.EX;
+const LBR = {}; // runtime relácie: { [labId]: { ses:{devId:session}, out:{devId:[...]}, tab:{devId:'cli'} } }
+const DEVN = { r: 'Router', sw: 'Switch', pc: 'PC', lt: 'Laptop', sv: 'Server' };
+const DEVC = { r: '#0a66d8', sw: '#0d9488', pc: '#5b6270', lt: '#7c3aed', sv: '#d97b00' };
+let labSaveT = 0;
+const labSave = st => { st.ts = Date.now(); clearTimeout(labSaveT); labSaveT = setTimeout(save, 700) };
+function freeBuild() {
+  const G = 'GigabitEthernet0/0/0';
+  return LABDATA.topo([['R1', 'r', 180, 45], ['S1', 'sw', 180, 125], ['PC1', 'pc', 90, 200], ['PC2', 'pc', 270, 200]],
+    [['R1', G, 'S1', 'GigabitEthernet0/1'], ['S1', 'FastEthernet0/1', 'PC1', 'FastEthernet0'], ['S1', 'FastEthernet0/2', 'PC2', 'FastEthernet0']])
+}
+const FREE = { id: 'free', t: 'Sandbox', free: 1, sel: 'R1', build: freeBuild, tasks: [] };
+const labById = id => id === 'free' ? FREE : LABS.find(l => l.id === id);
+function labState(lab) { const L = LS(); let x = L.st[lab.id]; if (!x || !x.devs) { x = lab.build(); x.ts = Date.now(); L.st[lab.id] = x } x.used = x.used || {}; return x }
+const labDone = id => !!LS().done[id];
+const taskRes = (lab, st) => lab.tasks.map(t => { try { return !!t[1](st) } catch (e) { return false } });
+function labProgress(lab) { const x = LS().st[lab.id]; if (!x || !x.devs) return labDone(lab.id) ? lab.tasks.length : 0; return taskRes(lab, x).filter(Boolean).length }
+
+// ---------------- ikony zariadení (SVG) ----------------
+function devIcon(t, c) {
+  c = c || DEVC[t];
+  if (t === 'r') return `<circle r="17" fill="${c}"/><circle r="17" fill="url(#lgShine)"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M-9-3h7m0 0-3-3m3 3-3 3M9 3H2m0 0 3-3M2 3l3 3"/><path d="M-3-9v6m0 0-3-3m3 3 3-3M3 9V3m0 0-3 3m3-3 3 3" opacity=".75"/></g>`;
+  if (t === 'sw') return `<rect x="-21" y="-12" width="42" height="24" rx="5" fill="${c}"/><rect x="-21" y="-12" width="42" height="24" rx="5" fill="url(#lgShine)"/><g stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"><path d="M-12-4h12m0 0-3-3m3 3-3 3M12 4H0m0 0 3-3M0 4l3 3"/></g>`;
+  if (t === 'pc') return `<rect x="-16" y="-14" width="32" height="22" rx="3" fill="${c}"/><rect x="-13" y="-11" width="26" height="16" rx="1.5" fill="#9cc9ff"/><path d="M-4 8h8l2 6H-6z" fill="${c}"/><rect x="-10" y="13" width="20" height="3" rx="1.5" fill="${c}"/>`;
+  if (t === 'lt') return `<rect x="-14" y="-13" width="28" height="19" rx="2.5" fill="${c}"/><rect x="-11" y="-10" width="22" height="13" rx="1" fill="#c9b6ff"/><path d="M-19 8h38l-3 5h-32z" fill="${c}"/>`;
+  return `<rect x="-12" y="-17" width="24" height="34" rx="3" fill="${c}"/><g fill="#fff" opacity=".9"><rect x="-8" y="-12" width="16" height="3" rx="1"/><rect x="-8" y="-5" width="16" height="3" rx="1"/><rect x="-8" y="2" width="16" height="3" rx="1"/></g><circle cx="5" cy="11" r="1.6" fill="#7CFC9A"/>`
+}
+const shortP = p => p.replace('GigabitEthernet', 'G').replace('FastEthernet', 'Fa');
+
+// ---------------- topológia ----------------
+function topoSVG(p) {
+  const st = p.st, sel = p.sel; let L = '', D = '';
+  for (const [k, l] of st.links.entries()) {
+    const a = NET.devById(st, l.a[0]), b = NET.devById(st, l.b[0]); if (!a || !b) continue;
+    const ua = NET.phyUp(st, a, l.a[1]), ub = NET.phyUp(st, b, l.b[1]);
+    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, off = Math.min(30, len / 3);
+    const ax = a.x + ux * off, ay = a.y + uy * off, bx = b.x - ux * off, by = b.y - uy * off;
+    const q = Math.min(40, len / 2.6), la = a.x + ux * q, lay = a.y + uy * q, lb = b.x - ux * q, lby = b.y - uy * q;
+    let nx = -uy, ny = ux; if (Math.abs(ux) < .35) { nx = -1; ny = 0 } else if (ny > 0) { nx = -nx; ny = -ny } const anc = nx > .35 ? 'start' : nx < -.35 ? 'end' : 'middle'; nx *= 7; ny *= 7;
+    L += `<g class="tl${p.mode === 'del' ? ' delm' : ''}" data-link="${k}"><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="tlh"/><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="tll ${ua && ub ? 'up' : ''}"/>
+      <circle cx="${ax}" cy="${ay}" r="4" class="tdot ${ua ? 'g' : 'r'}"/><circle cx="${bx}" cy="${by}" r="4" class="tdot ${ub ? 'g' : 'r'}"/>
+      <text x="${la + nx}" y="${lay + ny + 3}" class="tpl" text-anchor="${anc}">${shortP(l.a[1])}</text><text x="${lb + nx}" y="${lby + ny + 3}" class="tpl" text-anchor="${anc}">${shortP(l.b[1])}</text></g>`
+  }
+  for (const d of st.devs) {
+    const ip = NET.isHost(d.t) ? (d.cfg.ip || '') : '';
+    const down = st.links.some(l => { const o = l.a[0] === d.id ? l.b[0] : l.b[0] === d.id ? l.a[0] : null; const od = o && NET.devById(st, o); if (!od) return false; const dx = od.x - d.x, dy = od.y - d.y, len = Math.hypot(dx, dy) || 1; return dy / len > .82 });
+    const side = down ? ` x="${d.t === 'sw' ? 25 : 22}" y="4" text-anchor="start"` : ' y="31"', side2 = down ? ` x="${d.t === 'sw' ? 25 : 22}" y="14" text-anchor="start"` : ' y="41"';
+    D += `<g class="td${d.id === sel ? ' sel' : ''}${d.off ? ' off' : ''}${p.pick && p.pick.d === d.id ? ' pick' : ''}" data-dev="${d.id}" transform="translate(${d.x},${d.y})"><circle r="27" class="tsel"/>${devIcon(d.t)}<text${side} class="tname">${esc(d.n)}</text>${ip ? `<text${side2} class="tsb">${esc(ip)}</text>` : ''}${d.off ? '<g class="toff"><circle r="7" cx="15" cy="-15"/><path d="M15-19v4M12.2-16.6a4 4 0 1 0 5.6 0" /></g>' : ''}</g>`
+  }
+  return `<svg class="tsvg" viewBox="0 0 360 250" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="lgShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g class="tgrid"></g>${L}${D}<g id="tpk"></g></svg>`
+}
+function drawTopo(p) { const b = $('#ltop', p.el); if (!b) return; b.querySelector('.tsvgw').innerHTML = topoSVG(p); bindTopo(p) }
+function svgPt(svg, e) { const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, sc = Math.min(r.width / vb.width, r.height / vb.height), ox = (r.width - vb.width * sc) / 2, oy = (r.height - vb.height * sc) / 2; return { x: (e.clientX - r.left - ox) / sc, y: (e.clientY - r.top - oy) / sc } }
+function bindTopo(p) {
+  const svg = $('.tsvg', p.el); if (!svg) return; let drag = null;
+  svg.addEventListener('pointerdown', e => {
+    const g = e.target.closest('[data-dev]'); if (!g) { const l = e.target.closest('[data-link]'); if (l && p.mode === 'del') delLink(p, +l.dataset.link); return }
+    const d = NET.devById(p.st, g.dataset.dev), pt = svgPt(svg, e); drag = { d, g, sx: pt.x, sy: pt.y, ox: d.x, oy: d.y, moved: false }; try { g.setPointerCapture(e.pointerId) } catch (x) { }
+  });
+  svg.addEventListener('pointermove', e => {
+    if (!drag) return; const pt = svgPt(svg, e), dx = pt.x - drag.sx, dy = pt.y - drag.sy; if (!drag.moved && Math.hypot(dx, dy) < 5) return; drag.moved = true;
+    drag.d.x = Math.max(24, Math.min(336, drag.ox + dx)); drag.d.y = Math.max(22, Math.min(214, drag.oy + dy));
+    drag.g.setAttribute('transform', `translate(${drag.d.x},${drag.d.y})`); redrawLinks(p)
+  });
+  const end = () => { if (!drag) return; const d = drag; drag = null; if (d.moved) { drawTopo(p); labSave(p.st); return } devTap(p, d.d) };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', () => { drag = null });
+}
+function redrawLinks(p) { const svg = $('.tsvg', p.el); if (!svg) return; const tmp = document.createElement('div'); tmp.innerHTML = topoSVG(p); svg.querySelectorAll('.tl').forEach(x => x.remove()); const ref = svg.querySelector('.td'); tmp.querySelectorAll('.tl').forEach(x => svg.insertBefore(x, ref)) }
+function devTap(p, d) {
+  if (p.mode === 'del') { delDev(p, d); return }
+  if (p.mode === 'cable') { cablePick(p, d); return }
+  if (p.sel === d.id) return; p.sel = d.id; vib(6); drawTopo(p); drawDev(p)
+}
+// animácia paketu po ping-u
+function animPacket(p, ev) {
+  const st = p.st, svg = $('.tsvg', p.el); if (!svg || !ev || !ev.path) return; const pts = [];
+  const pos = id => { const d = NET.devById(st, id); return d ? [d.x, d.y] : null };
+  const l2 = (a, b) => { // cesta cez switche medzi dvoma zariadeniami
+    const prev = { [a]: null }, q = [a]; while (q.length) { const x = q.shift(); if (x === b) break; for (const l of st.links) { let o = null; if (l.a[0] === x) o = l.b[0]; else if (l.b[0] === x) o = l.a[0]; if (!o || o in prev) continue; const od = NET.devById(st, o); if (o !== b && (!od || od.t !== 'sw')) continue; prev[o] = x; q.push(o) } }
+    if (!(b in prev)) return [a, b]; const r = []; let x = b; while (x) { r.unshift(x); x = prev[x] } return r
+  };
+  if (!ev.path.length) return;
+  let seq = [ev.path[0][0]]; for (const h of ev.path) seq = seq.concat(l2(h[0], h[2]).slice(1));
+  seq.forEach(id => { const q = pos(id); if (q) pts.push(q) }); if (pts.length < 2) return;
+  const g = $('#tpk', svg); const k = document.createElementNS('http://www.w3.org/2000/svg', 'g'); k.innerHTML = '<rect x="-8" y="-5.5" width="16" height="11" rx="2"/><path d="M-8-5.5 0 1l8-6.5"/>'; k.setAttribute('class', 'pkt' + (ev.ok ? '' : ' bad')); g.appendChild(k);
+  const seg = []; let tot = 0; for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(l); tot += l }
+  const dur = Math.min(2200, 420 + tot * 4.2), t0 = performance.now();
+  const stepF = now => {
+    let f = Math.min(1, (now - t0) / dur), dist = f * tot, i = 0; while (i < seg.length - 1 && dist > seg[i]) { dist -= seg[i]; i++ }
+    const r = seg[i] ? dist / seg[i] : 1, x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * r, y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * r;
+    k.setAttribute('transform', `translate(${x},${y})`);
+    if (f < 1) requestAnimationFrame(stepF); else { k.classList.add('end'); setTimeout(() => k.remove(), ev.ok ? 450 : 900) }
+  };
+  requestAnimationFrame(stepF)
+}
+
+// ---------------- sandbox úpravy ----------------
+function sbMode(p, m) { p.mode = p.mode === m ? null : m; p.pick = null; drawTopo(p); $('#ltop', p.el).dataset.mode = p.mode || ''; const h = $('#sbh', p.el); if (h) h.textContent = p.mode === 'cable' ? 'Ťukni na prvé zariadenie' : p.mode === 'del' ? 'Ťukni na zariadenie alebo kábel, ktorý chceš zmazať' : ''; $('#ltop', p.el).querySelectorAll('[data-sb]').forEach(b => b.classList.toggle('on', b.dataset.sb === p.mode)) }
+function addDev(t) {
+  const p = top(); if (!p || p.kind !== 'lab') return; closeSheet(); const st = p.st; if (st.devs.length >= 14) { toast('Maximálne 14 zariadení'); return }
+  const pre = { r: 'R', sw: 'S', pc: 'PC', lt: 'Laptop', sv: 'Server' }[t]; let i = 1; while (st.devs.some(d => d.n === pre + i)) i++;
+  const free = [[300, 70], [60, 80], [180, 70], [60, 140], [300, 140], [180, 140], [60, 205], [300, 205], [180, 205], [120, 105], [240, 105], [120, 175], [240, 175]].find(([x, y]) => !st.devs.some(d => Math.hypot(d.x - x, d.y - y) < 40)) || [180, 120];
+  const d = NET.newDev(t, pre + i, free[0], free[1]); st.devs.push(d); p.sel = d.id; labSave(st); drawTopo(p); drawDev(p); toast(`Pridané: ${d.n}`)
+}
+function cablePick(p, d) {
+  const ports = NET.MODEL[d.t].ports.filter(x => !NET.linkOf(p.st, d.id, x));
+  if (!ports.length) { toast(`${d.n} nemá voľný port`); return }
+  if (p.pick && p.pick.d === d.id) { toast('Vyber iné zariadenie'); return }
+  sheet(`<h3>${p.pick ? 'Druhý koniec kábla' : 'Prvý koniec kábla'} – ${esc(d.n)}</h3><p class="note">Vyber voľný port. Kábel je medený (Ethernet) – moderné porty si typ kábla prispôsobia samy (auto-MDIX).</p><div class="pgrid">${ports.map(x => `<button data-act="labPort" data-d="${d.id}" data-p="${x}">${shortP(x)}</button>`).join('')}</div>`)
+}
+function labPort(b) {
+  const p = top(); closeSheet(); const d = b.dataset.d, port = b.dataset.p;
+  if (!p.pick) { p.pick = { d, p: port }; drawTopo(p); $('#sbh', p.el).textContent = `${NET.devById(p.st, d).n} ${shortP(port)} – ťukni na druhé zariadenie`; return }
+  p.st.links.push({ a: [p.pick.d, p.pick.p], b: [d, port] }); p.pick = null; vib(10); labSave(p.st); sbMode(p, 'cable'); drawDev(p); toast('Kábel zapojený')
+}
+function delLink(p, k) { p.st.links.splice(k, 1); vib(10); labSave(p.st); drawTopo(p); drawDev(p); toast('Kábel odpojený') }
+function delDev(p, d) {
+  sheet(`<h3>Zmazať ${esc(d.n)}?</h3><p class="note">Zariadenie aj jeho káble sa odstránia.</p><button class="btn" data-act="labDelOk" data-d="${d.id}">Zmazať</button><button class="btn sec" data-act="closeSheet">Zrušiť</button>`)
+}
+
+// ---------------- terminál ----------------
+function termUI(id, mini) {
+  return `<div class="term${mini ? ' mini' : ''}" id="${id}"><div class="tout"></div><label class="tin"><span class="tpr"></span><input class="tinp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Príkaz"></label></div>
+  <div class="tkeys"><button data-k="tab">Tab</button><button data-k="?">?</button><button data-k="up" aria-label="Predchádzajúci príkaz">↑</button><button data-k="down" aria-label="Ďalší príkaz">↓</button><button data-k="end">Ctrl+Z</button><button data-k="sug" class="tsg" aria-label="Návrhy príkazov">Návrhy</button></div><div class="tsug" hidden></div>`
+}
+const SUG = {
+  user: ['enable', 'show version', 'show ip interface brief', 'ping '],
+  priv: ['configure terminal', 'show running-config', 'show ip interface brief', 'show ip route', 'show startup-config', 'copy running-config startup-config', 'ping ', 'traceroute ', 'disable', 'reload'],
+  conf: ['hostname ', 'enable secret ', 'interface ', 'line console 0', 'line vty 0 15', 'service password-encryption', 'banner motd #', 'ip domain-name ', 'username ', 'crypto key generate rsa', 'no ip domain-lookup', 'end'],
+  if: ['ip address ', 'no shutdown', 'shutdown', 'description ', 'ipv6 address ', 'exit', 'end'],
+  rng: ['shutdown', 'no shutdown', 'exit', 'end'],
+  line: ['password ', 'login', 'login local', 'transport input ssh', 'exec-timeout 5 0', 'logging synchronous', 'exit', 'end'],
+  host: ['ipconfig', 'ipconfig /all', 'ping ', 'tracert ', 'arp -a', 'ssh -l ', 'telnet ', 'cls']
+};
+function mountTerm(box, T) { // T: {ses, out:[], st, onDone(cmd,line), dev}
+  const out = $('.tout', box), inp = $('.tinp', box), pr = $('.tpr', box), keys = box.nextElementSibling, sug = keys.nextElementSibling;
+  T.busy = false; T.box = box;
+  const scroll = () => { out.scrollTop = out.scrollHeight };
+  const add = (t, cls) => { const s = document.createElement('div'); s.className = 'tl' + (cls ? ' ' + cls : ''); s.textContent = t === '' ? ' ' : t; out.appendChild(s); while (out.childNodes.length > 600) out.firstChild.remove(); return s };
+  const store = t => { T.out.push(t); if (T.out.length > 600) T.out.splice(0, T.out.length - 600) };
+  out.innerHTML = ''; T.out.forEach(t => add(t));
+  const upd = () => {
+    const s = T.ses, d = T.dev; const off = d && d.off;
+    inp.disabled = !!off || T.busy; const a = s.host ? (s.rem ? s.rem.ask : s.ask) : s.ask;
+    pr.textContent = off ? '' : a ? a.q : NET.prompt(s); inp.type = a && a.hide ? 'password' : 'text';
+    inp.placeholder = off ? 'Zariadenie je vypnuté' : (s.mode === 'idle' && !s.host ? 'Stlač Enter' : '');
+    const mode = s.host ? (s.rem ? s.rem.mode : 'host') : s.mode; renderSug(mode)
+  };
+  const renderSug = mode => { const L = SUG[mode] || []; sug.innerHTML = L.map(x => `<button data-s="${esc(x)}">${esc(x.trim())}</button>`).join('') };
+  T.upd = upd;
+  async function print(lines) {
+    T.busy = true; upd();
+    for (const x of lines) {
+      if (typeof x === 'string') { add(x); store(x); continue }
+      if (x.cls) { out.innerHTML = ''; T.out.length = 0; continue }
+      if (x.w) await new Promise(r => setTimeout(r, Math.min(x.w, 900) / (T.fast ? 4 : 1)));
+      if (x.marks) { const s = add(''); let t = ''; for (const m of x.marks) { await new Promise(r => setTimeout(r, T.fast ? 60 : 260)); t += m; s.textContent = t; scroll() } store(t); continue }
+      add(x.t); store(x.t); scroll()
+    }
+    T.busy = false; upd(); scroll(); if (!T.mini || document.activeElement === inp) focusIn()
+  }
+  T.print = print;
+  const focusIn = () => { if (matchMedia('(pointer:fine)').matches || T.kb) inp.focus({ preventScroll: true }) };
+  function submit(v) {
+    if (T.busy) return; const s = T.ses, d = T.dev; if (d && d.off) return;
+    const a = s.host ? (s.rem ? s.rem.ask : s.ask) : s.ask;
+    const echo = (a ? a.q : NET.prompt(s)) + (a && a.hide ? '' : v); add(echo, 'ech'); store(echo);
+    let res; try { res = NET.exec(s, v) } catch (e) { console.error(e); res = ['% Chyba simulátora – príkaz sa nepodarilo vykonať.'] }
+    s.hi = -1; inp.value = '';
+    print(res).then(() => { T.onDone && T.onDone(v.trim()) })
+  }
+  T.submit = submit;
+  inp.addEventListener('keydown', e => {
+    const s = T.ses; if (e.key === 'Enter') { e.preventDefault(); submit(inp.value); return }
+    if (e.key === 'Tab') { e.preventDefault(); inp.value = NET.complete(s.host && s.rem ? s.rem : s, inp.value); return }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); hist(e.key === 'ArrowUp' ? 1 : -1); return }
+    if ((e.ctrlKey && (e.key === 'z' || e.key === 'c')) || (e.key === 'Escape' && inp.value)) { e.preventDefault(); ctrlZ(); return }
+    e.stopPropagation()
+  });
+  inp.addEventListener('input', () => { const s = T.ses, ios = s.host ? s.rem : s; if (ios && !ios.ask && !ios.banner && ios.mode !== 'idle' && /\?$/.test(inp.value)) { const v = inp.value; const echo = NET.prompt(ios) + v; add(echo, 'ech'); store(echo); const r = NET.exec(ios, v); r.forEach(x => { add(x); store(x) }); inp.value = v.slice(0, -1); scroll() } });
+  function hist(dir) { const s = T.ses.host && T.ses.rem ? T.ses.rem : T.ses, h = s.hist; if (!h.length) return; s.hi = Math.max(-1, Math.min(h.length - 1, (s.hi ?? -1) + dir)); inp.value = s.hi < 0 ? '' : h[h.length - 1 - s.hi] }
+  function ctrlZ() { const s = T.ses.host ? T.ses.rem : T.ses; if (!s || s.ask) { inp.value = ''; return } if (['conf', 'if', 'rng', 'line'].includes(s.mode)) { add(NET.prompt(s) + '^Z', 'ech'); store(NET.prompt(s) + '^Z'); s.mode = 'priv'; add('%SYS-5-CONFIG_I: Configured from console by console'); store('%SYS-5-CONFIG_I: Configured from console by console'); upd(); scroll() } inp.value = '' }
+  keys.addEventListener('click', e => {
+    const b = e.target.closest('[data-k]'); if (!b) return; e.preventDefault(); const k = b.dataset.k, s = T.ses;
+    if (k === 'tab') inp.value = NET.complete(s.host && s.rem ? s.rem : s, inp.value);
+    else if (k === '?') { inp.value += '?'; inp.dispatchEvent(new Event('input')) }
+    else if (k === 'up') hist(1); else if (k === 'down') hist(-1); else if (k === 'end') ctrlZ();
+    else if (k === 'sug') { sug.hidden = !sug.hidden; b.classList.toggle('on', !sug.hidden); return }
+    inp.focus({ preventScroll: true })
+  });
+  sug.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; e.preventDefault(); inp.value = b.dataset.s; inp.focus({ preventScroll: true }); try { inp.setSelectionRange(inp.value.length, inp.value.length) } catch (x) { } });
+  out.addEventListener('click', () => { if (!getSelection().toString()) { T.kb = true; inp.focus({ preventScroll: true }) } });
+  inp.addEventListener('focus', () => { T.kb = true; setTimeout(scroll, 300) });
+  upd(); scroll()
+}
+
+// ---------------- lab stránka ----------------
+function rt(lab) { return LBR[lab.id] = LBR[lab.id] || { ses: {}, out: {}, tab: {} } }
+function sesFor(p, d) {
+  const R = rt(p.lab); if (!R.ses[d.id]) { const s = NET.newSession(p.st, d, NET.isHost(d.t) ? 'host' : 'con'); R.ses[d.id] = s; R.out[d.id] = []; R.out[d.id].push(...NET.start(s)) }
+  const s = R.ses[d.id]; s.st = p.st; s.d = d; return s
+}
+function openLab(id) {
+  const lab = labById(id); if (!lab) return; const st = labState(lab);
+  const sel = (st.devs.find(d => d.n === (st.selN || lab.sel)) || st.devs[0] || {}).id;
+  const p = push({ kind: 'lab', lab, st, sel, modal: true, cls: 'labp', render: rLab, mount: mLab, refresh: () => { } });
+  p.prev = taskRes(lab, st)
+}
+function rLab(p) {
+  const lab = p.lab, n = lab.tasks.length, k = taskRes(lab, p.st).filter(Boolean).length;
+  return `<div class="qbar lbar"><button class="ib" data-act="back" aria-label="Zavrieť">${I.x}</button><span class="mid">${esc(lab.t)}<small class="tsub">${lab.free ? 'Mini Packet Tracer' : 'Modul ' + lab.m + (lab.bonus ? ' · bonus' : '')}</small></span>${lab.free ? `<button class="pill" data-act="labHelp">Pomoc</button>` : `<button class="pill lpill${k === n ? ' ok' : ''}" data-act="labTasks" id="lpill">${k === n ? '✓ ' : ''}Úlohy ${k}/${n}</button>`}</div>
+  <div class="lwrap"><div class="ltop${lab.free ? ' hasb' : ' hast'}" id="ltop">${lab.free ? `<div class="sbt"><button data-act="labAdd" aria-label="Pridať zariadenie">＋<span>Zariadenie</span></button><button data-sb="cable" data-act="labMode" aria-label="Zapojiť kábel">⌁<span>Kábel</span></button><button data-sb="del" data-act="labMode" aria-label="Zmazať">✕<span>Zmazať</span></button></div><div class="sbh" id="sbh"></div>` : ''}<div class="tsvgw"></div>
+  ${!lab.free ? `<button class="ltask" data-act="labTasks" id="ltask"></button>` : ''}</div>
+  <div class="ldev" id="ldev"></div></div>`
+}
+function mLab(p) {
+  const coarse = matchMedia('(pointer:coarse)').matches;
+  p.el.addEventListener('focusin', e => { if (coarse && e.target.matches('.tinp,.ipf input')) p.el.classList.add('kbd') });
+  p.el.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!a || !a.matches || !a.matches('.tinp,.ipf input') || !p.el.contains(a)) p.el.classList.remove('kbd') }, 150));
+  const vv = window.visualViewport; if (vv && coarse) { const f = () => { if (!p.el.isConnected) { vv.removeEventListener('resize', f); vv.removeEventListener('scroll', f); return } const k = innerHeight - vv.height > 120; p.el.style.height = k ? vv.height + 'px' : ''; p.el.style.top = k ? vv.offsetTop + 'px' : ''; p.el.style.bottom = k ? 'auto' : '' }; vv.addEventListener('resize', f); vv.addEventListener('scroll', f) }
+  drawTopo(p); drawDev(p); updTask(p, true); if (!p.lab.free && !p.seen && !p.lab.tasks.some((t, i) => p.prev[i])) { p.seen = 1; setTimeout(() => { if (top() === p) A.labTasks() }, 450) } }
+function nextTask(p) { const r = taskRes(p.lab, p.st); const i = r.indexOf(false); return i < 0 ? null : p.lab.tasks[i][0] }
+function updTask(p, first) {
+  if (p.lab.free) return; const r = taskRes(p.lab, p.st), k = r.filter(Boolean).length, n = r.length, pl = $('#lpill', p.el), lt = $('#ltask', p.el);
+  if (pl) { pl.textContent = (k === n ? '✓ ' : '') + `Úlohy ${k}/${n}`; pl.classList.toggle('ok', k === n) }
+  if (lt) { const t = nextTask(p); lt.innerHTML = t ? `<b>${k + 1}.</b> ${esc(t)}` : '<b>✓</b> Všetky úlohy splnené'; lt.classList.toggle('ok', !t) }
+  if (!first) {
+    r.forEach((v, i) => { if (v && !p.prev[i]) { toast('✓ ' + p.lab.tasks[i][0]); vib(15); pl && (pl.classList.remove('pop'), void pl.offsetWidth, pl.classList.add('pop')) } });
+    if (k === n && p.prev.filter(Boolean).length < n) { const L = LS(); if (!L.done[p.lab.id]) { L.done[p.lab.id] = Date.now(); labSave(p.st) } setTimeout(() => labWin(p), 700) }
+  }
+  p.prev = r
+}
+function labWin(p) { if (top() !== p) return; vib([20, 40, 20]); sheet(`<div class="lwin"><div class="lwico">✓</div><h3>Lab hotový!</h3><p>${esc(p.lab.t)} – všetky úlohy splnené.</p>${p.lab.tip ? `<p class="note">${esc(p.lab.tip)}</p>` : ''}<button class="btn" data-act="closeSheet">Super</button><button class="btn sec" data-act="labBackList">Späť na laby</button></div>`) }
+function drawDev(p) {
+  const box = $('#ldev', p.el); if (!box) return; const d = NET.devById(p.st, p.sel);
+  if (!d) { box.innerHTML = '<p class="empty">Vyber zariadenie v topológii.</p>'; return }
+  p.st.selN = d.n; const R = rt(p.lab), host = NET.isHost(d.t); let tab = R.tab[d.id] || 'cli';
+  const tabs = host ? [['cli', 'Terminál'], ['ip', 'IP nastavenia']] : [['cli', 'Konzola'], ['panel', 'Panel']];
+  box.innerHTML = `<div class="ldh"><svg viewBox="-24 -22 48 44" class="ldi">${devIcon(d.t)}</svg><div class="ldn"><b>${esc(d.n)}</b><small>${esc(NET.MODEL[d.t].m)}${NET.isIOS(d.t) && d.cfg.host !== d.n ? ' · hostname ' + esc(d.cfg.host) : ''}${d.off ? ' · vypnuté' : ''}</small></div>
+  <div class="seg lseg">${tabs.map(([k, t]) => `<button data-act="labTab" data-t="${k}" aria-pressed="${tab === k}">${t}</button>`).join('')}</div></div><div class="lpane" id="lpane"></div>`;
+  drawPane(p)
+}
+function drawPane(p) {
+  const pane = $('#lpane', p.el), d = NET.devById(p.st, p.sel); if (!pane || !d) return; const R = rt(p.lab), tab = R.tab[d.id] || 'cli';
+  if (tab === 'cli') {
+    pane.innerHTML = d.off ? `<div class="loff"><b>${esc(d.n)} je vypnutý</b><p>Zapni ho na paneli.</p><button class="btn" data-act="labPower">Zapnúť</button></div>` : termUI('lterm');
+    if (d.off) return; const s = sesFor(p, d);
+    const T = { ses: s, out: R.out[d.id], st: p.st, dev: d, onDone: cmd => afterCmd(p, d, cmd) }; p.T = T; mountTerm($('#lterm', pane), T)
+  } else if (tab === 'ip') pane.innerHTML = ipForm(d);
+  else { pane.innerHTML = panelHTML(p, d); }
+}
+function afterCmd(p, d, cmd) {
+  const st = p.st; if (p.lab.hook) try { p.lab.hook(st, d.n, cmd) } catch (e) { }
+  if (st.ev && st.ev.t > (p.lastEv || 0)) { p.lastEv = st.ev.t; drawTopo(p); animPacket(p, st.ev) } else drawTopo(p);
+  updTask(p); labSave(st);
+  const h = $('.ldn small', p.el); if (h && NET.isIOS(d.t)) h.textContent = NET.MODEL[d.t].m + (d.cfg.host !== d.n ? ' · hostname ' + d.cfg.host : '')
+}
+// ---------------- PC: IP konfigurácia ----------------
+function ipForm(d) {
+  const c = d.cfg, f = (k, l, ph, v) => `<label class="ipf"><span>${l}</span><input data-ip="${k}" value="${esc(v ?? c[k] ?? '')}" placeholder="${ph}" inputmode="${k === 'len6' ? 'numeric' : 'decimal'}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`;
+  return `<div class="ipc"><h4>IPv4</h4>${f('ip', 'IP adresa', 'napr. 192.168.1.10')}${f('mask', 'Maska podsiete', '255.255.255.0')}${f('gw', 'Predvolená brána', 'napr. 192.168.1.1')}${f('dns', 'DNS server', 'nepovinné')}
+  <h4>IPv6</h4>${f('ip6', 'IPv6 adresa', 'napr. 2001:db8:acad:1::10')}${f('len6', 'Dĺžka prefixu', '64')}${f('gw6', 'IPv6 brána', 'napr. fe80::1')}
+  <p class="iperr" id="iperr"></p><button class="btn" data-act="labIpSave">Použiť nastavenia</button><p class="note">MAC adresa: ${NET.macOf(d, 'FastEthernet0')} · Link-local: ${NET.s6(NET.eui(d, 'FastEthernet0'))}</p></div>`
+}
+function ipSave() {
+  const p = top(), d = NET.devById(p.st, p.sel), v = {}; p.el.querySelectorAll('[data-ip]').forEach(i => v[i.dataset.ip] = i.value.trim());
+  const e = []; const ok4 = x => NET.ip4(x) !== null;
+  if (v.ip || v.mask) { if (!ok4(v.ip)) e.push('Neplatná IPv4 adresa.'); else if (!v.mask && ok4(v.ip)) { const a = NET.ip4(v.ip) >>> 24; v.mask = a < 128 ? '255.0.0.0' : a < 192 ? '255.255.0.0' : '255.255.255.0' } if (!ok4(v.mask) || NET.m2l(NET.ip4(v.mask)) < 1) e.push('Neplatná maska podsiete.'); else if (ok4(v.ip) && !NET.hostOk(v.ip, v.mask)) e.push('Toto nie je platná adresa hostiteľa v tejto sieti (adresa siete alebo broadcast).') }
+  if (v.gw && !ok4(v.gw)) e.push('Neplatná adresa brány.'); if (v.dns && !ok4(v.dns)) e.push('Neplatná adresa DNS servera.');
+  if (v.ip6 && NET.ip6(v.ip6) === null) e.push('Neplatná IPv6 adresa.'); if (v.ip6 && !(+v.len6 >= 1 && +v.len6 <= 128)) e.push('Dĺžka prefixu musí byť 1 až 128.');
+  if (v.gw6 && NET.ip6(v.gw6) === null) e.push('Neplatná IPv6 brána.');
+  const er = $('#iperr', p.el); if (e.length) { er.textContent = e.join(' '); vib([30, 40, 30]); return } er.textContent = '';
+  if (v.ip6) v.ip6 = NET.s6(NET.ip6(v.ip6)); if (v.gw6) v.gw6 = NET.s6(NET.ip6(v.gw6)); if (!v.len6) v.len6 = '64';
+  if (v.ip) v.ip = NET.s4(NET.ip4(v.ip)); if (v.mask) v.mask = NET.s4(NET.ip4(v.mask)); if (v.gw) v.gw = NET.s4(NET.ip4(v.gw));
+  Object.assign(d.cfg, v); d.arp = {}; labSave(p.st); drawTopo(p); drawPane(p); updTask(p); toast('Nastavenia použité'); vib(10)
+}
+// ---------------- panel zariadenia (predná strana s LED) ----------------
+function portLed(p, d, port) {
+  if (d.off) return 'off'; const st = p.st, s = NET.status(st, d, port);
+  if (s[0] === 'administratively down') return 'off'; if (s[1] !== 'up') return 'off';
+  const ev = st.ev; if (ev && Date.now() - ev.t < 4000) { const hit = ev.path.some(h => (h[0] === d.id && h[1] === port) || (h[2] === d.id && h[3] === port)); if (hit) return 'act' }
+  if (d.t === 'sw' && p.stp && p.stp[d.id + port] && Date.now() - p.stp[d.id + port] < 2500) return 'amb';
+  return 'on'
+}
+function panelHTML(p, d) {
+  const ports = NET.MODEL[d.t].ports, r = d.t === 'r'; let svg = '';
+  if (r) {
+    svg = `<svg viewBox="0 0 340 92" class="fp"><rect x="1" y="1" width="338" height="90" rx="6" class="ch"/><rect x="1" y="1" width="338" height="14" rx="6" class="chl"/><text x="12" y="30" class="fpt">CISCO</text><text x="12" y="42" class="fps">ISR 4331</text>
+    <g transform="translate(12,56)"><circle cx="4" cy="6" r="3.2" class="led ${d.off ? 'off' : 'on'}"/><text x="11" y="9" class="fpl">PWR</text><circle cx="40" cy="6" r="3.2" class="led ${d.off ? 'off' : 'on'}"/><text x="47" y="9" class="fpl">SYS</text><circle cx="76" cy="6" r="3.2" class="led ${d.off ? 'off' : (p.st.ev && Date.now() - p.st.ev.t < 4000 ? 'act' : 'on')}"/><text x="83" y="9" class="fpl">ACT</text></g>
+    ${ports.map((x, i) => { const X = 150 + i * 56; return `<g class="fport" data-act="labPortInfo" data-p="${x}"><circle cx="${X + 18}" cy="27" r="3.4" class="led ${portLed(p, d, x)}"/><rect x="${X}" y="34" width="36" height="28" rx="3" class="rj"/><path d="M${X + 8} 40h20v14h-4v4h-12v-4h-4z" class="rjh"/><text x="${X + 18}" y="76" class="fpl" text-anchor="middle">0/0/${i}</text></g>` }).join('')}
+    <g class="pwrb" data-act="labPower"><circle cx="318" cy="46" r="10" class="pb ${d.off ? '' : 'on'}"/><path d="M318 40v6M313.5 42.5a6.5 6.5 0 1 0 9 0" class="pbi"/></g></svg>`
+  } else if (d.t === 'sw') {
+    const P = (x, i) => { const col = Math.floor(i / 2), row = i % 2, X = 70 + col * 18.4, Y = row ? 54 : 26; return `<g class="fport" data-act="labPortInfo" data-p="${x}"><rect x="${X}" y="${Y}" width="15" height="13" rx="1.5" class="rj"/><path d="M${X + 3} ${Y + 3}h9v6h-2v2h-5v-2h-2z" class="rjh"/><circle cx="${X + 7.5}" cy="${row ? Y + 19 : Y - 5}" r="2.4" class="led ${portLed(p, d, x)}"/></g>` };
+    svg = `<svg viewBox="0 0 340 92" class="fp"><rect x="1" y="1" width="338" height="90" rx="6" class="ch fsw"/><text x="10" y="22" class="fpt">CISCO</text><text x="10" y="33" class="fps">Catalyst 2960</text>
+    <g transform="translate(10,46)"><circle cx="4" cy="4" r="2.8" class="led ${d.off ? 'off' : 'on'}"/><text x="10" y="7" class="fpl">SYST</text><circle cx="4" cy="16" r="2.8" class="led ${d.off ? 'off' : 'on'}"/><text x="10" y="19" class="fpl">STAT</text></g>
+    ${ports.slice(0, 24).map(P).join('')}${ports.slice(24).map((x, i) => { const X = 296, Y = 22 + i * 30; return `<g class="fport" data-act="labPortInfo" data-p="${x}"><rect x="${X}" y="${Y}" width="20" height="16" rx="2" class="rj"/><path d="M${X + 4} ${Y + 4}h12v7h-3v3h-6v-3h-3z" class="rjh"/><circle cx="${X + 26}" cy="${Y + 8}" r="2.4" class="led ${portLed(p, d, x)}"/><text x="${X + 10}" y="${Y + 25}" class="fpl" text-anchor="middle">G0/${i + 1}</text></g>` }).join('')}
+    <text x="70" y="86" class="fpl">1 ‒ 24 FastEthernet</text><g class="pwrb" data-act="labPower"><circle cx="40" cy="80" r="7" class="pb ${d.off ? '' : 'on'}"/><path d="M40 76v4M37 77.5a4.4 4.4 0 1 0 6 0" class="pbi"/></g></svg>`
+  }
+  const rows = ports.concat(Object.keys(d.cfg.ints).filter(x => !ports.includes(x))).filter(x => NET.linkOf(p.st, d.id, x) || !/^(Fast|Gig)/.test(x) || r).map(x => {
+    const s = NET.status(p.st, d, x), l = NET.linkOf(p.st, d.id, x), o = l ? NET.peerOf(l, d.id, x) : null, od = o ? NET.devById(p.st, o[0]) : null, i = d.cfg.ints[x] || {};
+    const cls = s[1] === 'up' ? 'ok' : s[0].startsWith('admin') ? 'sh' : 'dn';
+    return `<div class="prow"><span class="pled ${cls}"></span><b>${shortP(x)}</b><span>${s[0] === 'administratively down' ? 'vypnuté' : s[1] === 'up' ? 'aktívne' : s[0] === 'up' ? 'up, protokol down' : 'bez spojenia'}</span><span class="pip">${esc(i.ip ? i.ip + '/' + NET.m2l(NET.ip4(i.mask)) : '')}</span><span class="pto">${od ? '→ ' + esc(od.n) + ' ' + shortP(o[1]) : ''}</span></div>`
+  }).join('');
+  return `<div class="fpw${d.off ? ' isoff' : ''}">${svg}</div><p class="note pnote">${d.off ? 'Zariadenie je vypnuté. Po zapnutí sa načíta uložená konfigurácia (startup-config) – neuložené zmeny sa stratia.' : 'Zelená LED = port aktívny, bliká = práve ide prevádzka, zhasnutá = vypnutý alebo bez kábla. Tlačidlom napájania zariadenie vypneš a zapneš.'}</p>
+  <div class="prows">${rows || '<p class="empty">Zatiaľ žiadne zapojené porty.</p>'}</div>
+  <div class="pact"><button class="btn sec" data-act="labPower">${d.off ? 'Zapnúť' : 'Vypnúť'} ${esc(d.n)}</button></div>`
+}
+function power(p, d) {
+  const R = rt(p.lab);
+  if (!d.off) { d.off = true; d.arp = {}; d.mac = {}; delete R.ses[d.id]; R.out[d.id] = []; labSave(p.st); vib(20); drawTopo(p); drawDev(p); updTask(p); return }
+  d.off = false; const s = NET.newSession(p.st, d, 'con'); R.ses[d.id] = s; R.out[d.id] = []; const boot = NET.doReload(s);
+  if (p.stp) { } p.stp = p.stp || {}; NET.MODEL[d.t].ports.forEach(x => p.stp[d.id + x] = Date.now());
+  R.tab[d.id] = 'cli'; drawTopo(p); drawDev(p); if (p.T && p.T.dev === d) p.T.print(boot); labSave(p.st); vib(20); updTask(p)
+}
+
+// ---------------- prehľad v záložke Lab ----------------
+function exStats() { const L = LS(); let r = 0, w = 0, ok = 0; for (const x of EXO) { const e = L.ex[x.id]; if (!e) continue; r += e.r; w += e.w; if (e.k) ok++ } return { r, w, ok, tried: EXO.filter(x => L.ex[x.id]).length } }
+function ring(v, c, lab, sub) { const R = 30, C = 2 * Math.PI * R; return `<div class="lring"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="${R}" class="rbg"/><circle cx="38" cy="38" r="${R}" class="rfg" style="stroke:${c};stroke-dasharray:${C};--off:${C * (1 - v / 100)}" /></svg><b data-count="${v}" data-suf=" %">0 %</b><span>${lab}</span><small>${sub}</small></div>` }
+V.lab = () => {
+  const L = LS(), dn = LABS.filter(l => L.done[l.id]).length, ex = exStats(), c = counts(Q);
+  const pr = Math.round((dn / LABS.length * .6 + ex.ok / EXO.length * .4) * 100), th = Math.round(c.u / Q.length * 100);
+  const byM = {}; LABS.forEach(l => (byM[l.m] = byM[l.m] || []).push(l));
+  const lvl = ['', 'ľahký', 'stredný', 'náročný'];
+  const row = l => { const k = labProgress(l), n = l.tasks.length, d = L.done[l.id]; return `<button class="row lrow" data-act="labOpen" data-id="${l.id}"><span class="lst ${d ? 'g' : k ? 'o' : ''}">${d ? I.check : k ? `<i style="--p:${k / n * 100}%"></i>` : l.m}</span><span class="t">${esc(l.t)}<small>Modul ${l.m}${l.bonus ? ' · bonus' : ''} · ${lvl[l.lvl]} · ~${l.min} min${k && !d ? ` · ${k}/${n} úloh` : d ? ' · hotový' : ''}</small></span>${I.chev}</button>` };
+  return `<h1 class="lt">Lab</h1>
+  <div class="card anim lov"><div class="lrings">${ring(pr, 'var(--h1)', 'Prakticky', `${dn}/${LABS.length} labov · ${ex.ok}/${EXO.length} cvičení`)}${ring(th, 'var(--ok)', 'Teoreticky', `${c.u}/${Q.length} otázok viem`)}</div>
+  <p class="lovt">${pr >= 80 && th >= 80 ? 'Teóriu aj prax máš v malíčku. Si pripravený na CCNA 1.' : pr + 15 < th ? 'Teóriu vieš lepšie ako prax – skús pár labov, nech si to osaháš v konzole.' : th + 15 < pr ? 'V konzole ti to ide, teórii by pomohlo pár kôl otázok.' : pr || th ? 'Ide ti to vyrovnane – pokračuj v laboch aj otázkach.' : 'Začni prvým labom – za 10 minút nakonfiguruješ svoj prvý switch.'}</p></div>
+  <button class="card anim sbx" data-act="labOpen" data-id="free"><svg viewBox="0 0 120 64" class="sbxi"><path d="M60 14v18M60 32 28 50M60 32l32 18" class="sbl"/><g transform="translate(60,14) scale(.62)">${devIcon('r')}</g><g transform="translate(60,33) scale(.6)">${devIcon('sw')}</g><g transform="translate(28,51) scale(.55)">${devIcon('pc')}</g><g transform="translate(92,51) scale(.55)">${devIcon('lt')}</g></svg><span class="sbxt"><b>Sandbox</b><small>Mini Packet Tracer – pridávaj routre, switche a počítače, zapájaj káble a konfiguruj čo chceš</small></span>${I.chev}</button>
+  <h2 class="gh">Laby</h2><div class="group">${Object.keys(byM).sort((a, b) => a - b).map(m => byM[m].map(row).join('')).join('')}</div>
+  <h2 class="gh">Cvičenia v konzole</h2><div class="card anim lexc"><div class="q4"><div><b data-count="${ex.ok}">0</b><small>zvládnuté</small></div><div><b data-count="${EXO.length - ex.tried}">0</b><small>ešte nevidené</small></div><div><b data-count="${ex.r + ex.w ? Math.round(ex.r / (ex.r + ex.w) * 100) : 0}" data-suf=" %">0 %</b><small>úspešnosť</small></div></div>
+  <p class="note" style="margin:10px 0 12px">Krátke úlohy v konzole sa objavujú aj medzi otázkami pri precvičovaní. Počítajú sa sem, nie do pokroku otázok.</p><button class="btn" data-act="labEx">Precvičiť konzolu · 10 úloh</button></div>
+  <div class="group"><button class="row" data-act="labCheat"><span class="hico" style="background:var(--h1)">${I.book}</span><span class="t">Ťahák príkazov<small>Režimy IOS a najdôležitejšie príkazy CCNA 1</small></span>${I.chev}</button>${dn || Object.keys(L.st).length ? `<button class="row danger" data-act="labResetAll" style="justify-content:center">Vymazať pokrok v laboch</button>` : ''}</div>
+  <p class="note">Simulátor napodobňuje Cisco IOS a Packet Tracer pre učivo CCNA 1 – nie je to úplný IOS, ale príkazy, režimy, výpisy aj správanie siete fungujú ako v skutočnosti.</p>`
+};
+const CHEAT = [['Režimy', [['Switch>', 'používateľský EXEC – len základné show a ping'], ['enable', '→ privilegovaný EXEC (Switch#)'], ['configure terminal', '→ globálna konfigurácia (config)#'], ['interface g0/0/0', '→ konfigurácia rozhrania (config-if)#'], ['line console 0 / line vty 0 15', '→ konfigurácia liniek (config-line)#'], ['exit', 'o úroveň vyššie'], ['end alebo Ctrl+Z', 'späť do privilegovaného režimu']]],
+  ['Základné nastavenie', [['hostname S1', 'názov zariadenia'], ['enable secret class', 'šifrované heslo do privilegovaného režimu'], ['password cisco + login', 'heslo na linke (konzola/VTY)'], ['service password-encryption', 'zašifruje heslá v konfigurácii'], ['banner motd #text#', 'upozornenie pri prihlásení'], ['no ip domain-lookup', 'preklep sa neprekladá cez DNS']]],
+  ['Rozhrania', [['ip address 192.168.1.1 255.255.255.0', 'IPv4 adresa'], ['no shutdown', 'zapne rozhranie'], ['description text', 'popis'], ['ipv6 address 2001:db8::1/64', 'IPv6 adresa'], ['ipv6 address fe80::1 link-local', 'link-local adresa'], ['interface vlan 1', 'správa switcha (SVI)'], ['ip default-gateway 192.168.1.1', 'brána switcha'], ['interface range f0/2 - 24', 'viac portov naraz']]],
+  ['Ukladanie', [['copy running-config startup-config', 'uloží konfiguráciu (aj „write“)'], ['show startup-config', 'uložená konfigurácia'], ['erase startup-config', 'vymaže uloženú konfiguráciu'], ['reload', 'reštart zariadenia']]],
+  ['SSH', [['ip domain-name ccna.sk', 'doména'], ['username admin secret Cisco123', 'lokálny účet'], ['crypto key generate rsa → 1024', 'RSA kľúče'], ['ip ssh version 2', 'SSH v2'], ['line vty 0 15 → login local, transport input ssh', 'iba SSH s účtom']]],
+  ['Overovanie', [['show ip interface brief', 'rozhrania, IP a stav'], ['show running-config', 'bežiaca konfigurácia'], ['show ip route', 'smerovacia tabuľka'], ['show mac address-table', 'MAC tabuľka switcha'], ['show arp', 'ARP tabuľka'], ['ping / traceroute', 'test spojenia'], ['PC: ipconfig, ping, tracert, arp -a', 'príkazový riadok PC']]],
+  ['Klávesy', [['Tab', 'doplní príkaz'], ['?', 'nápoveda – čo môžeš napísať'], ['↑ ↓', 'história príkazov'], ['skratky', 'stačí jednoznačný začiatok: sh ip int br, conf t, int g0/0/0']]]];
+// ---------------- cvičenia v kvíze ----------------
+const exQ = x => ({ id: 'x_' + x.id, q: x.q, c: 'm' + x.m, t: (M.find(m => m.c === 'm' + x.m) || M[0]).id, a: [x.sol, 'Úloha nesplnená', 'Úloha nesplnená'], e: x.e });
+const exItem = x => ({ q: exQ(x), cli: x, o: [0, 1, 2], a: null });
+function exInsert(items) { // občas vlož cvičenie medzi otázky
+  const mods = new Set(items.map(it => it.q.c)); const pool = EXO.filter(x => mods.has('m' + x.m)); if (!pool.length || items.length < 5) return items;
+  const L = LS(); pool.sort((a, b) => ((L.ex[a.id] || {}).k || 0) - ((L.ex[b.id] || {}).k || 0) || Math.random() - .5);
+  const out = []; let k = 0, gap = 5 + Math.floor(Math.random() * 3), j = 0;
+  for (const it of items) { out.push(it); if (++k >= gap && j < pool.length) { out.push(exItem(pool[j++])); k = 0; gap = 6 + Math.floor(Math.random() * 4) } }
+  return out
+}
+function exRecord(x, ok) { const L = LS(), e = L.ex[x.id] = L.ex[x.id] || { r: 0, w: 0, k: 0 }; if (ok) { e.r++; e.k = 1 } else { e.w++; e.k = 0 } L.h.push([Date.now(), x.id, ok ? 1 : 0]); if (L.h.length > 120) L.h.splice(0, L.h.length - 120); save() }
+function exHTML(z, it) {
+  const ex = z.mode === 'e', sh = it.a !== null && !ex, x = it.cli, cat = catOf(it.q.c);
+  const fb = sh ? `<div class="fb ${it.a === 0 ? 'g' : 'r'}">${it.a === 0 ? I.check : I.cross}<span><b>${it.a === 0 ? 'Úloha splnená' : 'Nevadí, nabudúce'}</b>Riešenie: <code>${esc(x.sol)}</code><br>${esc(x.e)}</span></div>` : '';
+  return `<div class="qcard"><span class="tag" style="--c:${cat.c}">${esc(cat.n)} · v konzole</span><h2 class="qt">${esc(x.q)}</h2><p class="exd">${x.dev === 'r' ? 'Router R1' : 'Switch S1'} · začínaš v režime <b>${{ user: 'používateľský EXEC', priv: 'privilegovaný EXEC', conf: 'globálna konfigurácia' }[x.mode]}</b></p>
+  ${termUI('xterm', true)}${it.a === null || ex ? `<div class="exb"><button class="btn" data-act="exChk">${ex && it.a !== null ? 'Odovzdané – skontrolovať znova' : 'Skontrolovať'}</button>${!ex ? '<button class="btn sec" data-act="exGive">Neviem – ukáž riešenie</button>' : ''}</div>` : ''}${fb}</div>`
+}
+function exMount(p, it) {
+  const box = $('#xterm', p.el); if (!box) return; const x = it.cli;
+  if (!it.rt) { const st = LABDATA.exState(x), d = st.devs[0], s = NET.newSession(st, d, 'con'); s.mode = x.mode; it.rt = { st, s, out: ['! Napíš príkazy a potom ťukni Skontrolovať.', '! Tab doplní príkaz, ? ukáže možnosti.', ''] } }
+  const R = it.rt; const T = { ses: R.s, out: R.out, st: R.st, dev: R.st.devs[0], mini: true, onDone: () => { } }; it.T = T; mountTerm(box, T)
+}
+function exCheck(it) { const x = it.cli, R = it.rt; if (!R) return false; try { return !!x.ok(R.st.devs[0], R.s, R.st) } catch (e) { return false } }
+function startEx(n) {
+  const L = LS(); const pool = EXO.slice().sort((a, b) => ((L.ex[a.id] || {}).k || 0) - ((L.ex[b.id] || {}).k || 0) || ((L.ex[a.id] ? 1 : 0) - (L.ex[b.id] ? 1 : 0)) || Math.random() - .5).slice(0, n);
+  startQuiz(pool.map(exQ), { keep: true, title: 'Cvičenia v konzole', exOnly: pool })
+}
+
+// ---------------- akcie ----------------
+Object.assign(A, {
+  labOpen: b => openLab(b.dataset.id),
+  labTab: b => { const p = top(); rt(p.lab).tab[p.sel] = b.dataset.t; drawDev(p) },
+  labTasks: () => {
+    const p = top(); if (!p || p.kind !== 'lab') return; const lab = p.lab, r = taskRes(lab, p.st);
+    sheet(`<h3>${esc(lab.t)}</h3><p class="note lintro">${esc(lab.intro)}</p><div class="ltl">${lab.tasks.map((t, i) => `<div class="lti ${r[i] ? 'ok' : ''}"><span>${r[i] ? I.check : i + 1}</span><p>${esc(t[0])}</p></div>`).join('')}</div>
+    <details class="lsol"><summary>Ukáž riešenie</summary><pre>${esc(lab.sol.join('\n'))}</pre></details>${lab.tip ? `<p class="note">💡 ${esc(lab.tip)}</p>` : ''}<button class="btn" data-act="closeSheet">Pokračovať</button><button class="btn sec" data-act="labReset">Začať lab odznova</button>`)
+  },
+  labHelp: () => sheet(`<h3>Sandbox – mini Packet Tracer</h3><div class="ltl"><div class="lti"><span>＋</span><p>Pridaj router, switch, PC, laptop alebo server.</p></div><div class="lti"><span>⌁</span><p>Kábel: ťukni na prvé zariadenie, vyber port, potom na druhé.</p></div><div class="lti"><span>✕</span><p>Zmazať: ťukni na zariadenie alebo kábel.</p></div><div class="lti"><span>↔</span><p>Zariadenia môžeš ťahať prstom alebo myšou.</p></div><div class="lti"><span>⌨</span><p>Ťukni na zariadenie – dole sa otvorí konzola, panel alebo IP konfigurácia PC.</p></div></div><p class="note">Všetko sa ukladá automaticky aj do účtu. Zmeny v konfigurácii po vypnutí zariadenia prežijú, len ak ich uložíš (copy running-config startup-config).</p><button class="btn" data-act="closeSheet">Rozumiem</button><button class="btn sec" data-act="labReset">Vymazať sandbox</button>`),
+  labReset: () => { const p = top(); sheet(`<h3>Začať odznova?</h3><p class="note">${p.lab.free ? 'Sandbox sa vráti do pôvodnej topológie.' : 'Celý lab sa vráti do pôvodného stavu.'}${labDone(p.lab.id) ? ' Lab ostane označený ako hotový.' : ''}</p><button class="btn" data-act="labResetOk">Začať odznova</button><button class="btn sec" data-act="closeSheet">Zrušiť</button>`) },
+  labResetOk: () => { closeSheet(); const p = top(); delete LS().st[p.lab.id]; delete LBR[p.lab.id]; save(); const id = p.lab.id; pop(true); openLab(id) },
+  labResetAll: () => sheet(`<h3>Vymazať pokrok v laboch?</h3><p class="note">Zmažú sa stavy všetkých labov, sandbox aj štatistika cvičení. Otázky ostanú nedotknuté.</p><button class="btn" data-act="labResetAllOk">Vymazať</button><button class="btn sec" data-act="closeSheet">Zrušiť</button>`),
+  labResetAllOk: () => { closeSheet(); S.lab = {}; for (const k in LBR) delete LBR[k]; save(); renderMain(true); toast('Pokrok v laboch vymazaný') },
+  labBackList: () => { closeSheet(); pop() },
+  labMode: b => sbMode(top(), b.dataset.sb),
+  labAdd: () => { const p = top(); if (p.mode) sbMode(p, p.mode); sheet(`<h3>Pridať zariadenie</h3><div class="dgrid">${['r', 'sw', 'pc', 'lt', 'sv'].map(t => `<button data-act="labAddT" data-t="${t}"><svg viewBox="-24 -22 48 44">${devIcon(t)}</svg><b>${DEVN[t]}</b><small>${NET.MODEL[t].m}</small></button>`).join('')}</div>`) },
+  labAddT: b => addDev(b.dataset.t),
+  labPort: b => labPort(b),
+  labDelOk: b => { closeSheet(); const p = top(), id = b.dataset.d; p.st.links = p.st.links.filter(l => l.a[0] !== id && l.b[0] !== id); p.st.devs = p.st.devs.filter(d => d.id !== id); delete rt(p.lab).ses[id]; if (p.sel === id) p.sel = (p.st.devs[0] || {}).id; labSave(p.st); drawTopo(p); drawDev(p) },
+  labIpSave: () => ipSave(),
+  labPower: () => { const p = top(); const d = NET.devById(p.st, p.sel); if (!d) return; if (!d.off && NET.isIOS(d.t) && !NET.cfgEq(d.cfg, d.start || NET.iosDef(d.t))) { sheet(`<h3>Vypnúť ${esc(d.n)}?</h3><p class="note">Konfigurácia nie je uložená. Po zapnutí sa načíta startup-config a neuložené zmeny sa stratia.</p><button class="btn" data-act="labPowerOk">Vypnúť aj tak</button><button class="btn sec" data-act="closeSheet">Zrušiť</button>`); return } power(p, d) },
+  labPowerOk: () => { closeSheet(); const p = top(); power(p, NET.devById(p.st, p.sel)) },
+  labPortInfo: b => { const p = top(), d = NET.devById(p.st, p.sel), x = b.dataset.p, s = NET.status(p.st, d, x), l = NET.linkOf(p.st, d.id, x), o = l ? NET.peerOf(l, d.id, x) : null; toast(`${shortP(x)}: ${s[0]}/${s[1]}${o ? ' → ' + NET.devById(p.st, o[0]).n + ' ' + shortP(o[1]) : ' · bez kábla'}`) },
+  labEx: () => startEx(10),
+  labCheat: () => sheet(`<h3>Ťahák príkazov</h3>${CHEAT.map(([h, L]) => `<h4 class="chh">${h}</h4><div class="chl">${L.map(([c, d]) => `<div><code>${esc(c)}</code><span>${esc(d)}</span></div>`).join('')}</div>`).join('')}<button class="btn" data-act="closeSheet">Zavrieť</button>`),
+  exChk: () => { const p = top(), z = p.z, it = z.items[z.i]; const ok = exCheck(it); if (z.mode === 'e') { it.a = ok ? 0 : 1; vib(8); toast('Odovzdané'); qUp(p, 0, true); return } if (!ok) { toast('Ešte to nie je ono – skús znova alebo si pozri riešenie'); vib([30, 40, 30]); return } it.a = 0; exRecord(it.cli, true); vib(12); qUp(p, 0, true) },
+  exGive: () => { const p = top(), z = p.z, it = z.items[z.i]; if (it.a !== null) return; it.a = 1; exRecord(it.cli, false); qUp(p, 0, true) }
+});
+
+function mergeLab(a, b) { if (!b) return a; if (!a) return JSON.parse(JSON.stringify(b)); const o = JSON.parse(JSON.stringify(a)); o.st = o.st || {}; o.done = o.done || {}; o.ex = o.ex || {}; o.h = o.h || [];
+ for (const k in b.st || {}) { const x = o.st[k], y = b.st[k]; if (!x || (y && (y.ts || 0) > (x.ts || 0))) o.st[k] = y }
+ for (const k in b.done || {}) if (!o.done[k] || b.done[k] < o.done[k]) o.done[k] = b.done[k];
+ for (const k in b.ex || {}) { const x = o.ex[k], y = b.ex[k]; if (!x || (y.r + y.w) > (x.r + x.w)) o.ex[k] = y }
+ const hs = new Map(); [...o.h, ...(b.h || [])].forEach(e => hs.set(e.join('|'), e)); o.h = [...hs.values()].sort((x, y) => x[0] - y[0]).slice(-120); return o }
+
 renderMain();
 if(C.token)setTimeout(()=>cloudSync(true),1500);else setTimeout(anonSync,2500);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(C.token)cloudSync(true)}else cloudFlush()});
