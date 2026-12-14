@@ -450,8 +450,8 @@ const LAW=[];
 const STL={n:['nepoznám','var(--mut)'],l:['učím sa','var(--or)'],x:['neviem','var(--bad)'],u:['viem','var(--ok)']};
 const RT=[['Neviem','var(--bad)'],['Čiastočne','var(--or)'],['Viem','var(--ok)']];
 const KEY='ccna1-v1';
-const VER='2.0',VDATE='14. 12. 2026';
-const CHANGES=[['2.0','14. 12. 2026',['Učenie podľa 17 modulov CCNA 1 v7 v 6 skupinách','Checkpoint exam za každú skupinu a Final exam zo všetkých modulov','Vysvetlenie pri každej otázke – 402 otázok','Nové učivo: Siete dnes (M1) a Číselné sústavy (M5)','Odstránené ústne skúšanie – appka je čisto na učenie']],['1.0','14. 12. 2026',['Prvá verzia podľa kapitol učebnice']]];
+const VER='2.1',VDATE='14. 12. 2026';
+const CHANGES=[['2.1','14. 12. 2026',['Účet s menom a PINom – pokrok sa ukladá automaticky a prenesie sa na iné zariadenia','Zmena PINu a odhlásenie z ostatných zariadení v Nastaveniach']],['2.0','14. 12. 2026',['Učenie podľa 17 modulov CCNA 1 v7 v 6 skupinách','Checkpoint exam za každú skupinu a Final exam zo všetkých modulov','Vysvetlenie pri každej otázke – 402 otázok','Nové učivo: Siete dnes (M1) a Číselné sústavy (M5)','Odstránené ústne skúšanie – appka je čisto na učenie']],['1.0','14. 12. 2026',['Prvá verzia podľa kapitol učebnice']]];
 const DSET={n:50,min:60,pass:70,order:'r',mix:true,auto:true,exAuto:true,vib:true,rq:true,showA:true,prep:10,pool:'all',theme:'auto',acc:'bl',bg:'black',fs:1,anim:'on',start:'ot'};
 const ACCS=[['re','Červená','#d62828'],['or','Oranžová','#e8590c'],['bl','Modrá','#0a66d8'],['gr','Zelená','#1e9e52'],['te','Tyrkysová','#0d9488'],['pu','Fialová','#7c3aed'],['pi','Ružová','#db2777']];
 function applyLook(){const r=document.documentElement,t=S.set;t.theme==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',t.theme);t.acc==='re'?r.removeAttribute('data-acc'):r.setAttribute('data-acc',t.acc);t.bg==='gray'?r.setAttribute('data-bg','gray'):r.removeAttribute('data-bg');+t.fs===1?r.removeAttribute('data-fs'):r.setAttribute('data-fs',String(t.fs));t.anim==='off'?r.setAttribute('data-anim','off'):r.removeAttribute('data-anim')}
@@ -527,7 +527,7 @@ function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)ret
 
 
 /* ---------- cloud (Supabase, účty s menom a PINom) ---------- */
-const CLOUD_URL='',CLOUD_KEY='';
+const CLOUD_URL='https://oicpyoxnjnmlhinwxkze.supabase.co',CLOUD_KEY='sb_publishable_iYfdsO43_p-oz97sYNjQcA_9Tg97dTS',CLOUD_PFX='ccna_';
 const cloudOn=()=>/^https:\/\//.test(CLOUD_URL)&&CLOUD_KEY.length>20;
 const CK='ccna1-ucet';let C={};
 try{const v=JSON.parse(localStorage.getItem(CK));if(v)C=v}catch(e){}
@@ -540,7 +540,7 @@ const hasProg=()=>Object.keys(S.st||{}).length||Object.keys(S.tp||{}).length||(S
 let aBusy=false;
 async function anonSync(){if(aBusy||C.token||!cloudOn()||!hasProg())return;aBusy=true;try{await rpc('uloz_zariadenie',{p_id:C.dev,p_popis:devDesc(),p_data:S});C.alast=Date.now();csave()}catch(e){}finally{aBusy=false}}
 let syncing=false,cTimer=null,cMode='login';
-async function rpc(fn,args){const r=await fetch(CLOUD_URL.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CLOUD_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
+async function rpc(fn,args){const r=await fetch(CLOUD_URL.replace(/\/+$/,'')+'/rest/v1/rpc/'+CLOUD_PFX+fn,{method:'POST',headers:{apikey:CLOUD_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
  if(!r.ok)throw new Error((j&&(j.message||j.hint))||('Chyba servera ('+r.status+')'));if(j&&j.error)throw new Error(j.error);return j}
 function mergeS(a,b){if(!b)return a;const o=JSON.parse(JSON.stringify(a));o.st=o.st||{};
