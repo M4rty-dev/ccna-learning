@@ -436,6 +436,9 @@ table.mt{width:100%;border-collapse:collapse;font-size:15px}
 @keyframes fring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(9)}}
 @keyframes fflash{0%{opacity:.55}100%{opacity:0}}
 .mcode{background:var(--card2);border-radius:12px;padding:12px 14px;margin:10px 0;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre;color:var(--txt,inherit);-webkit-overflow-scrolling:touch}
+.fb{position:relative;overflow:hidden}
+.fbt{position:absolute;left:0;bottom:0;height:3px;width:100%;background:currentColor;opacity:.45;transform-origin:left;animation:fbt linear forwards}
+@keyframes fbt{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 /* ===== Lab ===== */
 .tabs button{min-width:0}
 @media (max-width:999px){.tabs.t7 button{font-size:9.6px;padding:7px 0 6px}.tabs.t7 button svg{width:21px;height:21px}}
@@ -1065,7 +1068,7 @@ function mQuiz(p){const z=p.z,el=p.el;qUp(p,0);
 function qHtml(z,just){const it0=z.items[z.i];if(it0.cli)return exHTML(z,it0);const it=it0,q=it.q,ex=z.mode==='e',sh=!ex&&it.a!==null,cat=catOf(q.c);
  const ans=it.o.map((k,j)=>{let c='';if(sh){c=k===0?(it.a===0?'ok hit':'ok'):it.a===k?'bad':'dim'}else if(ex&&it.a===k)c='sel';
   return `<button class="ans ${c}" data-act="ans" data-k="${k}"><span class="L">${'ABC'[j]}</span><span class="tx">${esc(q.a[k])}</span>${sh&&k===0?I.check:''}${sh&&it.a===k&&k!==0?I.cross:''}</button>`}).join('');
- const fb=sh?`<div class="fb ${it.a===0?'g':'r'}">${it.a===0?I.check:I.cross}<span><b>${it.a===0?'Správne':'Nesprávne'}</b>${it.a===0?'':'Správna odpoveď je zvýraznená zelenou. '}${q.e?esc(q.e):''}</span></div><button class="pozri" data-act="mat" data-id="${q.t}" data-q="${q.id}"><span>Pozri učivo – téma <b>${q.t}</b></span>${I.book}</button>`:'';
+ const fb=sh?`<div class="fb ${it.a===0?'g':'r'}">${it.a===0?I.check:I.cross}<span><b>${it.a===0?'Správne':'Nesprávne'}</b>${q.e?esc(q.e):''}</span></div><button class="pozri" data-act="mat" data-id="${q.t}" data-q="${q.id}"><span>Pozri učivo – téma <b>${q.t}</b></span>${I.book}</button>`:'';
  return `<div class="qcard${just?' just':''}"><span class="tag" style="--c:${cat.c}">${esc(cat.n)}${it.rq?' · opakovanie':''}</span><h2 class="qt">${esc(q.q)}</h2><div>${ans}</div>${fb}</div>`}
 function qUp(p,dir,just,fromRange){const z=p.z,el=p.el,it=z.items[z.i],n=z.items.length,qb=$('#qb',el);if(!qb)return;
  qb.innerHTML=qHtml(z,just);if(it.cli)exMount(p,it);else mixSeen(it);if(dir){qb.firstChild.classList.add(dir>0?'inr':'inl');qb.scrollTop=0}
@@ -1078,7 +1081,7 @@ function answer(p,k){const z=p.z,it=z.items[z.i],n=z.items.length,i=z.i;if(it.cl
  if(z.mode==='p'){if(it.a!==null)return;it.a=k;const ok=k===0;record(it.q.id,ok);vib(ok?12:[40,60,40]);
   if(!ok&&S.set.rq&&!z.items.some((x,j)=>j>i&&x.q.id===it.q.id&&x.a===null))z.items.push({q:varQ(it.q),o:mixO(it.q),a:null,rq:1});
   qUp(p,0,true);
-  if(ok&&S.set.auto&&i<z.items.length-1)setTimeout(()=>{if(top()===p&&z.i===i)go(p,1)},1000);
+  if(ok&&S.set.auto&&i<z.items.length-1){const sn=st(it.q.id),lrn=sn.r+sn.w<=2&&!!it.q.e;let dl=1000;if(lrn){const w=(it.q.e+' '+it.q.a[0]).split(/\s+/).length;dl=Math.min(9000,Math.max(3500,1800+w*260));const f=$('.fb',p.el);if(f){const b=document.createElement('i');b.className='fbt';b.style.animationDuration=dl+'ms';f.appendChild(b)}}setTimeout(()=>{if(top()===p&&z.i===i)go(p,1)},dl)}
   if(!ok){const f=$('.fb',p.el);f&&setTimeout(()=>f.scrollIntoView({block:'nearest',behavior:'smooth'}),150)}}
  else{it.a=k;vib(8);qUp(p,0,true);if(S.set.exAuto&&i<n-1)setTimeout(()=>{if(top()===p&&z.i===i)go(p,1)},380)}}
 function finishExam(p){const z=p.z;clearInterval(z.tm);if(z.fin)return;z.fin=1;closeSheet(true);let s=0;
