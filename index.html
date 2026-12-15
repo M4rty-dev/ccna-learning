@@ -593,6 +593,10 @@ body:has(.labp) .toast{bottom:auto;top:calc(env(safe-area-inset-top) + 64px)}
 .lseg button{white-space:nowrap}
 .ltop.hast .tsvgw{bottom:40px}.ltop.hasb .tsvgw{top:38px}
 .tout .tl:first-child{}
+.mhit{border-radius:10px;animation:mhit 3.3s cubic-bezier(.2,.7,.2,1) forwards}
+tr.mhit{animation:none}tr.mhit>td{animation:mhitbg 3.3s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes mhit{0%{background:rgba(var(--rgb),0);box-shadow:0 0 0 0 rgba(var(--rgb),0)}10%{background:rgba(var(--rgb),.26);box-shadow:0 0 0 8px rgba(var(--rgb),.26)}24%{background:rgba(var(--rgb),.16);box-shadow:0 0 0 4px rgba(var(--rgb),.4)}38%{box-shadow:0 0 0 7px rgba(var(--rgb),.22)}52%{box-shadow:0 0 0 4px rgba(var(--rgb),.38)}80%{background:rgba(var(--rgb),.14);box-shadow:0 0 0 4px rgba(var(--rgb),.28)}100%{background:rgba(var(--rgb),0);box-shadow:0 0 0 4px rgba(var(--rgb),0)}}
+@keyframes mhitbg{0%{background:rgba(var(--rgb),0)}10%{background:rgba(var(--rgb),.3)}80%{background:rgba(var(--rgb),.16)}100%{background:rgba(var(--rgb),0)}}
 .exg .exh{display:flex;align-items:center;gap:12px;margin-bottom:12px}.exn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none}.ext2{flex:1;min-width:0}.ext2 b{display:block;font-size:17px}.ext2 small{color:var(--mut);font-size:13px}.exok{color:var(--ok);flex:none}.exok svg{width:26px;height:26px}.exm{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.exm button{font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--card2);color:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.exb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.exb .btn{margin:0;padding-left:8px;padding-right:8px}.exb .btn.sec{background:var(--card2)}.hlh{text-align:center}.hlh p{color:var(--mut);margin:6px 0 14px;font-size:15px}.hlh .btn{margin-top:14px}.hlcap{font-size:44px;margin-bottom:6px}.hlm b{display:block;font-size:54px;font-weight:800;line-height:1;letter-spacing:-.03em}.hlm small{color:var(--mut);font-weight:600}.hlv{display:block;font-size:22px;margin-top:12px}.hls{display:block;color:var(--mut);font-size:12.5px;margin-top:8px}.hlb{min-width:38px;height:30px;padding:0 6px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12.5px;flex:none;margin-right:12px}.hlq{padding:12px 16px;border-bottom:1px solid var(--line)}.hlq b{display:block;font-size:15px;line-height:1.35}.hlq small{display:block;color:var(--mut);font-size:13px;margin-top:4px}.hlq small span{color:var(--ok);font-weight:600}#qr{visibility:hidden}.exi{display:block;text-align:center;color:var(--mut);font-size:12.5px;margin-top:8px}.exf .trio{margin:4px 0 12px}
 </style>
 
@@ -611,8 +615,8 @@ const LAW=[];
 const STL={n:['nepoznám','var(--mut)'],l:['učím sa','var(--or)'],x:['neviem','var(--bad)'],u:['viem','var(--ok)']};
 const RT=[['Neviem','var(--bad)'],['Čiastočne','var(--or)'],['Viem','var(--ok)']];
 const KEY='ccna1-v1';
-const VER='3.0',VDATE='14. 12. 2026';
-const CHANGES=[['3.0','14. 12. 2026',['Nová záložka Lab – simulátor Cisco IOS a príkazového riadka PC','11 labov s úlohami a automatickou kontrolou: switch, router, IPv6, SSH, ARP, hľadanie chýb, malá sieť','Sandbox – mini Packet Tracer: pridávaj zariadenia, zapájaj káble, konfiguruj','Panely zariadení so svietiacimi portami, zapnutie a vypnutie, animácia paketov pri pingu','Krátke cvičenia v konzole občas medzi otázkami – počítajú sa v Lab, nie v pokroku otázok','Prehľad, ako ti to ide prakticky aj teoreticky']],['2.3','14. 12. 2026',['Nových vyše 230 otázok – teraz 634, aj viac otázok na tú istú vec z iného uhla','Každá otázka má vysvetlenie, prečo je odpoveď správna','Vyrovnané možnosti – správna odpoveď sa už nedá uhádnuť podľa dĺžky','Nové učivo: ARP a Neighbor Discovery (M9), ICMPv6 (M13)']],['2.2','14. 12. 2026',['Nová záložka Hlupák – z čoho si ešte hlupák, kde si neistý, čo ti ide a na čom sa zasekávaš','Opravené prázdne farebné pruhy pokroku v kartách exámov']],['2.1.1','14. 12. 2026',['Z testu sa dá odísť tlačidlom ✕, časovač je pod názvom testu','Skrytý posuvník medzi otázkami – na pohyb slúžia šípky alebo potiahnutie']],['2.1','14. 12. 2026',['Účet s menom a PINom – pokrok sa ukladá automaticky a prenesie sa na iné zariadenia','Zmena PINu a odhlásenie z ostatných zariadení v Nastaveniach']],['2.0','14. 12. 2026',['Učenie podľa 17 modulov CCNA 1 v7 v 6 skupinách','Checkpoint exam za každú skupinu a Final exam zo všetkých modulov','Vysvetlenie pri každej otázke – 634 otázok','Nové učivo: Siete dnes (M1) a Číselné sústavy (M5)','Odstránené ústne skúšanie – appka je čisto na učenie']],['1.0','14. 12. 2026',['Prvá verzia podľa kapitol učebnice']]];
+const VER='3.1',VDATE='14. 12. 2026';
+const CHANGES=[['3.1','14. 12. 2026',['Pozri učivo ťa presunie priamo na miesto, ktoré sa týka otázky, a na chvíľu ho zvýrazní']],['3.0','14. 12. 2026',['Nová záložka Lab – simulátor Cisco IOS a príkazového riadka PC','11 labov s úlohami a automatickou kontrolou: switch, router, IPv6, SSH, ARP, hľadanie chýb, malá sieť','Sandbox – mini Packet Tracer: pridávaj zariadenia, zapájaj káble, konfiguruj','Panely zariadení so svietiacimi portami, zapnutie a vypnutie, animácia paketov pri pingu','Krátke cvičenia v konzole občas medzi otázkami – počítajú sa v Lab, nie v pokroku otázok','Prehľad, ako ti to ide prakticky aj teoreticky']],['2.3','14. 12. 2026',['Nových vyše 230 otázok – teraz 634, aj viac otázok na tú istú vec z iného uhla','Každá otázka má vysvetlenie, prečo je odpoveď správna','Vyrovnané možnosti – správna odpoveď sa už nedá uhádnuť podľa dĺžky','Nové učivo: ARP a Neighbor Discovery (M9), ICMPv6 (M13)']],['2.2','14. 12. 2026',['Nová záložka Hlupák – z čoho si ešte hlupák, kde si neistý, čo ti ide a na čom sa zasekávaš','Opravené prázdne farebné pruhy pokroku v kartách exámov']],['2.1.1','14. 12. 2026',['Z testu sa dá odísť tlačidlom ✕, časovač je pod názvom testu','Skrytý posuvník medzi otázkami – na pohyb slúžia šípky alebo potiahnutie']],['2.1','14. 12. 2026',['Účet s menom a PINom – pokrok sa ukladá automaticky a prenesie sa na iné zariadenia','Zmena PINu a odhlásenie z ostatných zariadení v Nastaveniach']],['2.0','14. 12. 2026',['Učenie podľa 17 modulov CCNA 1 v7 v 6 skupinách','Checkpoint exam za každú skupinu a Final exam zo všetkých modulov','Vysvetlenie pri každej otázke – 634 otázok','Nové učivo: Siete dnes (M1) a Číselné sústavy (M5)','Odstránené ústne skúšanie – appka je čisto na učenie']],['1.0','14. 12. 2026',['Prvá verzia podľa kapitol učebnice']]];
 const DSET={n:50,min:60,pass:70,order:'r',mix:true,auto:true,exAuto:true,vib:true,rq:true,showA:true,prep:10,pool:'all',theme:'auto',acc:'bl',bg:'black',fs:1,anim:'on',start:'ot'};
 const ACCS=[['re','Červená','#d62828'],['or','Oranžová','#e8590c'],['bl','Modrá','#0a66d8'],['gr','Zelená','#1e9e52'],['te','Tyrkysová','#0d9488'],['pu','Fialová','#7c3aed'],['pi','Ružová','#db2777']];
 function applyLook(){const r=document.documentElement,t=S.set;t.theme==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',t.theme);t.acc==='re'?r.removeAttribute('data-acc'):r.setAttribute('data-acc',t.acc);t.bg==='gray'?r.setAttribute('data-bg','gray'):r.removeAttribute('data-bg');+t.fs===1?r.removeAttribute('data-fs'):r.setAttribute('data-fs',String(t.fs));t.anim==='off'?r.setAttribute('data-anim','off'):r.removeAttribute('data-anim')}
@@ -801,7 +805,7 @@ function feed(box,list,h,root,minN){if(!box)return;box._io&&box._io.disconnect()
 function card(q,i,h,ani){const s=stat(q.id);
  return `<article class="qc${ani?' ani':''}" data-act="openQ" data-i="${i}"${ani?` style="animation-delay:${i*45}ms"`:''}><p class="qq">${i+1}. ${hl(q.q,h)}</p>${S.set.showA?`<p class="qa">${hl(q.a[0],h)}</p>${q.a.slice(1).map(a=>`<p class="qo">${hl(a,h)}</p>`).join('')}`:'<p class="qo" style="font-size:14px">Odpovede sú skryté – ťukni a odpovedz.</p>'}
  <div class="qm"><button class="st st-${s}" data-act="mark" data-id="${q.id}" aria-label="Zmeniť stav otázky">${STL[s][0]}</button><span class="tp">${esc(catOf(q.c).n)}</span><button class="ib0" data-act="star" data-id="${q.id}" aria-label="Hviezdička" aria-pressed="${isStar(q.id)}">${star(isStar(q.id))}</button></div>
- <button class="pozri" data-act="mat" data-id="${q.t}"><span>Pozri učivo – téma <b>${q.t}</b></span>${I.book}</button></article>`}
+ <button class="pozri" data-act="mat" data-id="${q.t}" data-q="${q.id}"><span>Pozri učivo – téma <b>${q.t}</b></span>${I.book}</button></article>`}
 V.sk=()=>{const H=S.ex.filter(e=>e.n),ps=H.filter(e=>e.pass??e.ok).length,l5=H.slice(-5),avg=l5.length?Math.round(l5.reduce((a,e)=>a+e.s/e.n,0)/l5.length*100):0,fn=Math.min(S.set.n,Q.length),fneed=Math.ceil(fn*S.set.pass/100);
  const best=g=>{const e=H.filter(x=>x.g===g);return e.length?Math.max(...e.map(x=>Math.round(x.s/x.n*100))):null},passed=g=>H.some(x=>x.g===g&&(x.pass??x.ok));
  const gcard=g=>{const qs=grpQ(g),c=counts(qs),n=qs.length,k=Math.min(30,n),b=best(g.id);
@@ -925,7 +929,7 @@ function blk(B,rec){let h='',i=0;const R=rec?' rp hid':'';
 function secHtml(m,rec){return secs(m).map((s,i)=>`<section class="msec" style="animation-delay:${Math.min(i,6)*60}ms">${s.h?`<h3 class="mh">${rich(s.h)}</h3>`:''}${blk(s.b,rec)}</section>`).join('')}
 function recBody(m,all){return `<div class="rec">${secHtml(m,!all)}</div>${all?'':`<div class="rbar"><button class="btn sec" data-act="revNext">Odkryť ďalší bod</button><button class="btn sec" data-act="revAll">Odkryť všetko</button></div>`}`}
 function matBody(m){return secHtml(m,false)}
-function openMat(id){push({kind:'mat',id,rec:false,render:p=>{const i=M.findIndex(x=>x.id===p.id),m=M[i],pr=M[i-1],nx=M[i+1],rq=Q.filter(forTopic(m.id));
+function openMat(id,hq){push({kind:'mat',id,rec:false,hq,mount:matHit,render:p=>{const i=M.findIndex(x=>x.id===p.id),m=M[i],pr=M[i-1],nx=M[i+1],rq=Q.filter(forTopic(m.id));
  return `<div class="nbar"><button class="ib" data-act="back" aria-label="Späť">${I.back}</button><span class="mid">Téma ${m.id}</span><button class="pill" data-act="recTog">${p.rec?'Čítať':'Učiť sa'}</button></div>
  <div class="pw mat ${p.dir?(p.dir>0?'inr':'inl'):''}"><div class="lead">${esc(m.t)}</div>${p.rec?`<p class="note" style="margin:0 0 12px">Najprv si odpoveď povedz nahlas, potom odkrývaj body ťuknutím.</p>${recBody(m,false)}`:matBody(m)}
  ${rq.length?`<button class="btn" style="margin-top:20px" data-act="matPractice" data-id="${m.id}">Precvičiť ${rq.length} ${pl(rq.length,'otázku','otázky','otázok')} k téme</button>`:''}
@@ -1053,7 +1057,7 @@ function mQuiz(p){const z=p.z,el=p.el;qUp(p,0);
 function qHtml(z,just){const it0=z.items[z.i];if(it0.cli)return exHTML(z,it0);const it=it0,q=it.q,ex=z.mode==='e',sh=!ex&&it.a!==null,cat=catOf(q.c);
  const ans=it.o.map((k,j)=>{let c='';if(sh){c=k===0?(it.a===0?'ok hit':'ok'):it.a===k?'bad':'dim'}else if(ex&&it.a===k)c='sel';
   return `<button class="ans ${c}" data-act="ans" data-k="${k}"><span class="L">${'ABC'[j]}</span><span class="tx">${esc(q.a[k])}</span>${sh&&k===0?I.check:''}${sh&&it.a===k&&k!==0?I.cross:''}</button>`}).join('');
- const fb=sh?`<div class="fb ${it.a===0?'g':'r'}">${it.a===0?I.check:I.cross}<span><b>${it.a===0?'Správne':'Nesprávne'}</b>${it.a===0?'':'Správna odpoveď je zvýraznená zelenou. '}${q.e?esc(q.e):''}</span></div><button class="pozri" data-act="mat" data-id="${q.t}"><span>Pozri učivo – téma <b>${q.t}</b></span>${I.book}</button>`:'';
+ const fb=sh?`<div class="fb ${it.a===0?'g':'r'}">${it.a===0?I.check:I.cross}<span><b>${it.a===0?'Správne':'Nesprávne'}</b>${it.a===0?'':'Správna odpoveď je zvýraznená zelenou. '}${q.e?esc(q.e):''}</span></div><button class="pozri" data-act="mat" data-id="${q.t}" data-q="${q.id}"><span>Pozri učivo – téma <b>${q.t}</b></span>${I.book}</button>`:'';
  return `<div class="qcard${just?' just':''}"><span class="tag" style="--c:${cat.c}">${esc(cat.n)}${it.rq?' · opakovanie':''}</span><h2 class="qt">${esc(q.q)}</h2><div>${ans}</div>${fb}</div>`}
 function qUp(p,dir,just,fromRange){const z=p.z,el=p.el,it=z.items[z.i],n=z.items.length,qb=$('#qb',el);if(!qb)return;
  qb.innerHTML=qHtml(z,just);if(it.cli)exMount(p,it);if(dir){qb.firstChild.classList.add(dir>0?'inr':'inl');qb.scrollTop=0}
@@ -1088,7 +1092,7 @@ function rRes(p){const r=p.r,n=r.n,s=r.s,pc=Math.round(s/n*100),ex=r.mode==='e',
 function rCards(r,still){const L=r.items.map((x,i)=>[x,i]).filter(([x])=>r.f==='all'||(r.f==='w'?x.a!==0:x.a===0));
  return L.map(([x,i],j)=>{const q=x.q,st2=stat(q.id);return `<article class="qc${!still&&j<6?' ani':''}" style="cursor:default;${!still&&j<6?`animation-delay:${300+j*50}ms`:''}"><p class="qq">${i+1}. ${esc(q.q)}</p>${x.o.map(k=>`<p class="${k===0?'ca':x.a===k?'wa':'qo'}">${esc(q.a[k])}${k===0?' ✓':''}</p>`).join('')}${x.a===null?'<p class="na">Bez odpovede</p>':''}
  <div class="qm"><button class="st st-${st2}" data-act="mark" data-id="${q.id}" aria-label="Zmeniť stav otázky">${STL[st2][0]}</button><span class="tp">${esc(catOf(q.c).n)}</span><button class="ib0" data-act="star" data-id="${q.id}" aria-pressed="${isStar(q.id)}" aria-label="Hviezdička">${star(isStar(q.id))}</button></div>
- <button class="pozri" data-act="mat" data-id="${q.t}"><span>Pozri učivo – téma <b>${q.t}</b></span>${I.book}</button></article>`}).join('')||'<p class="empty">Nič tu nie je.</p>'}
+ <button class="pozri" data-act="mat" data-id="${q.t}" data-q="${q.id}"><span>Pozri učivo – téma <b>${q.t}</b></span>${I.book}</button></article>`}).join('')||'<p class="empty">Nič tu nie je.</p>'}
 
 /* ---------- actions ---------- */
 const A={
@@ -1105,7 +1109,7 @@ const A={
  prev:()=>go(top(),-1),next:()=>go(top(),1),
  grid:()=>{const z=top().z;sheet(`<h3>Prehľad otázok</h3><p class="note">${z.mode==='e'?'Modré sú zodpovedané.':'Zelené správne, červené chybné.'} Ťukni na číslo.</p><div class="grid">${z.items.map((x,j)=>`<button class="${z.mode==='e'?(x.a!==null?'done':''):(x.a===null?'':x.a===0?'g':'r')} ${j===z.i?'cur':''}" data-act="gridGo" data-i="${j}">${j+1}</button>`).join('')}</div>`)},
  gridGo:b=>{closeSheet();const p=top(),j=+b.dataset.i,d=Math.sign(j-p.z.i);p.z.i=j;qUp(p,d)},
- qmat:()=>{const p=top();openMat(p.z.items[p.z.i].q.t)},
+ qmat:()=>{const p=top(),q=p.z.items[p.z.i].q;openMat(q.t,q.id)},
  pdone:()=>{const z=top().z;if(z.items.every(x=>x.cli)){const d=z.items.filter(x=>x.a!==null),ok=d.filter(x=>x.a===0).length;pop();if(d.length)toast(`Konzola: ${ok} z ${d.length} úloh splnených`);return}const a=z.items.filter(x=>x.a!==null&&!x.cli);if(!a.length){pop();return}const s=a.filter(x=>x.a===0).length;stack.pop().el.remove();openRes({mode:'p',title:z.title,items:a,s,n:a.length,dur:Date.now()-z.t0})},
  finishAsk:()=>{const z=top().z,un=z.items.filter(x=>x.a===null).length;sheet(`<h3>Vyhodnotiť test?</h3><p class="note">${un?`Nezodpovedané: ${un} ${pl(un,'otázka','otázky','otázok')}. Rátajú sa ako chybné.`:'Všetky otázky máš zodpovedané.'}</p><button class="btn" data-act="finishNow">Vyhodnotiť</button><button class="btn sec" data-act="closeSheet">Pokračovať v teste</button><button class="btn txt" data-act="quit">Ukončiť bez vyhodnotenia</button>`)},
  finishNow:()=>finishExam(top()),
@@ -1120,7 +1124,7 @@ const A={
  hlq:()=>{const hq=Q.filter(q=>S.st[q.id]&&(S.st[q.id].w||0)>0&&stat(q.id)!=='u').sort((a,b)=>S.st[b.id].w-S.st[a.id].w).slice(0,5);startQuiz(hq,{keep:true,title:'Zaseknuté otázky'})},
  redo:()=>{const r=top().r,l=r.items.filter(x=>x.a!==0).map(x=>x.q);pop(true);startQuiz(l,{keep:true,title:'Chybné otázky'})},
  hist:b=>{const e=S.ex[+b.dataset.i];if(!e||!e.items)return;const items=e.items.filter(x=>QB[x[0]]).map(([id,a,o])=>({q:QB[id],a,o}));openRes({mode:'e',title:e.ti||'Skúška',items,s:e.s,n:e.n,need:e.need,pass:e.pass,dur:e.dur})},
- mat:b=>openMat(b.dataset.id),
+ mat:b=>openMat(b.dataset.id,b.dataset.q),
  draw:()=>{if(top()&&top().kind==='oral')pop(true);draw()},
  oralGo:b=>{closeSheet();openOral(b.dataset.n)},
  oral:b=>openOral(b.dataset.n),
@@ -2569,6 +2573,36 @@ function mergeLab(a, b) { if (!b) return a; if (!a) return JSON.parse(JSON.strin
  for (const k in b.done || {}) if (!o.done[k] || b.done[k] < o.done[k]) o.done[k] = b.done[k];
  for (const k in b.ex || {}) { const x = o.ex[k], y = b.ex[k]; if (!x || (y.r + y.w) > (x.r + x.w)) o.ex[k] = y }
  const hs = new Map(); [...o.h, ...(b.h || [])].forEach(e => hs.set(e.join('|'), e)); o.h = [...hs.values()].sort((x, y) => x[0] - y[0]).slice(-120); return o }
+
+/* Pozri učivo – presun na miesto v učive, ktoré súvisí s otázkou, a krátke zvýraznenie */
+function matHit(p) {
+  const qid = p.hq; p.hq = null; if (!qid) return; const q = Q.find(x => x.id === qid); if (!q) return;
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\*\*/g, '');
+  const STOP = new Set('ako aby ale ani alebo ktory ktora ktore ktori ktoreho ktorej ktorym ktoru ktorom ktorych ktorymi ich jeho jej ked kde kedy preco pre pri pod nad medzi teda tiez tak takze iba len sa si je su bol bola bolo byt mat ma maju nie ano co to ten ta tie toto tento tato tieto vsetky vsetko kazdy jeden jedna dva dve tri ina ine iny podla cez bez proti okrem napr napriklad tom tej tych pomocou spravne odpoved otazka moznost plati vacsinou zvycajne preto lebo musi moze mozu teda vlastne niektore niektory hlavne dalsie dalsi jednu jednym este uz vzdy nikdy nas vas'.split(' '));
+  const tok = s => norm(s).split(/[^a-z0-9]+/).filter(w => (w.length >= 3 || /^\d+$/.test(w) && w !== '0') && !STOP.has(w));
+  const query = [...tok(q.q), ...tok(q.q), ...tok(q.a[0]), ...tok(q.a[0]), ...tok(q.e)];
+  const els = [...p.el.querySelectorAll('.mat .msec p, .mat li, .mat .kv, .mat tr, .mat .mnote, .mat pre.mcode, .mat figcaption')].filter(e => !e.closest('thead'));
+  if (!els.length || !query.length) return;
+  const docs = els.map(e => new Set(tok(e.textContent))), df = {}; docs.forEach(d => d.forEach(w => df[w] = (df[w] || 0) + 1));
+  const qc = {}; query.forEach(w => qc[w] = (qc[w] || 0) + 1);
+  let best = -1, bs = 0;
+  docs.forEach((d, i) => {
+    let s = 0;
+    for (const w in qc) {
+      let hit = d.has(w), dw = df[w] || 1;
+      if (!hit && w.length >= 6) { const pre = w.slice(0, 5); for (const x of d) if (x.startsWith(pre)) { hit = true; dw = df[x] || 1; break } }
+      if (hit) s += Math.min(qc[w], 2) * Math.log(1 + els.length / dw)
+    }
+    s /= Math.pow(Math.max(d.size, 4), .3); if (s > bs) { bs = s; best = i }
+  });
+  if (best < 0 || bs < .8) return;
+  let el = els[best]; if (el.tagName === 'FIGCAPTION') el = el.closest('figure') || el;
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  setTimeout(() => {
+    if (!el.isConnected) return; el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(() => { el.classList.remove('mhit'); void el.offsetWidth; el.classList.add('mhit'); setTimeout(() => el.classList.remove('mhit'), 3400) }, still ? 50 : 420)
+  }, 430)
+}
 
 renderMain();
 if(C.token)setTimeout(()=>cloudSync(true),1500);else setTimeout(anonSync,2500);
