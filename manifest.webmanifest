@@ -1,7 +1,7 @@
 {
   "name": "CCNA 1 – Siete",
   "short_name": "CCNA 1",
-  "description": "Príprava na CCNA 1 – otázky podľa modulov, exámy, učivo a praktický lab so simulátorom Cisco IOS.",
+  "description": "Učenie na CCNA 1.",
   "lang": "sk",
   "start_url": "./",
   "scope": "./",
