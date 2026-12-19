@@ -3557,15 +3557,15 @@ function wtHit(ans, k) {
   const a = ' ' + wtNorm(ans) + ' ';
   return k.split(/\s+alebo\s+|\s*\/\s*/).some(alt => { const w = wtNorm(alt).split(/\s+/).filter(x => x.length > 1); return w.length && w.every(x => a.includes(x.length > 5 ? x.slice(0, x.length - 2) : x)) })
 }
-let AIOK = true;
+let WAIOK = true;
 async function gGrade(o, ans) {
-  if (!AIOK || !C.token) return null;
+  if (!WAIOK || !C.token) return null;
   const r = await fetch(CLOUD_URL + '/functions/v1/hodnotenie', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CLOUD_KEY, Authorization: 'Bearer ' + CLOUD_KEY }, body: JSON.stringify({ app: 'ccna', token: C.token, q: o.q, a: o.a, k: o.k, ans }) });
-  if (r.status === 404) { AIOK = false; throw new Error('na serveri nie je nastavené') }
+  if (r.status === 404) { WAIOK = false; throw new Error('na serveri nie je nastavené') }
   const v = await r.json(); if (!r.ok) throw new Error(v.error || 'http ' + r.status);
   return { sc: v.score, fb: v.feedback }
 }
-const aiStat = () => !C.token ? 'Prihlás sa v Môj účet – potom odpovede hodnotí AI' : AIOK ? 'Zapnuté – odpovede hodnotí AI (Google Gemini) na serveri' : 'Na serveri zatiaľ nie je nastavené – hodnotí sa podľa kľúčových bodov';
+const aiStat = () => !C.token ? 'Prihlás sa v Môj účet – potom odpovede hodnotí AI' : WAIOK ? 'Zapnuté – odpovede hodnotí AI (Google Gemini) na serveri' : 'Na serveri zatiaľ nie je nastavené – hodnotí sa podľa kľúčových bodov';
 const wtEx = c => EXO.filter(x => 'm' + (x.c2 ? x.m + 17 : x.m) === c);
 const wtLabs = c => LABS.filter(l => 'm' + (l.c2 ? l.m + 17 : l.m) === c);
 function wtCard(c) {
@@ -3598,7 +3598,7 @@ Object.assign(A, {
   wtStart: b => wtOpen(b.dataset.c),
   wtShow: async () => { const p = top(), t = $('#wta', p.el); if (p.busy) return; p.ans[p.i] = t ? t.value : ''; if (!p.ans[p.i].trim()) { toast('Najprv napíš odpoveď'); return }
     const o = p.L[p.i], i = p.i, h = o.k.filter(k => wtHit(p.ans[i], k)).length / o.k.length; p.ai = ''; p.aerr = '';
-    if (C.token && AIOK) { p.busy = true; p.quiet(); try { const g = await gGrade(o, p.ans[i]); if (p.i !== i) return; if (g) { p.sc = g.sc; p.ai = g.fb } else p.sc = h >= .75 ? 2 : h >= .4 ? 1 : 0 } catch (e) { p.aerr = e.message; p.sc = h >= .75 ? 2 : h >= .4 ? 1 : 0 } p.busy = false }
+    if (C.token && WAIOK) { p.busy = true; p.quiet(); try { const g = await gGrade(o, p.ans[i]); if (p.i !== i) return; if (g) { p.sc = g.sc; p.ai = g.fb } else p.sc = h >= .75 ? 2 : h >= .4 ? 1 : 0 } catch (e) { p.aerr = e.message; p.sc = h >= .75 ? 2 : h >= .4 ? 1 : 0 } p.busy = false }
     else p.sc = h >= .75 ? 2 : h >= .4 ? 1 : 0;
     p.show = true; p.quiet() },
   wtRate: b => { const p = top(); p.pts[p.i] = +b.dataset.v; p.i++; p.show = false; if (p.i >= p.L.length) { const o = wtLoad(); o[p.c] = { s: p.pts.reduce((a, x) => a + x, 0), n: p.L.length * 2, d: Date.now() }; wtSave(o) } p.draw(); p.el.scrollTop = 0 },
