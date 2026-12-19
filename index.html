@@ -25,6 +25,10 @@ button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 svg{flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.strc{background:light-dark(#fff7ed,#2a1d10);border:1px solid light-dark(#fed7aa,#5a3a14);border-radius:14px;padding:12px 14px;margin:0 0 14px}.strc ul,.strd ul{margin:6px 0;padding-left:20px}.strc li,.strd li{margin:3px 0}.strc p,.strd p{margin:4px 0}.strh{display:block;color:var(--or);margin-bottom:4px}.strc table,.strd table{border-collapse:collapse;font-size:14px;margin:6px 0}.strc td,.strc th,.strd td,.strd th{border:1px solid light-dark(#ddd,#444);padding:4px 6px;text-align:left;vertical-align:top}.fullh{margin:18px 0 6px;font-size:15px;color:var(--mut)}
+.oans textarea{width:100%;box-sizing:border-box;min-height:110px;padding:12px;border-radius:12px;border:1px solid light-dark(#d4d4d8,#3a3a3c);background:var(--card2);color:var(--ink);font:inherit;font-size:16px;resize:vertical;margin-bottom:8px}.oans .btn{width:100%}
+.evr{margin-top:10px;padding:12px;border-radius:12px;border-left:4px solid var(--c);background:var(--card2)}.evr p{margin:6px 0 0}.evr small{display:block;margin-top:6px;color:var(--mut)}.evk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.evk span{font-size:13px;padding:3px 8px;border-radius:8px}.evk .ok{background:light-dark(#dcfce7,#12351f);color:light-dark(#166534,#86efac)}.evk .no{background:light-dark(#fee2e2,#3b1414);color:light-dark(#991b1b,#fca5a5)}
+.strd{margin:12px 0;border:1px solid light-dark(#ddd,#3a3a3c);border-radius:12px;padding:8px 12px}.strd summary{font-weight:700;color:var(--or);cursor:pointer}
 </style>
 </head>
 <body>
@@ -947,9 +951,18 @@ function blk(B,rec){let h='',i=0;const R=rec?' rp hid':'';
 function secHtml(m,rec){return secs(m).map((s,i)=>`<section class="msec" style="animation-delay:${Math.min(i,6)*60}ms">${s.h?`<h3 class="mh">${rich(s.h)}</h3>`:''}${blk(s.b,rec)}</section>`).join('')}
 function recBody(m,all){return `<div class="rec">${secHtml(m,!all)}</div>${all?'':`<div class="rbar"><button class="btn sec" data-act="revNext">Odkryť ďalší bod</button><button class="btn sec" data-act="revAll">Odkryť všetko</button></div>`}`}
 function matBody(m){return secHtml(m,false)}
+const STR=/*STR*/{};
+const strHtml=id=>STR[id]?`<div class="strc"><b class="strh">Stručne – hlavné body</b>${STR[id].h}</div>`:'';
+const evN=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9,.% ]+/g,' ');
+function evHit(ans,k){const a=' '+evN(ans)+' ';return k.split(/\s+alebo\s+|\s*\/\s*|\s*\+\s*/).some(alt=>{const w=evN(alt).split(/\s+/).filter(x=>x.length>1&&!['a','sa','na','do','od','pri','je','su','po'].includes(x));return w.length&&w.filter(x=>a.includes(x.length>5?x.slice(0,x.length-2):x)).length>=Math.ceil(w.length*.67)})}
+let AIOK=true;
+async function aiGrade(m,ans){if(!AIOK||!C.token||!CLOUD_URL)return null;
+ const r=await fetch(CLOUD_URL+'/functions/v1/hodnotenie',{method:'POST',headers:{'Content-Type':'application/json',apikey:CLOUD_KEY,Authorization:'Bearer '+CLOUD_KEY},body:JSON.stringify({app:'zp',token:C.token,q:m.t,a:(STR[m.id]?STR[m.id].h.replace(/<[^>]+>/g,' '):m.b.join(' ')).replace(/\s+/g,' ').slice(0,3000),k:STR[m.id]?STR[m.id].k:[],ans})});
+ if(r.status===404){AIOK=false;return null}const v=await r.json();if(!r.ok)throw new Error(v.error||'http '+r.status);return{sc:v.score,fb:v.feedback}}
+function evHtml(e){const L=['Neviem','Čiastočne','Viem'];return `<div class="evr" style="--c:${RT[e.sc][1]}"><b>${e.ai?'Hodnotenie AI':'Hodnotenie'}: ${L[e.sc]}</b>${e.fb?`<p>${esc(e.fb)}</p>`:''}${e.k&&e.k.length?`<div class="evk">${e.k.map(([k,h])=>`<span class="${h?'ok':'no'}">${h?'✓':'✗'} ${esc(k)}</span>`).join('')}</div>`:''}${e.err?`<small>AI teraz nedostupná (${esc(e.err)}), hodnotené podľa hlavných bodov.</small>`:''}</div>`}
 function openMat(id,hq){push({kind:'mat',id,rec:false,hq,mount:matHit,render:p=>{const i=M.findIndex(x=>x.id===p.id),m=M[i],pr=M[i-1],nx=M[i+1],rq=Q.filter(forTopic(m.id));
  return `<div class="nbar"><button class="ib" data-act="back" aria-label="Späť">${I.back}</button><span class="mid">Téma ${m.id}</span><button class="pill" data-act="recTog">${p.rec?'Čítať':'Učiť sa'}</button></div>
- <div class="pw mat ${p.dir?(p.dir>0?'inr':'inl'):''}"><div class="lead">${esc(m.t)}</div>${p.rec?`<p class="note" style="margin:0 0 12px">Najprv si odpoveď povedz nahlas, potom odkrývaj body ťuknutím.</p>${recBody(m,false)}`:matBody(m)}
+ <div class="pw mat ${p.dir?(p.dir>0?'inr':'inl'):''}"><div class="lead">${esc(m.t)}</div>${p.rec?`<p class="note" style="margin:0 0 12px">Najprv si odpoveď povedz nahlas, potom odkrývaj body ťuknutím.</p>${recBody(m,false)}`:strHtml(m.id)+(STR[m.id]?'<h4 class="fullh">Celé vypracovanie</h4>':'')+matBody(m)}
  ${rq.length?`<button class="btn" style="margin-top:20px" data-act="matPractice" data-id="${m.id}">Precvičiť ${rq.length} ${pl(rq.length,'otázku','otázky','otázok')} k téme</button>`:''}
  <div class="mnav">${pr?`<button class="btn sec" data-act="matGo" data-id="${pr.id}" data-d="-1">← ${pr.id}</button>`:''}${nx?`<button class="btn sec" data-act="matGo" data-id="${nx.id}" data-d="1">${nx.id} →</button>`:''}</div></div>`}})}
 function openMatCat(cid){const c=catOf(cid);push({kind:'ml',q:'',c:cid,render:p=>{const n=Q.filter(q=>q.c===cid).length;return `<div class="nbar"><button class="ib" data-act="back" aria-label="Späť">${I.back}</button><span class="mid">${esc(c.n)}</span><span class="sp"></span></div><div class="pw"><h1 class="ct" style="margin-top:12px">${esc(c.n)}</h1><label class="search">${I.search}<input data-in="m" type="search" placeholder="Hľadať v téme" value="${esc(p.q)}" aria-label="Hľadať"></label><div id="mc" style="margin-top:12px">${mList(p)}</div><button class="btn" style="margin-top:18px" data-act="list" data-set="${cid}">Precvičiť ${n} testových otázok z tejto témy</button></div>`}})}
@@ -1048,7 +1061,10 @@ function rOral(p){const o=p.o,S3=subs(o.n),bar=(r)=>`<div class="nbar"><button c
  if(o.ph==='ans'){const m=S3[o.cur],rated=o.rate[m.id]!==undefined;
   return bar(`<span class="pill" style="font-size:14px">${Object.keys(o.rate).length}/${S3.length}</span>`)+`<div class="pw"><div class="seg otabs">${S3.map((x,i)=>`<button data-act="oTab" data-i="${i}" aria-pressed="${i===o.cur}">${x.id}${o.rate[x.id]!==undefined?' ✓':''}</button>`).join('')}</div>
   <div class="ocard ${p.dir?(p.dir>0?'inr':'inl'):''}" style="animation-name:${p.dir?'':'cardIn'}"><span class="obadge">${m.id}</span><h3>${esc(m.t)}</h3>${S.nt[m.id]?`<details class="mynotes"><summary>Moja osnova</summary><p>${esc(S.nt[m.id])}</p></details>`:''}
-  <p class="note" style="margin:0 0 10px">Povedz si odpoveď nahlas a potom odkrývaj body učiva.</p>${recBody(m,rated||o.rev[m.id])}</div>
+  <p class="note" style="margin:0 0 10px">Povedz si odpoveď nahlas a potom odkrývaj body učiva.</p>
+  <div class="oans"><textarea data-in="oa" data-id="${m.id}" placeholder="Moja odpoveď…" aria-label="Moja odpoveď">${esc((o.ans||{})[m.id]||'')}</textarea><button class="btn" data-act="oEval" ${o.busy?'disabled':''}>${o.busy?'Hodnotím…':'Vyhodnotiť odpoveď'}</button>${(o.ev||{})[m.id]?evHtml(o.ev[m.id]):''}</div>
+  ${STR[m.id]?`<details class="strd" ${(o.ev||{})[m.id]?'open':''}><summary>Stručne – hlavné body</summary>${STR[m.id].h}</details>`:''}
+  ${recBody(m,rated||o.rev[m.id])}</div>
   <div class="rateh">Ako si to vedel?</div><div class="rate">${RT.map((r,i)=>`<button class="rbtn ${o.rate[m.id]===i?'on':''}" style="--c:${r[1]}" data-act="oRate" data-v="${i}">${r[0]}</button>`).join('')}</div></div>`}
  const vals=S3.map(m=>o.rate[m.id]),avg=vals.reduce((a,b)=>a+b,0)/vals.length,good=avg>=1.5,rq=Q.filter(q=>S3.some(m=>forTopic(m.id)(q)));
  return bar(`<button class="pill" data-act="back">Hotovo</button>`)+`<div class="pw"><div class="rhead ${good?'g':'r'}" style="${avg>=.8&&!good?'--hc:light-dark(#ffe2b8,#3d2a0c)':''}"><div class="rico" style="${avg>=.8&&!good?'background:var(--or)':''}">${good?I.trophy:I.retry}</div><div><b>${good?'Výborne!':avg>=.8?'Skoro to máš':'Treba zopakovať'}</b><p>${good?'Túto otázku zvládaš.':'Prejdi si učivo ešte raz a skús znova.'}</p></div></div>
@@ -1148,6 +1164,10 @@ const A={
  oral:b=>openOral(b.dataset.n),
  oReady:()=>{const p=top();clearInterval(p.o.tm);p.o.ph='ans';p.o.cur=0;p.dir=0;p.draw();p.el.scrollTop=0},
  oTab:b=>{const p=top(),i=+b.dataset.i;p.dir=Math.sign(i-p.o.cur);p.o.cur=i;p.draw();p.dir=0},
+ oEval:async()=>{const p=top(),o=p.o,S3=subs(o.n),m=S3[o.cur];o.ans=o.ans||{};o.ev=o.ev||{};const t=$('textarea[data-in=oa]',p.el),ans=(t?t.value:o.ans[m.id]||'').trim();o.ans[m.id]=ans;if(ans.length<5){toast('Najprv napíš alebo nadiktuj odpoveď');return}
+  const K=STR[m.id]?STR[m.id].k:[],hits=K.map(k=>[k,evHit(ans,k)]),f=K.length?hits.filter(x=>x[1]).length/K.length:0,kw=f>=.6?2:f>=.3?1:0;let e={sc:kw,k:hits,fb:K.length?(kw===2?'Máš väčšinu hlavných bodov.':'Chýba: '+hits.filter(x=>!x[1]).map(x=>x[0]).join(', ')+'.'):''};
+  if(C.token&&AIOK){o.busy=true;p.refresh(p);try{const g=await aiGrade(m,ans);if(g)e={sc:g.sc,fb:g.fb,ai:1,k:hits}}catch(x){e.err=x.message}o.busy=false}
+  o.ev[m.id]=e;o.rate[m.id]=e.sc;const tp=S.tp[m.id]||{n:0};S.tp[m.id]={r:e.sc,n:tp.n+1,t:Date.now()};save();vib(e.sc===2?15:[30,40,30]);p.refresh(p)},
  oRate:b=>{const p=top(),o=p.o,S3=subs(o.n),m=S3[o.cur],v=+b.dataset.v;o.rate[m.id]=v;const t=S.tp[m.id]||{n:0};S.tp[m.id]={r:v,n:t.n+1,t:Date.now()};save();vib(v===2?15:[30,40,30]);
   const nx=S3.findIndex(x=>o.rate[x.id]===undefined);
   if(nx<0){o.ph='done';o.dur=Date.now()-o.t0;S.or.push({t:Date.now(),n:o.n,r:Object.fromEntries(S3.map(x=>[x.id,o.rate[x.id]])),dur:o.dur});S.or=S.or.slice(-100);save();p.draw();p.el.scrollTop=0;if(S3.every(x=>o.rate[x.id]===2))setTimeout(confetti,300)}
@@ -1208,6 +1228,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(
 document.addEventListener('input',e=>{const k=e.target.dataset.in;if(!k)return;const v=e.target.value,p=top();
  if(k==='g'){GQ=v;$('#res').innerHTML=GQ?gres():ogroups();if(GQ)feed($('#gf'),GSR,GQ,null);animateIn($('#res'))}
  else if(k==='l'){p.q=v;p.keepN=0;lcards(p)}
+ else if(k==='oa'){p.o.ans=p.o.ans||{};p.o.ans[e.target.dataset.id]=v}
  else if(k==='m'){p.q=v;$('#mc',p.el).innerHTML=mList(p);animateIn(p.el)}
  else if(k==='mm'){MQ=v;$('#mmc').innerHTML=mList({q:MQ})}
  else if(k==='s'){p.q=v;$('#gc',p.el).innerHTML=gl(p)}
@@ -3539,7 +3560,7 @@ function wtHit(ans, k) {
 let AIOK = true;
 async function gGrade(o, ans) {
   if (!AIOK || !C.token) return null;
-  const r = await fetch(CLOUD_URL + '/functions/v1/ccna-hodnotenie', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CLOUD_KEY, Authorization: 'Bearer ' + CLOUD_KEY }, body: JSON.stringify({ token: C.token, q: o.q, a: o.a, k: o.k, ans }) });
+  const r = await fetch(CLOUD_URL + '/functions/v1/hodnotenie', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CLOUD_KEY, Authorization: 'Bearer ' + CLOUD_KEY }, body: JSON.stringify({ app: 'ccna', token: C.token, q: o.q, a: o.a, k: o.k, ans }) });
   if (r.status === 404) { AIOK = false; throw new Error('na serveri nie je nastavené') }
   const v = await r.json(); if (!r.ok) throw new Error(v.error || 'http ' + r.status);
   return { sc: v.score, fb: v.feedback }
